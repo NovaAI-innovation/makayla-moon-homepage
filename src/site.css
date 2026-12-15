@@ -201,7 +201,7 @@ dd{margin:0;overflow-wrap:anywhere;white-space:pre-line}
 .consent a{color:var(--gold);text-decoration:underline;text-underline-offset:4px}
 .lettersNote{margin-top:16px}
 .lettersFrom{color:var(--gold)}
-footer{padding:36px var(--edge);gap:2rem;border-top:1px solid var(--line)}
+footer{padding:36px var(--edge);gap:2rem;border-top:1px solid var(--line);scroll-snap-align:start}
 /* Navigation and gallery overlays */
 dialog{border:0;max-width:none;max-height:none;padding:0;overscroll-behavior:contain}
 dialog::backdrop{background:#020a07c9;backdrop-filter:blur(8px)}
