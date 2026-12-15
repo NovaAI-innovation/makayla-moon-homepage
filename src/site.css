@@ -46,9 +46,9 @@
 *{box-sizing:border-box}
 [hidden],dialog:not([open]){display:none!important}
 html:has(dialog[open]){overflow:hidden}
-html{overflow-y:scroll;scroll-snap-type:y proximity}
 body,dialog{margin:0;background:var(--night);color:var(--text);font:400 15px/1.65 Inter,Arial,sans-serif}
-body{scroll-snap-type:y mandatory;scroll-padding-top:calc(var(--bar) + 10px)}
+html{scroll-snap-type:y mandatory}
+body{scroll-padding-top:0}
 button,a,input,select,textarea{font:inherit;color:inherit}
 a{text-decoration:none}
 button{cursor:pointer;background:none;border:0;padding:0;text-align:inherit}

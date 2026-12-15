@@ -231,16 +231,18 @@ function navigate(id,expand,origin){
  const animate=!reduce.matches
  target.focus({preventScroll:true})
  const far=Math.abs(target.getBoundingClientRect().y)>1.2*Math.max(innerHeight,1)
- // Lock to the section top: with scroll-snap the browser settles on the
- // section boundary; a one-step smooth move keeps it a single chapter hop.
- const stepTo=(el)=>el.scrollIntoView({behavior:animate&&!viaMenu&&!far?'smooth':'instant',block:'start'})
- stepTo(detail||target)
+ // Lock to the section top. Direct scrollTo of the section's offsetTop is
+ // exact; scrollIntoView + snap fight each other and stall between sections.
+ // Adjacent hops animate smoothly; long jumps go instant (snap catches up).
+ const dest=(detail||target)
+ const y=dest.offsetTop-(detail?Math.round(parseFloat(getComputedStyle(detail).scrollMarginTop)||0):0)
+ window.scrollTo({top:y,behavior:animate&&!viaMenu&&!far?'smooth':'instant'})
  if(animate&&(viaMenu||far)){
   const from=origin||'50% 45%'
-  target.animate([{opacity:.4,transform:'scale(.9)',transformOrigin:from},{opacity:1,transform:'scale(1)',transformOrigin:from}],{duration:420,easing:'cubic-bezier(.22,.84,.26,1)'})
+  // Opacity-only: a transform on the snapped section shifts its snap
+  // position (observed as a 77px drift) — never scale a scroll child.
+  target.animate([{opacity:.4},{opacity:1}],{duration:420,easing:'cubic-bezier(.22,.84,.26,1)'})
  }
- // Re-anchor after a deep-link so the snap settles exactly on the section.
- requestAnimationFrame(()=>{ if(document.scrollingElement) window.scrollTo({top:target.offsetTop,behavior:animate?'smooth':'instant'}) })
 }
 function openMenu(){
  selected=active==='home'?2:Math.max(0,tiles.indexOf(active))
