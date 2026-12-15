@@ -47,7 +47,7 @@
 [hidden],dialog:not([open]){display:none!important}
 html:has(dialog[open]){overflow:hidden}
 body,dialog{margin:0;background:var(--night);color:var(--text);font:400 15px/1.65 Inter,Arial,sans-serif}
-html{scroll-snap-type:y mandatory}
+html{scroll-snap-type:y mandatory;overscroll-behavior-y:none}
 body{scroll-padding-top:0}
 button,a,input,select,textarea{font:inherit;color:inherit}
 a{text-decoration:none}

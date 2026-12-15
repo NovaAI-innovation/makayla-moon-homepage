@@ -221,6 +221,8 @@ let active='home',selected=2,collection=0,slide=0
 function navigate(id,expand,origin){
  const target=document.getElementById(id)
  if(!sections.includes(id))return
+ entering=true
+ setTimeout(()=>entering=false,400)
  const viaMenu=overview.open
  if(panel.open)panel.close()
  if(viaMenu)overview.close()
@@ -353,8 +355,19 @@ function followHash(){
  if(!$('#site').hidden)navigate(sections.includes(location.hash.slice(1))?location.hash.slice(1):'home')
 }
 window.addEventListener('popstate',followHash)
+window.addEventListener('scrollend',()=>{
+ if(entering)return
+ const y=window.scrollY
+ const id=sections.map(s=>[s,document.getElementById(s).offsetTop]).reduce((best,[s,o])=>Math.abs(y-o)<Math.abs(best[1]-y)?[s,o]:best,[sections[0],document.getElementById(sections[0]).offsetTop])
+ const box=document.getElementById(id[0])
+ const rect=box.getBoundingClientRect()
+ if(Math.abs(rect.top)>2)window.scrollTo({top:id[1],behavior:'instant'})
+})
 window.addEventListener('scroll',track,{passive:true})
 window.addEventListener('resize',()=>{if(overview.open)refreshMenu();track()})
+let entering=false
+function setEntering(flag){entering=flag}
+window.setEntering=setEntering
 $('#enter').onclick=()=>{
  $('#site').innerHTML=layout()
  $('#entry').hidden=true
