@@ -151,7 +151,6 @@ section:after{bottom:0;background:linear-gradient(to top,var(--night),transparen
 #etiquette:before{background:linear-gradient(to bottom,#10241c,transparent)}
 #etiquette:after{background:linear-gradient(to top,#10241c,transparent)}
 .editorial{padding:calc(var(--bar) + 1vw) 6vw 60px;background:#10241c}
-.reading,.directory{overflow-y:auto}
 #services{--gold:#795823;--line:#63503655;--muted:#444c46;background:var(--paper);color:#132b20}
 #services .scroll{color:inherit}
 #booking{background:linear-gradient(120deg,#13261d,#09140f 53%)}
@@ -181,25 +180,25 @@ details:not([open]) .plus:before{content:"";background:currentColor;display:bloc
 .rate svg,.rate:hover,summary:hover{color:var(--gold)}
 .rate:hover{background:#83652c0a}
 .reading>.button{margin-top:28px}
-.testnote{padding:14px 17px;background:#f0ce8a12;border-left:2px solid var(--gold);font-size:14px}
+.testnote{padding:10px 13px;background:#f0ce8a12;border-left:2px solid var(--gold);font-size:13px}
 .testnote button{color:var(--gold);margin-left:.35em}
 .steps{display:flex;gap:12px;list-style:none;margin:16px 0;padding:0}
-.steps li{flex:1;padding-bottom:11px;color:var(--muted);border-bottom:1px solid var(--line);font-size:14px}
+.steps li{flex:1;padding-bottom:8px;color:var(--muted);border-bottom:1px solid var(--line);font-size:13px}
 .steps .active{color:var(--gold);border-color:currentColor}
 fieldset{margin:0;padding:0;border:none;min-width:0}
-legend{padding:0 0 18px}
+legend{padding:0 0 12px}
 label{font-size:13px;display:block;margin-bottom:10px}
 label span{font-size:12px;color:var(--muted);margin-left:6px}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 input,select,textarea{background:#12271f;color-scheme:dark;display:block;margin-top:5px;border:1px solid var(--line);border-radius:0;padding:8px 11px;min-height:40px;width:100%;min-width:0;font-size:15px;line-height:1.4}
 textarea{resize:vertical}
 ::placeholder{color:#b4bfb7}
-.reading .actions{margin-top:12px;gap:22px}
+.reading .actions{margin-top:10px;gap:16px}
 .hint,#panel .hint{font-size:14px}
 dl{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;margin-top:0}
 dt{color:var(--gold)}
 dd{margin:0;overflow-wrap:anywhere;white-space:pre-line}
-.result{margin-top:26px}
+.result{margin-top:18px}
 .result h3{margin:20px 0}
 /* Newsletter signup */
 #letters{background:linear-gradient(120deg,#0f231b,#09140f 55%)}
@@ -324,20 +323,18 @@ dialog::backdrop{background:#020a07c9;backdrop-filter:blur(8px)}
  .heroText .actions{justify-content:center}
  .heroText .button{padding:0 15px}
  #platforms{padding-top:0}
- .platformPic{height:clamp(300px,42svh,480px)}
+ .platformPic{height:clamp(220px,34svh,420px)}
  .platformPic img{object-position:50% 20%}
  .directory{width:100%;margin-top:-36px}
- h2,.reading h2{font-size:clamp(43px,12vw,72px)}
- .linkRow{padding:16px 0}
+ h2,.reading h2{font-size:clamp(32px,9vw,52px)}
+ .linkRow{padding:10px 0}
  .linkRow div{gap:0 20px;margin-top:6px}
  .linkRow a{min-height:34px;font-size:14px}
  .columns,.reverse .columns{display:flex;flex-direction:column;gap:28px}
- .editorial{padding-top:calc(var(--bar) + 10px)}
- .pin{position:static}
- .pin p{display:none}
- .pin img{aspect-ratio:16/9;object-position:50% 20%}
+ .editorial{padding-top:calc(var(--bar) + 8px);padding-bottom:64px;.reading{display:flex;flex-direction:column;gap:10px}}
+ .pin{display:none}
  #services .pin img,#booking .pin img{object-position:50% 6%}
- .rate{font-size:13px;gap:6px;grid-template-columns:20% 1fr auto 15px}
+ .rate{font-size:12px;gap:6px;grid-template-columns:20% 1fr auto 15px}
  .steps{gap:8px}
  .steps li{font-size:13px}
  .pair{gap:12px}
@@ -756,7 +753,7 @@ const etiquette=[
  ['Before we meet',`<p>Please arrive on time, freshly showered and ready to enjoy our time together. If you’re running behind, let me know. Please avoid arriving early.</p><p>Leave the agreed amount in an unsealed envelope somewhere visible when we meet. In public, a card or a small gift bag works well.</p><p>Your booking is for time and companionship. Respect, mutual consent and clear boundaries matter to me. If you have a particular request, please ask ahead of time.</p>`],
  ['Overnights & travel',`<p>Let me know what you’d like your evening to look like. For multiple nights, please allow six to seven hours of sleep each night. On stays of 24 hours or longer, I need two to three hours of quiet time each day.</p><p>I arrange my own flights. Please review the <a href="#services" data-expand="service2">travel details</a> and <a href="#services" data-expand="service4">deposit policy</a> before finalizing plans.</p>`]
 ]
-const accordion=(rows,id)=>rows.map(([title,copy],i)=>`<details id="${id+i}" ${i===0?'open':''}><summary><span class="small">${pad(i+1)}</span>${title}<span class="plus"></span></summary><div class="prose">${copy}</div></details>`).join('')
+const accordion=(rows,id)=>rows.map(([title,copy],i)=>`<details id="${id+i}"><summary><span class="small">${pad(i+1)}</span>${title}<span class="plus"></span></summary><div class="prose">${copy}</div></details>`).join('')
 const marker=(i)=>`<div class="marker"><span class="meter small">${pad(i+1)} <i style="--i:${(i+1)/sections.length*100}%"></i> ${pad(sections.length)}</span><a class="scroll small" href="#${sections[i+1]||'home'}">${icon('down',16)} ${i===0?'Scroll to explore':i===sections.length-1?'Back to top':'Next · '+sections[i+1]}</a><div class="social">${external('Instagram',icon('ig'))}${external('Twitch',icon('twitch'))}${external('X',icon('x'))}</div></div>`
 const exploreButton = `<button class="explore small" aria-label="Explore" data-menu>${icon('grid',16)}<span>Explore</span></button>`
 function layout(){
