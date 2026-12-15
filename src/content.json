@@ -1,0 +1,146 @@
+{
+  "version": 1,
+  "links": {
+    "Instagram": "https://www.instagram.com/lilfangedgiri/",
+    "Fansly": "https://fansly.com/makaylamoon/posts",
+    "OnlyFans": "https://onlyfans.com/makaylamoon",
+    "Chaturbate": "https://chaturbate.com/makaylamoonn",
+    "Wishlist": "https://www.amazon.ca/hz/wishlist/ls/2CAN2ZQVWZT4S?ref_=wl_share",
+    "X": "https://x.com/MakaylaMoonnn",
+    "TikTok": "https://www.tiktok.com/@makaylamoonofficial",
+    "Twitch": "https://www.twitch.tv/makaylamoonofficial",
+    "Kick": "https://kick.com/makaylamoon",
+    "Pornhub": "https://www.pornhub.com/model/makayla-moon",
+    "Shop": "https://pgcbgy-5r.myshopify.com/"
+  },
+  "copy": {
+    "location": "Edmonton, Alberta",
+    "bio": "Content creator, digital artist & companion",
+    "gallery": "Selected collections",
+    "services": "A quick coffee, a long dinner or a weekend away. I’m based in Edmonton and welcome travel inquiries. Dates are for ages 21 and over.",
+    "etiquette": "A few things I’d like you to know, from our first email to our time together.",
+    "booking": "For dates, please be 21 or older. I usually reply by email within 24 hours. Your time is reserved once I confirm it with you."
+  },
+  "palettes": {
+    "home": "pine",
+    "platforms": "tide",
+    "services": "night",
+    "etiquette": "pine",
+    "booking": "rose"
+  },
+  "slots": {
+    "home": "p0",
+    "platforms": "p1",
+    "services": "p3",
+    "etiquette": "p7",
+    "booking": "p4"
+  },
+  "photos": {
+    "p0": {
+      "src": "media/00.webp",
+      "alt": "Portrait in the woods",
+      "caption": "Under the canopy",
+      "x": 50,
+      "y": 5
+    },
+    "p1": {
+      "src": "media/01.webp",
+      "alt": "Candid portrait by the cooler",
+      "caption": "Last light",
+      "x": 50,
+      "y": 15
+    },
+    "p2": {
+      "src": "media/02.webp",
+      "alt": "Portrait under white blossoms",
+      "caption": "White blossoms",
+      "x": 50,
+      "y": 20
+    },
+    "p3": {
+      "src": "media/03.webp",
+      "alt": "Seated portrait on a green chair",
+      "caption": "A quiet corner",
+      "x": 50,
+      "y": 10
+    },
+    "p4": {
+      "src": "media/04.webp",
+      "alt": "Portrait with a pink rose",
+      "caption": "A rose in hand",
+      "x": 50,
+      "y": 10
+    },
+    "p5": {
+      "src": "media/05.webp",
+      "alt": "Wide portrait among ferns",
+      "caption": "The fern path",
+      "x": 50,
+      "y": 12
+    },
+    "p6": {
+      "src": "media/06.webp",
+      "alt": "Candid portrait by a drinks counter",
+      "caption": "Between takes",
+      "x": 50,
+      "y": 22
+    },
+    "p7": {
+      "src": "media/07.webp",
+      "alt": "Portrait in garden foliage",
+      "caption": "In the garden",
+      "x": 50,
+      "y": 21
+    },
+    "p8": {
+      "src": "media/08.webp",
+      "alt": "Portrait among green leaves",
+      "caption": "Through the leaves",
+      "x": 50,
+      "y": 20
+    },
+    "p9": {
+      "src": "media/09.webp",
+      "alt": "Studio portrait framed by flowers",
+      "caption": "In the studio",
+      "x": 50,
+      "y": 25
+    }
+  },
+  "sets": [
+    {
+      "title": "Evergreen",
+      "photos": [
+        "p5",
+        "p0",
+        "p8",
+        "p7"
+      ],
+      "theme": "pine",
+      "story": "I followed a narrow trail into the ferns. For a little while, the whole afternoon was green.",
+      "visible": true
+    },
+    {
+      "title": "In Bloom",
+      "photos": [
+        "p2",
+        "p9",
+        "p4"
+      ],
+      "theme": "rose",
+      "story": "From a branch of white blossoms to a single pink rose. A few portraits from my softer side.",
+      "visible": true
+    },
+    {
+      "title": "Off Duty",
+      "photos": [
+        "p6",
+        "p1",
+        "p3"
+      ],
+      "theme": "tide",
+      "story": "A cold drink, a favourite chair and a few unscripted moments between takes.",
+      "visible": true
+    }
+  ]
+}

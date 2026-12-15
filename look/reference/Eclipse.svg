@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" fill="url(#foil)">
+<title>Eclipse — Makayla Moon</title>
+<defs>
+<linearGradient id="foil" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop stop-color="#bb914f"/><stop offset=".26" stop-color="#f9db9d"/><stop offset=".45" stop-color="#fff3ce"/><stop offset=".63" stop-color="#d8b275"/><stop offset=".81" stop-color="#ffedc6"/><stop offset="1" stop-color="#b68b4c"/>
+</linearGradient>
+</defs>
+<path fill-rule="evenodd" d="M101 12H219L283 76V244L219 308H101L37 244V76Z M105 21H215L274 80V240L215 299H105L46 240V80Z"/>
+<path fill-rule="evenodd" d="M111 34H209L261 86V234L209 286H111L59 234V86Z M113 38H207L257 88V232L207 282H113L63 232V88Z"/>
+<path d="M99 17L104 15L116 36H110ZM216 15L221 17L210 36H204ZM41 74L62 85V91L40 79ZM279 74L258 85V91L280 79ZM41 246L62 235V229L40 241ZM279 246L258 235V229L280 241ZM99 303L104 305L116 284H110ZM216 305L221 303L210 284H204Z"/>
+<path d="M188 71C123 66 78 115 78 169C78 257 191 287 239 198C144 249 82 108 188 71Z"/>
+<path fill-rule="evenodd" d="M184 87L195 132L234 145L195 157L184 196L173 157L139 145L173 132Z M184 124L176 145L184 166L192 145Z"/>
+<path d="M210 124L231 98L206 116L202 128ZM210 166L231 192L206 174L202 162ZM163 117L152 109L159 123L168 127ZM165 170L154 177L161 165L170 161Z"/>
+<circle cx="160" cy="51" r="4"/><circle cx="160" cy="269" r="4"/>
+</svg>

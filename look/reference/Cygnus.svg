@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" fill="url(#foil)">
+<title>Cygnus — Makayla Moon</title>
+<defs>
+<linearGradient id="foil" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop stop-color="#b7823f"/><stop offset=".24" stop-color="#f0ce89"/><stop offset=".43" stop-color="#fff2c9"/><stop offset=".61" stop-color="#d5ab67"/><stop offset=".8" stop-color="#fae2af"/><stop offset="1" stop-color="#b68b4c"/>
+</linearGradient>
+</defs>
+<path d="M126 35C133 71 187 71 194 35C196 88 124 88 126 35Z M160 8Q163 31 179 34Q163 37 160 55Q157 37 141 34Q157 31 160 8Z"/>
+<g id="swan">
+<path fill-rule="evenodd" d="M155 113C148 105 148 90 137 86C105 65 77 104 92 141C105 173 144 193 140 226C134 264 67 254 37 219C74 286 155 274 155 224C155 187 111 157 111 121C111 103 122 99 131 102C145 105 146 110 155 113Z M133 93A3.5 3.5 0 1 0 126 93A3.5 3.5 0 1 0 133 93Z"/>
+<path d="M128 227C109 213 92 196 76 178C91 188 106 196 125 207C104 172 53 167 11 99C20 156 48 214 128 227Z"/>
+<path d="M116 235C86 230 58 219 28 190C46 220 82 249 116 235Z"/>
+<path d="M89 165C70 143 82 112 42 85C58 110 47 128 89 165Z"/>
+<path d="M154 258Q139 274 114 274Q144 284 154 258Z"/>
+</g>
+<use href="#swan" transform="translate(320) scale(-1 1)"/>
+<path d="M160 250C160 267 147 275 147 286Q147 296 160 311Q173 296 173 286C173 275 160 267 160 250Z"/>
+</svg>

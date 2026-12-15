@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; frame-src 'self' about: blob:; form-action 'none'; base-uri 'none'">
+<title>Makayla Moon · Studio</title>
+@@STYLE@@</head>
+<body>
+<header><h1>Makayla <i>Moon</i> <small>Studio</small></h1>
+<div class="row"><span id="state" role="status">Opening draft…</span><button id="preview">Preview</button><button class="gold" id="export">Export website ↗</button></div></header>
+<nav aria-label="Workspace"><button data-tab="sets">Collections</button><button data-tab="library">Photo library</button><button data-tab="pages">Pages & links</button><button data-tab="backup">Backups</button></nav>
+<main id="workspace" aria-live="off"></main>
+<p hidden id="notice" role="status"></p>
+<input hidden type="file" accept="image/jpeg,image/png,image/webp" multiple id="upload">
+<input hidden type="file" accept=".json" id="restore">
+<dialog id="picker" aria-label="Select a photograph"></dialog>
+<dialog id="live" aria-label="Website preview">
+<div class="row"><b>Visitor preview</b><button id="size">Phone view</button><button id="close">Close ×</button></div>
+<iframe sandbox="allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox" title="Website"></iframe></dialog>
+<script type="application/json" id="content">@@SEED@@</script>
+<script>@@SCRIPT@@</script>
+</body></html>

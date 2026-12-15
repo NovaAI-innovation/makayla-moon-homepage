@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" fill="url(#foil)">
+<title>Diadem — Makayla Moon</title>
+<defs>
+<linearGradient id="foil" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop stop-color="#b7823f"/><stop offset=".24" stop-color="#f0ce89"/><stop offset=".43" stop-color="#fff2c9"/><stop offset=".61" stop-color="#d5ab67"/><stop offset=".8" stop-color="#fae2af"/><stop offset="1" stop-color="#b68b4c"/>
+</linearGradient>
+</defs>
+<path d="M12 133C64 273 256 273 308 133C279 333 41 333 12 133Z"/>
+<path fill-rule="evenodd" d="M160 20C155 48 120 79 120 119C120 162 149 185 160 210C171 185 200 162 200 119C200 79 165 48 160 20Z M160 58C152 78 134 97 134 122C134 147 151 169 160 184C169 169 186 147 186 122C186 97 168 78 160 58Z"/>
+<path d="M160 82Q163 116 180 122Q163 128 160 162Q157 128 140 122Q157 116 160 82Z"/>
+<g id="petals">
+<path d="M148 206C126 186 101 159 96 117Q109 127 116 145C109 117 87 95 55 76C84 111 56 164 148 206Z"/>
+<path d="M139 215C96 194 72 170 66 159C55 151 42 144 30 140C52 175 87 206 139 215Z"/>
+<path d="M106 112C89 89 83 65 92 44C95 61 110 67 116 83Q110 96 106 112Z"/>
+<circle cx="55" cy="119" r="7"/>
+</g>
+<use href="#petals" transform="translate(320) scale(-1 1)"/>
+<path d="M160 288L168 299L160 313L152 299Z"/>
+</svg>

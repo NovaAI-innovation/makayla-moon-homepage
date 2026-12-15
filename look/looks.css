@@ -1,0 +1,177 @@
+/* Identity treatments. The original photograph and scene rules are shared. */
+body{--foil:#f1d6a8;--porcelain:#fff8ed;--etch:#eed6b05e;--tiny:clamp(10px,.75vw,13px)}
+[data-look=Maison]{--foil:#f2e1bf}
+[data-look=Signature]{--foil:#f4d5af;--etch:#ffd4bd8c}
+.mast nav,.compositions,.baseline{color:var(--porcelain)}
+.mast nav,.smallType{font:400 var(--tiny)/1.45 Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase}
+.mast nav{height:var(--bar);text-shadow:0 1px 12px #050a08}
+.mast .emblem,.mast .request,.mast .opener,.mast .chapters a,.directoryLink,.onward,.choices>*{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:44px;position:relative;white-space:nowrap}
+.mast nav svg,.mast .emblem,.mast .emblem[aria-current],.baseline .social a,.address{color:var(--foil)}
+.emblem{justify-self:center}
+.mast .request{justify-self:end}
+.mast .opener{justify-self:start;gap:15px;letter-spacing:inherit;text-transform:inherit}
+[data-look=Prive] .mast .opener{font:400 clamp(19px,1.5vw,32px)/1 var(--display);letter-spacing:.015em;text-transform:none}
+.mast b{font-weight:400}
+.opener span{position:relative;width:30px;height:9px;border-top:1px solid var(--foil)}
+.opener span:after{content:"";display:block;position:absolute;bottom:0;width:69%;border-bottom:1px solid var(--foil);transition:width .35s}
+.opener:hover span:after{width:100%}
+.request:after,.browse:after,.chapters a:after,.directoryLink:after{content:"";position:absolute;bottom:5px;width:100%;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.request:after{background:var(--foil);transform:scaleX(1);opacity:.75}
+.request:hover:after{transform:scaleX(.6)}
+.browse:hover:after,.chapters a:hover:after,.directoryLink:hover:after{transform:scaleX(1)}
+.baseline{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;position:absolute;inset:auto var(--edge) clamp(14px,3.6svh,56px)}
+.baseline .social{gap:11px}
+.baseline .social a{justify-content:center;width:34px;height:44px;transition:transform .3s}
+.baseline .social a:hover{transform:translateY(-3px);color:white}
+.directoryLink{justify-self:start}
+.onward{flex-direction:column;gap:8px;color:var(--foil);font-size:max(9px,.85em)}
+.onward span{width:1px;height:clamp(24px,4svh,52px);background:linear-gradient(transparent,var(--foil));transition:transform .4s}
+.onward:hover span{transform:translateY(4px)}
+.compositions{position:relative;flex:none}
+.compositions h1{font-weight:400}
+.compositions h1 em{color:var(--foil)}
+.descriptor{font:400 clamp(19px,1.62vw,36px)/1.35 var(--display);letter-spacing:.004em}
+.choices{display:flex;gap:clamp(22px,2.3vw,50px);align-items:center;margin-top:clamp(24px,4svh,56px)}
+.choices .invitation{padding:0 clamp(20px,2vw,48px);min-height:clamp(52px,4.15vw,80px);gap:clamp(18px,1.8vw,36px);transition:color .35s,background .35s,box-shadow .35s}
+.choices svg{transition:transform .35s}
+.invitation:hover svg{transform:translateX(5px)}
+.browse:hover svg{transform:translate(2px,-2px)}
+.choices .browse{gap:9px}
+.browse svg{color:var(--foil)}
+/* Privé — an engraved invitation. */
+[data-look=Prive] .compositions{width:max-content;text-align:center;margin-left:-1.4vw}
+[data-look=Prive] .heroText h1{font-size:clamp(80px,min(9.75vw,16svh),210px);letter-spacing:-.046em;line-height:.83;margin:.16em auto .31em;text-align:center}
+[data-look=Prive] h1 em{margin:.01em auto 0;letter-spacing:-.045em}
+[data-look=Prive] .descriptor{font-style:italic}
+[data-look=Prive] .choices{justify-content:center}
+[data-look=Prive] .choices>*{font:500 clamp(18px,1.48vw,30px)/1 var(--display)}
+[data-look=Prive] .invitation,[data-look=Prive] #enter{color:#261d0f;background:#f0d9af;outline:1px solid #93704088;outline-offset:-5px}
+[data-look=Prive] .invitation:hover,[data-look=Prive] #enter:hover{background:#fff1d6}
+[data-look=Prive] .invitation:focus-visible,[data-look=Prive] #enter:focus-visible{outline:2px solid #fff;outline-offset:4px}
+[data-look=Prive] .request{font:400 clamp(19px,1.5vw,32px)/1 var(--display);letter-spacing:.015em;text-transform:none}
+/* Maison — a fashion masthead and an invitation set as a single rule. */
+[data-look=Maison] .mast nav{grid-template-columns:1fr auto 1fr}
+[data-look=Maison] .emblem{justify-self:start}
+[data-look=Maison] .opener{display:none}
+.chapters{gap:clamp(32px,4vw,84px)}
+[data-look=Maison] .compositions{width:35vw;margin-left:-1.6vw;text-align:center}
+[data-look=Maison] .address{display:flex;align-items:center;justify-content:center;gap:20px;letter-spacing:.32em}
+[data-look=Maison] .address:before,[data-look=Maison] .address:after{content:"";width:3vw;height:1px;background:var(--etch)}
+[data-look=Maison] .compositions h1{font-size:6.43vw;line-height:1;margin:.36em auto .38em;letter-spacing:.062em;text-transform:uppercase;text-align:center}
+[data-look=Maison] .compositions h1 em{margin:.04em auto 0;font-size:1.12em;font-style:normal;letter-spacing:.24em;text-indent:.24em}
+[data-look=Maison] .descriptor{font-size:clamp(18px,1.51vw,32px)}
+[data-look=Maison] .choices{justify-content:center;margin-top:clamp(30px,5svh,64px)}
+[data-look=Maison] .invitation{border-block:1px solid #efdab87a;font:400 var(--tiny)/1 Inter,sans-serif;text-transform:uppercase;letter-spacing:.23em;width:78%;justify-content:space-between;color:var(--foil);padding-inline:1.2vw}
+[data-look=Maison] .invitation:hover{background:#ebdabc;color:#1b1c12}
+[data-look=Maison] #enter{border:1px solid var(--foil);background:#202b21;color:var(--foil)}
+[data-look=Maison] #enter:hover{background:#efe3ca;color:#101b10}
+/* Signature — small capitals and a softer rose-gold accent. */
+[data-look=Signature] .mast nav{font:400 clamp(18px,1.42vw,29px)/1 var(--display);letter-spacing:.01em;text-transform:none}
+[data-look=Signature] .request:after{display:none}
+[data-look=Signature] .compositions{margin-left:-.75vw}
+[data-look=Signature] .address{display:flex;gap:16px;align-items:center}
+[data-look=Signature] .address:before{content:"";width:40px;height:1px;background:var(--foil)}
+[data-look=Signature] .compositions h1{font-size:clamp(80px,10.7vw,224px);margin:.19em auto .29em;letter-spacing:-.058em}
+[data-look=Signature] .choices>*,[data-look=Signature] .directoryLink{font:500 clamp(18px,1.46vw,30px)/1 var(--display)}
+[data-look=Signature] .browse{font-style:italic}
+[data-look=Signature] .invitation,[data-look=Signature] #enter{background:#f1c1ac;color:#321911;border-radius:100px}
+[data-look=Signature] .invitation:hover,[data-look=Signature] #enter:hover{background:#ffdfcd}
+[data-look=Signature] #exit{border-radius:100px}
+.stamp,#overview .emblem,.welcome h1 em,#entry .kicker,#overview .round{color:var(--foil)}
+#overview .emblem{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+#overview .tile.selected .round,#overview .round:hover{background:var(--foil);color:#1a1c15}
+#overview .tile.selected{outline-color:var(--foil)}
+.welcome .intro{font:400 clamp(18px,1.6vw,26px)/1.4 var(--display);max-width:40ch;color:#faf4ec;text-wrap:balance;margin:22px auto 32px}
+.welcome .button{min-height:50px}
+#exit{border-color:var(--etch);color:var(--porcelain)}
+#exit:hover{background:#ffffff1a}
+[data-look=Maison] .welcome h1{font-size:clamp(32px,5.8vw,126px);text-transform:uppercase;letter-spacing:.075em}
+[data-look=Maison] .welcome em{font-style:normal}
+[data-look=Signature] .welcome h1{font-size:clamp(42px,8vw,140px)}
+[data-look=Signature] .welcome .button,[data-look=Prive] .welcome .button{font:500 19px/1 var(--display);letter-spacing:0;text-transform:none}
+@media(min-width:761px) and (max-height:730px){
+ [data-look=Signature] .compositions h1{font-size:min(10.5vw,19svh)}
+}
+@media (prefers-reduced-motion:no-preference){
+ .compositions{animation:unveil .85s ease-out both}
+ .choices{animation:unveil .8s .14s both}
+ @keyframes unveil{from{transform:translateY(9px);opacity:0}to{transform:none;opacity:1}}
+}
+@media (max-width:1050px){
+ [data-look=Prive] .compositions,[data-look=Maison] .compositions,[data-look=Signature] .compositions{margin-left:0}
+ .choices{gap:20px}
+ .choices .invitation{padding-inline:18px;gap:12px}
+ [data-look=Maison] .compositions{width:39vw}
+ [data-look=Maison] .compositions h1{font-size:7.15vw}
+}
+@media (max-width:920px){
+ .mast .chapters{display:none}
+ [data-look=Maison] .mast .opener{display:inline-flex;order:-1}
+ [data-look=Maison] .emblem{justify-self:center}
+ .choices .invitation svg{width:23px}
+ [data-look=Maison] .directoryLink{visibility:hidden}
+ .descriptor{font-size:18px}
+}
+@media(max-width:760px){
+ .mast .opener{gap:8px}
+ .mast nav{font-size:9px;letter-spacing:.14em}
+ .mast .request{gap:6px}
+ .opener span{width:23px}
+ [data-look=Prive] .request{font-size:16px}
+ [data-look=Signature] .request{font-size:16px}
+ [data-look=Signature] .request span,.opener b{display:none}
+ [data-look=Signature] .request svg{margin-left:auto}
+ [data-look=Maison] .welcome h1{max-width:9em;font-size:12vw;margin-inline:auto}
+ [data-look=Signature] .welcome h1{font-size:14vw}
+ .welcome .intro{font-size:19px}
+ .opener,.request{min-width:44px}
+ .mast .opener{justify-content:start}
+ .mast .request{justify-content:end}
+ #home .compositions{width:100%;margin-inline:auto;text-align:center}
+ .smallType{font-size:9px;letter-spacing:.19em}
+ #home .compositions h1{font-size:clamp(72px,min(22vw,11svh),110px)}
+ .descriptor{font-size:clamp(15px,4.45vw,21px)}
+ .choices{margin-top:22px;justify-content:center;gap:22px}
+ #home .choices .invitation{min-height:47px;gap:12px;padding:0 19px}
+ #home .choices>*{font-size:clamp(16px,4.45vw,20px)}
+ .baseline{inset:auto var(--edge) 12px;display:flex;justify-content:center}
+ .baseline .onward,.baseline .social,.baseline .directoryLink{display:none}
+ [data-look=Prive] .baseline{min-height:34px}
+ [data-look=Prive] .compositions{margin-top:-40px}
+ [data-look=Prive] .compositions h1{margin:.13em auto .28em}
+ [data-look=Maison] .compositions{margin-top:-32px}
+ [data-look=Maison] #home .compositions h1{font-size:clamp(46px,15.3vw,90px);margin:.37em auto}
+ [data-look=Maison] .choices{margin-top:25px}
+ [data-look=Maison] #home .invitation{font-size:10px;width:min(82%,315px)}
+ [data-look=Signature] .compositions{margin-top:-48px}
+ [data-look=Signature] .address{justify-content:center}
+ [data-look=Signature] .address:after{content:"";width:32px;height:1px;background:var(--foil)}
+ [data-look=Signature] .address:before{width:32px}
+ :is([data-look=Maison],[data-look=Signature]) .baseline .onward{display:flex;flex-direction:row;gap:10px}
+ .onward span{height:22px}
+}
+@media(max-width:370px){
+ .choices{gap:15px}
+ #home .choices .invitation{padding-inline:13px}
+ .browse svg{display:none}
+ .mast .request{font-size:14px}
+ [data-look=Prive] .request{font-size:15px}
+}
+.insignia{width:clamp(54px,4.95vw,84px);height:auto;object-fit:contain;filter:drop-shadow(0 2px 5px #0008);transition:transform .45s}
+.emblem:hover .insignia{transform:scale(1.05)}
+.stamp .insignia{width:clamp(96px,10vw,172px);margin:auto}
+[data-look=Prive] .address{display:flex;justify-content:center;align-items:center;gap:18px;margin-bottom:clamp(25px,3svh,36px)}
+[data-look=Prive] .address:before,[data-look=Prive] .address:after{content:"";height:1px;width:3.2vw;background:var(--etch)}
+[data-look=Prive] .compositions h1 em{font-style:normal;letter-spacing:-.06em}
+[data-look=Signature] .compositions h1 em{margin:.4em 0 0 .07em;text-transform:uppercase;font-style:normal;font-size:.49em;letter-spacing:.28em}
+[data-look=Signature] .compositions h1 em:after{content:"";display:inline-block;vertical-align:middle;width:.91em;height:1px;background:var(--etch)}
+[data-look=Signature] .welcome em,[data-look=Prive] .welcome em{font-style:normal}
+@media(max-width:760px){
+ .insignia{width:40px}
+ .mast .emblem{position:relative;bottom:4px}
+ [data-look=Prive] .baseline .onward{display:flex;flex-direction:row;gap:10px}
+ .stamp .insignia{width:90px}
+ [data-look=Prive] .address{margin-bottom:22px}
+ [data-look=Signature] .compositions h1 em{margin:.45em auto 0;letter-spacing:.27em;text-indent:.27em}
+ [data-look=Signature] .compositions h1 em:after{display:none}
+}
