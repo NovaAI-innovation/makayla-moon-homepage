@@ -1,0 +1,18 @@
+{
+  "name": "dev-mm-oh-0f42dc77",
+  "plugins": [
+    {
+      "name": "tshirt-elephant",
+      "source": "./tshirt-elephant",
+      "version": "0.1.0",
+      "description": "Search, price, and order custom printed and embroidered apparel from T-Shirt Elephant (tshirtelephant.com) via its MCP order tools.",
+      "displayName": "T-Shirt Elephant Order Tools",
+      "displayName_i18n": {
+        "zh-CN": "T-Shirt Elephant 订购工具"
+      },
+      "description_i18n": {
+        "zh-CN": "搜索、定价和订购 T-Shirt Elephant 的定制服装"
+      }
+    }
+  ]
+}

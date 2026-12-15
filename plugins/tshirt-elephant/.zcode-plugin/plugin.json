@@ -4,5 +4,6 @@
   "description": "Search, price, and order custom printed and embroidered apparel from T-Shirt Elephant (tshirtelephant.com) via its MCP order tools.",
   "author": { "name": "T-Shirt Elephant", "url": "https://tshirtelephant.com" },
   "homepage": "https://tshirtelephant.com",
+  "mcpServers": "./.mcp.json",
   "keywords": ["tshirt", "apparel", "printing", "embroidery", "custom", "merchandise"]
 }
