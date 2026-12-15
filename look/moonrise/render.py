@@ -66,28 +66,34 @@ def mark_sdf():
     diag_R = sdf_segment((xc, mid_y), (xr, cap_y), 0.030, 0.040)
     M = union(leg_L, diag_L, diag_R, leg_R, k=0.02)
 
-    # --- the crescent: outer disc minus an offset disc; opens downward so its
-    # horns land exactly on the M's two cap points (xl, cap_y) and (xr, cap_y).
-    cx, cy, R = 0.5, 0.40, 0.30
-    outer = sdf_circle(cx, cy, R)
-    inner = sdf_circle(cx, cy + 0.10, R * 0.86)       # pushed down -> crescent on top
-    crescent = np.maximum(outer, -inner)
-    # keep only the upper arc between the two horns
-    horn_cut = np.maximum(crescent, (yy - (cap_y + 0.02)))   # trim below horn line
-    # taper the horns to points by intersecting with a soft wedge
-    horns = np.maximum(horn_cut, np.abs(xx - cx) - (R * 0.98))
+    # --- the crescent: a ribbon arc whose endpoints are the M's two cap
+    # points (xl, cap_y) and (xr, cap_y); the arc bows up between them so the
+    # horns naturally taper to points at the shoulder tips
+    cxm, cym = (xl + xr) / 2, cap_y                # chord midpoint
+    sagitta = 0.135                                # how high the arch bows
+    Rm = ((xr - xl) ** 2 + 4 * sagitta ** 2) / (8 * sagitta)
+    cxc, cyc = cxm, cap_y + Rm - sagitta           # circle centre below the chord
+    rad = np.arctan2(yy - cyc, xx - cxc)           # -pi..pi around centre
+    hornL = np.arctan2(cap_y - cyc, xl - cxc)
+    hornR = np.arctan2(cap_y - cyc, xr - cxc)
+    # angular sweep from hornL up through top to hornR
+    in_arc = (rad >= hornL) & (rad <= hornR)
+    rad_dist = np.where(in_arc, np.abs(np.hypot(xx - cxc, yy - cyc) - Rm), np.inf)
+    dHornL = np.hypot(xx - xl, yy - cap_y)
+    dHornR = np.hypot(xx - xr, yy - cap_y)
+    ribbon_w = 0.024
+    horns = np.minimum(rad_dist, np.minimum(dHornL, dHornR)) - ribbon_w
 
-    # --- the star: a four-point sparkle in the crescent's embrace
-    def star(cx0, cy0, r, waist=0.16):
+    # --- the star: four-point sparkle inside the crescent's embrace
+    def star(cx0, cy0, ro, ri=0.22):
         a = np.abs(xx - cx0)
         b = np.abs(yy - cy0)
-        # diamond distance minus a cross -> four-pointed star
-        d1 = (a + b) - r
-        d2 = np.maximum(a - r * waist, b - r * waist)
-        return np.maximum(d1, d2) - r * 0.0
+        h_outer = a + b - ro            # negative inside outer diamond
+        h_hole = np.minimum(a - ri, b - ri)   # negative inside vertical OR horizontal strip
+        return np.maximum(h_outer, h_hole)
 
-    sparkle = star(0.5, 0.50, 0.075)
-    small = star(0.60, 0.27, 0.028)
+    sparkle = star(0.5, cap_y - sagitta * 0.42, 0.062, 0.16)
+    small = star(0.62, 0.26, 0.024, 0.15)
 
     body = union(M, horns, k=0.03)
     return body, sparkle, small

@@ -14,7 +14,7 @@ LOOK = HERE / 'look'
 OUT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else HERE / 'dist'
 OUT.mkdir(parents=True, exist_ok=True)
 
-NAME, MARK = 'Lyra', 'Lyra'          # the look this repo ships
+NAME, MARK, MARKFILE = 'Lyra', 'Moonrise', 'Lyra.png'   # look / title word / crest file
 TITLES = {'index.html': 'index.html', 'studio.html': 'studio.html', 'newsletter.html': 'newsletter.html'}
 
 def read(f):
@@ -50,8 +50,10 @@ template = (read('index.html')
             .replace('<script src="site.js"></script>', '<script>' + scripts + '</script>' + licenses))
 
 index = template.replace('<body>', f'<body data-look="{NAME}">').replace('· Selected collections</title>', f'· {MARK}</title>')
-index = index.replace('@@MARK@@', embed(LOOK / (MARK + '.png'))).replace('Makayla Moon &nbsp; / &nbsp; 18+', '18+')
+index = index.replace('@@MARK@@', embed(LOOK / MARKFILE)).replace('Makayla Moon &nbsp; / &nbsp; 18+', '18+')
 index = index.replace('@@DATA@@', encode(data))
+favicons = ''.join('<link rel="icon" type="image/png" sizes="%dx%d" href="%s">' % (s, s, embed(LOOK / f'favicon-{s}.png')) for s in (64, 32, 16))
+index = index.replace('</title>', '</title>\n' + favicons, 1)
 (OUT / 'index.html').write_text(index, encoding='utf8')
 print('index.html', (OUT / 'index.html').stat().st_size)
 
