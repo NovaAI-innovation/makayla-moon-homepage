@@ -46,7 +46,9 @@
 *{box-sizing:border-box}
 [hidden],dialog:not([open]){display:none!important}
 html:has(dialog[open]){overflow:hidden}
+html{overflow-y:scroll;scroll-snap-type:y proximity}
 body,dialog{margin:0;background:var(--night);color:var(--text);font:400 15px/1.65 Inter,Arial,sans-serif}
+body{scroll-snap-type:y mandatory;scroll-padding-top:calc(var(--bar) + 10px)}
 button,a,input,select,textarea{font:inherit;color:inherit}
 a{text-decoration:none}
 button{cursor:pointer;background:none;border:0;padding:0;text-align:inherit}
@@ -95,7 +97,14 @@ nav div:last-child,footer div:last-child,.social{justify-self:end}
 nav a:hover,nav a[aria-current]:not(.book),.explore:hover,.social a:hover,.scroll:hover,footer :is(a,button):hover,.extras :is(a,button):hover{color:var(--gold)}
 .explore,.scroll{color:var(--text)}
 .book{min-height:40px;padding:0 1.45vw}
-section{position:relative;isolation:isolate;min-height:100svh}
+section{position:relative;isolation:isolate;min-height:100svh;scroll-snap-align:start;scroll-snap-stop:always}
+/* Soft chapter boundaries: each section fades its top and bottom edge into
+   the page background so backgrounds cross-dissolve instead of cutting hard. */
+section:before,section:after{content:"";position:absolute;left:0;right:0;height:clamp(60px,9vh,120px);z-index:6;pointer-events:none}
+section:before{top:0;background:linear-gradient(to bottom,var(--night),transparent)}
+section:after{bottom:0;background:linear-gradient(to top,var(--night),transparent)}
+#home:before,#letters:before{opacity:0}
+#services:after,#etiquette:after{opacity:.4}
 .stage{display:flex;align-items:center;padding:calc(var(--bar) + 24px) 8vw 105px;overflow:clip}
 .marker{position:absolute;bottom:clamp(18px,3.8svh,50px);left:var(--edge);right:var(--edge)}
 .meter{gap:14px}
@@ -128,6 +137,10 @@ section{position:relative;isolation:isolate;min-height:100svh}
 .pin img{filter:saturate(.77)}
 
 /* Reading and request layouts */
+#services:before{background:linear-gradient(to bottom,var(--paper),transparent)}
+#services:after{background:linear-gradient(to top,var(--paper),transparent)}
+#etiquette:before{background:linear-gradient(to bottom,#10241c,transparent)}
+#etiquette:after{background:linear-gradient(to top,#10241c,transparent)}
 .editorial{padding:calc(var(--bar) + 3vw) 8vw 125px;background:#10241c}
 #services{--gold:#795823;--line:#63503655;--muted:#444c46;background:var(--paper);color:#132b20}
 #services .scroll{color:inherit}
@@ -226,13 +239,24 @@ dialog::backdrop{background:#020a07c9;backdrop-filter:blur(8px)}
 .slots button[aria-pressed=true]{background:var(--gold);color:var(--night)}
 @keyframes appear{from{opacity:.3;transform:scale(.96)}to{opacity:1;transform:none}}
 @keyframes rise{from{opacity:.25;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes veil{from{opacity:.86}to{opacity:1}}
+@keyframes lift{from{opacity:.62;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:no-preference){
  dialog[open] .menuInner,dialog[open] .fullFrame,#panel[open],.heroText{animation:appear .44s ease-out}
  @supports(animation-timeline:view()){
   .directory,.pin img{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 50%}
+  section{animation:veil linear both;animation-timeline:view();animation-range:entry 30% cover 35%}
+  .stage .heroText,.stage .directory,.stage .galleryBody,.editorial .columns{animation:lift linear both;animation-timeline:view();animation-range:entry 10% cover 40%}
+  .editorial:before{animation:glowSoft linear both;animation-timeline:view();animation-range:entry 20% cover 70%}
  }
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@keyframes glowSoft{from{opacity:.35}to{opacity:.9}}
+@media(prefers-reduced-motion:reduce){
+ *{transition:none!important}
+ html,body{scroll-snap-type:none!important}
+ section{scroll-snap-align:none!important;scroll-snap-stop:none!important}
+ section,.stage .heroText,.stage .directory,.stage .galleryBody,.editorial .columns,.editorial:before{animation:none!important}
+}
 
 @media(max-width:1050px){
  :root{--edge:4vw}
