@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" fill="url(#foil)">
+<title>Lyra signature — Makayla Moon</title>
+<defs>
+<linearGradient id="foil" x1="0%" y1="0%" x2="85%" y2="100%">
+<stop stop-color="#b7823f"/><stop offset=".24" stop-color="#f0ce89"/><stop offset=".43" stop-color="#fff2c9"/><stop offset=".61" stop-color="#d5ab67"/><stop offset=".8" stop-color="#fae2af"/><stop offset="1" stop-color="#b68b4c"/>
+</linearGradient>
+</defs>
+<!-- A single flowing calligraphic M with an extended exit stroke that becomes a crescent flourish. -->
+<path d="M72 220C88 180 104 140 120 100C128 80 140 64 152 64C164 64 168 76 164 92C160 108 148 128 136 148C128 162 120 176 116 188C128 168 144 148 160 128C176 108 192 88 208 68C220 52 236 44 248 48C260 52 262 66 254 82C246 98 230 116 214 136C198 156 182 176 172 196C168 204 164 212 160 220C176 208 196 196 216 188C236 180 256 176 272 180C256 184 236 192 216 204C196 216 176 232 160 248C144 264 128 276 112 280C96 284 84 278 84 266C84 254 96 240 112 228C128 216 148 204 168 196C144 204 120 216 100 232C88 242 76 252 72 220Z"/>
+<path d="M240 220C256 208 272 204 288 208C272 212 256 220 240 232C224 244 208 256 192 264C208 252 224 236 240 220Z"/>
+<path d="M160 20Q163 36 175 40Q163 44 160 60Q157 44 145 40Q157 36 160 20Z"/>
+</svg>

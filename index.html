@@ -47,7 +47,7 @@
 }
 :root{
  --night:#09140f; --paper:#f1ebdf; --text:#fff9ee; --gold:#f2d18a;
- --accent:#aa1d4d; --line:#efd49c54; --muted:#d0d2c8;
+ --accent:#b8923f; --line:#efd49c54; --muted:#d0d2c8;
  --display:"Cormorant Garamond",Georgia,serif;
  --edge:4.75vw; --bar:clamp(74px,7vw,102px);
 }
@@ -76,8 +76,8 @@ em,.kicker,nav svg,.brand svg,.small,.round,.inline,footer a svg{color:var(--gol
 .button,.book,.explore,.actions,.round,.brand,.controls,.extras,.thumbs,.inline,.social,.social a,.meter,.scroll,.topline,.linkRow h3,.linkRow a,nav div,footer div{display:inline-flex;align-items:center;gap:10px}
 .actions{gap:14px;flex-wrap:wrap}
 .button,.book,.round{justify-content:center;min-height:clamp(46px,3.65vw,62px);padding:0 1.7vw;letter-spacing:.12em;border:1px solid #ebcc867d;color:var(--gold);transition:background .2s,border-color .2s,color .2s}
-.primary,.round:hover,.button:hover,.book:hover{background:var(--accent);color:white;border-color:transparent}
-.primary:hover{background:#c62a5d}
+.primary,.round:hover,.button:hover,.book:hover{background:var(--gold);color:var(--night);border-color:transparent}
+.primary:hover,.button:hover,.book:hover,.round:hover{background:var(--accent);color:#fff9ee}
 .round{padding:0;min-height:0;width:42px;height:42px;border-radius:50%}
 .round.prev svg{transform:rotate(180deg)}
 .forest{background-position:center;background-size:cover}
@@ -191,8 +191,8 @@ dd{margin:0;overflow-wrap:anywhere;white-space:pre-line}
 .consent{display:flex;align-items:flex-start;gap:12px;margin:2px 0 20px;font-size:14px;line-height:1.55}
 .consent span{font-size:14px;color:var(--muted);margin-left:0}
 .consent input{appearance:none;display:grid;place-content:center;flex:0 0 20px;width:20px;height:20px;min-height:0;margin:3px 0 0;padding:0;border:1px solid #ebcc867d;border-radius:0;background:#0b1a14;cursor:pointer}
-.consent input:checked{background:var(--accent);border-color:transparent}
-.consent input:checked:before{content:"";width:9px;height:5px;border:solid #fff;border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
+.consent input:checked{background:var(--gold);border-color:transparent}
+.consent input:checked:before{content:"";width:9px;height:5px;border:solid #09140f;border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
 .consent a{color:var(--gold);text-decoration:underline;text-underline-offset:4px}
 .lettersNote{margin-top:16px}
 .lettersFrom{color:var(--gold)}
@@ -215,7 +215,7 @@ dialog::backdrop{background:#020a07c9;backdrop-filter:blur(8px)}
 .tileTitle .small{display:block;margin-bottom:6px}
 .tile .round{position:absolute;right:12px;top:12px;opacity:0;z-index:2}
 .tile.selected{filter:none;outline:1px solid #f0cc83b0;outline-offset:5px}
-.tile.selected .round{background:var(--accent);color:white;border:0;opacity:1}
+.tile.selected .round{background:var(--gold);color:var(--night);border:0;opacity:1}
 .controls,.extras,.thumbs{display:flex}
 .controls{gap:24px;margin:clamp(22px,4svh,60px) 0 15px}
 .extras{gap:32px}
@@ -466,7 +466,7 @@ dialog::backdrop{background:#020a07c9;backdrop-filter:blur(8px)}
 /* Identity treatments. The original photograph and scene rules are shared. */
 body{--foil:#f1d6a8;--porcelain:#fff8ed;--etch:#eed6b05e;--tiny:clamp(10px,.75vw,13px)}
 [data-look=Maison]{--foil:#f2e1bf}
-[data-look=Signature]{--foil:#f4d5af;--etch:#ffd4bd8c}
+[data-look=Signature]{--foil:#f2d18a;--etch:#efd49c54}
 .mast nav,.compositions,.baseline{color:var(--porcelain)}
 .mast nav,.smallType{font:400 var(--tiny)/1.45 Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase}
 .mast nav{height:var(--bar);text-shadow:0 1px 12px #050a08}
@@ -510,8 +510,8 @@ body{--foil:#f1d6a8;--porcelain:#fff8ed;--etch:#eed6b05e;--tiny:clamp(10px,.75vw
 [data-look=Prive] .descriptor{font-style:italic}
 [data-look=Prive] .choices{justify-content:center}
 [data-look=Prive] .choices>*{font:500 clamp(18px,1.48vw,30px)/1 var(--display)}
-[data-look=Prive] .invitation,[data-look=Prive] #enter{color:#261d0f;background:#f0d9af;outline:1px solid #93704088;outline-offset:-5px}
-[data-look=Prive] .invitation:hover,[data-look=Prive] #enter:hover{background:#fff1d6}
+[data-look=Prive] .invitation,[data-look=Prive] #enter{color:#09140f;background:var(--gold);outline:1px solid #b8923f88;outline-offset:-5px}
+[data-look=Prive] .invitation:hover,[data-look=Prive] #enter:hover{background:#f7dfa0}
 [data-look=Prive] .invitation:focus-visible,[data-look=Prive] #enter:focus-visible{outline:2px solid #fff;outline-offset:4px}
 [data-look=Prive] .request{font:400 clamp(19px,1.5vw,32px)/1 var(--display);letter-spacing:.015em;text-transform:none}
 /* Maison — a fashion masthead and an invitation set as a single rule. */
@@ -527,9 +527,9 @@ body{--foil:#f1d6a8;--porcelain:#fff8ed;--etch:#eed6b05e;--tiny:clamp(10px,.75vw
 [data-look=Maison] .descriptor{font-size:clamp(18px,1.51vw,32px)}
 [data-look=Maison] .choices{justify-content:center;margin-top:clamp(30px,5svh,64px)}
 [data-look=Maison] .invitation{border-block:1px solid #efdab87a;font:400 var(--tiny)/1 Inter,sans-serif;text-transform:uppercase;letter-spacing:.23em;width:78%;justify-content:space-between;color:var(--foil);padding-inline:1.2vw}
-[data-look=Maison] .invitation:hover{background:#ebdabc;color:#1b1c12}
-[data-look=Maison] #enter{border:1px solid var(--foil);background:#202b21;color:var(--foil)}
-[data-look=Maison] #enter:hover{background:#efe3ca;color:#101b10}
+[data-look=Maison] .invitation:hover{background:var(--gold);color:#09140f}
+[data-look=Maison] #enter{border:1px solid var(--foil);background:#0e2018;color:var(--gold)}
+[data-look=Maison] #enter:hover{background:var(--gold);color:#09140f}
 /* Signature — small capitals and a softer rose-gold accent. */
 [data-look=Signature] .mast nav{font:400 clamp(18px,1.42vw,29px)/1 var(--display);letter-spacing:.01em;text-transform:none}
 [data-look=Signature] .request:after{display:none}
@@ -539,8 +539,8 @@ body{--foil:#f1d6a8;--porcelain:#fff8ed;--etch:#eed6b05e;--tiny:clamp(10px,.75vw
 [data-look=Signature] .compositions h1{font-size:clamp(80px,10.7vw,224px);margin:.19em auto .29em;letter-spacing:-.058em}
 [data-look=Signature] .choices>*,[data-look=Signature] .directoryLink{font:500 clamp(18px,1.46vw,30px)/1 var(--display)}
 [data-look=Signature] .browse{font-style:italic}
-[data-look=Signature] .invitation,[data-look=Signature] #enter{background:#f1c1ac;color:#321911;border-radius:100px}
-[data-look=Signature] .invitation:hover,[data-look=Signature] #enter:hover{background:#ffdfcd}
+[data-look=Signature] .invitation,[data-look=Signature] #enter{background:var(--gold);color:#09140f;border-radius:100px}
+[data-look=Signature] .invitation:hover,[data-look=Signature] #enter:hover{background:#b8923f;color:#fff9ee}
 [data-look=Signature] #exit{border-radius:100px}
 .stamp,#overview .emblem,.welcome h1 em,#entry .kicker,#overview .round{color:var(--foil)}
 #overview .emblem{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}

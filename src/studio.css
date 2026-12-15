@@ -19,13 +19,13 @@ h1 small{border-left:1px solid #ffffff55;padding:4px 0 4px 17px;margin-left:13px
 #state{color:#dfebd9;margin-right:14px;letter-spacing:0}
 .gold,.gold:hover{background:var(--gold);color:var(--ink)}
 .solid,.solid:hover{background:var(--ink);color:white}
-.danger{color:#962e4e}
+.danger{color:#8a4a2f}
 .solid:hover,.gold:hover{filter:brightness(1.1)}
 header button:hover,#live button:hover{background-color:#ffffff24;color:white}
 nav{background:#edece3;gap:3vw;border-bottom:1px solid var(--line)}
 nav button{border:none;border-radius:0;border-bottom:3px solid transparent;min-height:56px;padding:0}
-nav [aria-pressed=true]{border-color:#a22e55}
-nav button:hover{background:none;color:#a22e55}
+nav [aria-pressed=true]{border-color:#b8923f}
+nav button:hover{background:none;color:#8a6a2f}
 main{width:min(90%,1480px);display:grid;grid-template-columns:minmax(230px,25%) minmax(0,1fr);margin:0 auto}
 aside,article{padding:clamp(28px,3.5vw,60px) 0 60px;min-width:0}
 aside{padding-right:2.5vw;border-right:1px solid var(--line)}
