@@ -32,7 +32,7 @@ with sync_playwright() as p:
 
     check('7 sections in DOM', pg.eval_on_selector_all('main>section', 'els=>els.length') == 7)
     check('marker reads 07', '07' in pg.text_content('.marker .meter'))
-    check('masthead request link', pg.locator('header .request').count() == 1)
+    check('masthead carries only menu + emblem', pg.locator('header .request').count() == 0 and pg.locator('header .opener').count() == 1)
     check('footer #letters link', pg.locator('footer a[href="#letters"]').count() == 1)
     check('footer studio link', pg.locator('footer a[href="studio.html"]').count() == 1)
     pg.click('.mast .opener, .baseline .directoryLink[data-menu], header [data-menu] >> nth=0')

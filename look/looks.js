@@ -1,6 +1,5 @@
 const house=document.body.dataset.look
 const slimArrow=`<svg width="36" height="14" viewBox="0 0 36 14" fill="none" stroke="currentColor" aria-hidden="true"><path d="M1 7H34M27 1Q30 6 35 7Q30 8 27 13"/></svg>`
-const envelope=`<svg width="21" height="16" viewBox="0 0 22 16" fill="none" stroke="currentColor" aria-hidden="true"><path d="M1 1H21V15H1ZM1 1L11 9L21 1"/></svg>`
 const insignia='<img class="insignia" width="72" height="72" alt="" src="@@MARK@@">'
 function homeMark(){
  return '<a class="emblem" href="#home" aria-label="Makayla Moon home">'+insignia+'</a>'
@@ -9,22 +8,20 @@ $('#entry .crescent').outerHTML='<div class="stamp">'+insignia+'</div>'
 function masthead(){
  const menu=`<button class="opener" data-menu aria-label="Open site menu"><span></span><b>Menu</b></button>`
  const home=homeMark()
- const booking=`<a class="request" href="#booking" aria-label="${house==='Signature'?'Write to me':house==='Maison'?'Inquiries':'Private inquiry'}">${house==='Signature'?envelope+' <span>Write to me</span>':house==='Maison'?'Inquiries '+icon('up',15):'Private inquiry'}</a>`
  const pages=`<div class="chapters"><a href="#gallery">Gallery</a><a href="#platforms">Online</a><a href="#services">Services</a><a href="#etiquette">Etiquette</a></div>`
- return `<header class="mast"><nav aria-label="Primary">${house==='Maison'?home+pages+menu+booking:menu+home+booking}</nav></header>`
+ return `<header class="mast"><nav aria-label="Primary">${house==='Maison'?home+pages+menu:menu+home}</nav></header>`
 }
 function identity(){
  const city=`<p class="address smallType">${esc(content.copy.location)}</p>`
- const tour=`<button class="invitation" data-menu>Explore my world ${slimArrow}</button>`
  const bio=`<p class="descriptor">${esc(content.copy.bio)}</p>`
  const title=`<h1>Makayla <em>Moon</em></h1>`
  let hero
  if(house==='Prive'){
-  hero=`${city}${title}${bio}<div class="choices">${tour}</div>`
+  hero=`${city}${title}${bio}`
  }else if(house==='Maison'){
-  hero=`${city}<h1>Makayla <em>Moon</em></h1>${bio}<div class="choices">${tour}</div>`
+  hero=`${city}<h1>Makayla <em>Moon</em></h1>${bio}`
  }else{
-  hero=`${city}${title}${bio}<div class="choices">${tour}</div>`
+  hero=`${city}${title}${bio}`
  }
  const socials=`<div class="social">${external('Instagram',icon('ig',17))}${external('Twitch',icon('twitch',16))}${external('X',icon('x',16))}</div>`
  const scroll=`<a href="#platforms" class="onward smallType" aria-label="Scroll to online platforms"><span></span>Scroll</a>`
