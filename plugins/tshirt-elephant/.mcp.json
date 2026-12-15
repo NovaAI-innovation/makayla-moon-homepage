@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "tshirt-elephant": {
+      "type": "http",
+      "url": "https://mcp.tshirtelephant.com/mcp"
+    }
+  }
+}
