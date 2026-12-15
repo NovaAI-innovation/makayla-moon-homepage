@@ -15,20 +15,18 @@ function masthead(){
 }
 function identity(){
  const city=`<p class="address smallType">${esc(content.copy.location)}</p>`
- const gallery=`<a class="browse" href="#gallery">View gallery ${icon('up',14)}</a>`
  const tour=`<button class="invitation" data-menu>Explore my world ${slimArrow}</button>`
  const bio=`<p class="descriptor">${esc(content.copy.bio)}</p>`
  const title=`<h1>Makayla <em>Moon</em></h1>`
  let hero
  if(house==='Prive'){
-  hero=`${city}${title}${bio}<div class="choices">${tour}${gallery}</div>`
+  hero=`${city}${title}${bio}<div class="choices">${tour}</div>`
  }else if(house==='Maison'){
   hero=`${city}<h1>Makayla <em>Moon</em></h1>${bio}<div class="choices">${tour}</div>`
  }else{
-  hero=`${city}${title}${bio}<div class="choices"><a href="#gallery" class="invitation">View my gallery ${slimArrow}</a><button data-menu class="browse">Explore ${icon('up',14)}</button></div>`
+  hero=`${city}${title}${bio}<div class="choices">${tour}</div>`
  }
  const socials=`<div class="social">${external('Instagram',icon('ig',17))}${external('Twitch',icon('twitch',16))}${external('X',icon('x',16))}</div>`
  const scroll=`<a href="#platforms" class="onward smallType" aria-label="Scroll to online platforms"><span></span>Scroll</a>`
- const detail=house==='Prive'?`<a class="directoryLink smallType" href="#platforms">Online ${icon('up',14)}</a>`:house==='Maison'?`<button class="directoryLink smallType" data-menu>${icon('menu',20)} Menu</button>`:`<a class="directoryLink" href="#services">Services ${icon('up',14)}</a>`
- return `<div class="heroText compositions">${hero}</div><div class="baseline">${detail}${scroll}${socials}</div>`
+ return `<div class="heroText compositions">${hero}</div><div class="baseline">${scroll}${socials}</div>`
 }

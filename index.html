@@ -470,7 +470,7 @@ body{--foil:#f1d6a8;--porcelain:#fff8ed;--etch:#eed6b05e;--tiny:clamp(10px,.75vw
 .mast nav,.compositions,.baseline{color:var(--porcelain)}
 .mast nav,.smallType{font:400 var(--tiny)/1.45 Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase}
 .mast nav{height:var(--bar);text-shadow:0 1px 12px #050a08}
-.mast .emblem,.mast .request,.mast .opener,.mast .chapters a,.directoryLink,.onward,.choices>*{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:44px;position:relative;white-space:nowrap}
+.mast .emblem,.mast .request,.mast .opener,.mast .chapters a,.onward,.choices>*{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:44px;position:relative;white-space:nowrap}
 .mast nav svg,.mast .emblem,.mast .emblem[aria-current],.baseline .social a,.address{color:var(--foil)}
 .emblem{justify-self:center}
 .mast .request{justify-self:end}
@@ -480,15 +480,14 @@ body{--foil:#f1d6a8;--porcelain:#fff8ed;--etch:#eed6b05e;--tiny:clamp(10px,.75vw
 .opener span{position:relative;width:30px;height:9px;border-top:1px solid var(--foil)}
 .opener span:after{content:"";display:block;position:absolute;bottom:0;width:69%;border-bottom:1px solid var(--foil);transition:width .35s}
 .opener:hover span:after{width:100%}
-.request:after,.browse:after,.chapters a:after,.directoryLink:after{content:"";position:absolute;bottom:5px;width:100%;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.request:after,.chapters a:after{content:"";position:absolute;bottom:5px;width:100%;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .4s}
 .request:after{background:var(--foil);transform:scaleX(1);opacity:.75}
 .request:hover:after{transform:scaleX(.6)}
-.browse:hover:after,.chapters a:hover:after,.directoryLink:hover:after{transform:scaleX(1)}
+.chapters a:hover:after{transform:scaleX(1)}
 .baseline{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;position:absolute;inset:auto var(--edge) clamp(14px,3.6svh,56px)}
 .baseline .social{gap:11px}
 .baseline .social a{justify-content:center;width:34px;height:44px;transition:transform .3s}
 .baseline .social a:hover{transform:translateY(-3px);color:white}
-.directoryLink{justify-self:start}
 .onward{flex-direction:column;gap:8px;color:var(--foil);font-size:max(9px,.85em)}
 .onward span{width:1px;height:clamp(24px,4svh,52px);background:linear-gradient(transparent,var(--foil));transition:transform .4s}
 .onward:hover span{transform:translateY(4px)}
@@ -537,7 +536,7 @@ body{--foil:#f1d6a8;--porcelain:#fff8ed;--etch:#eed6b05e;--tiny:clamp(10px,.75vw
 [data-look=Signature] .address{display:flex;gap:16px;align-items:center}
 [data-look=Signature] .address:before{content:"";width:40px;height:1px;background:var(--foil)}
 [data-look=Signature] .compositions h1{font-size:clamp(80px,10.7vw,224px);margin:.19em auto .29em;letter-spacing:-.058em}
-[data-look=Signature] .choices>*,[data-look=Signature] .directoryLink{font:500 clamp(18px,1.46vw,30px)/1 var(--display)}
+[data-look=Signature] .choices>*{font:500 clamp(18px,1.46vw,30px)/1 var(--display)}
 [data-look=Signature] .browse{font-style:italic}
 [data-look=Signature] .invitation,[data-look=Signature] #enter{background:var(--gold);color:#09140f;border-radius:100px}
 [data-look=Signature] .invitation:hover,[data-look=Signature] #enter:hover{background:#b8923f;color:#fff9ee}
@@ -574,7 +573,6 @@ body{--foil:#f1d6a8;--porcelain:#fff8ed;--etch:#eed6b05e;--tiny:clamp(10px,.75vw
  [data-look=Maison] .mast .opener{display:inline-flex;order:-1}
  [data-look=Maison] .emblem{justify-self:center}
  .choices .invitation svg{width:23px}
- [data-look=Maison] .directoryLink{visibility:hidden}
  .descriptor{font-size:18px}
 }
 @media(max-width:760px){
@@ -600,7 +598,7 @@ body{--foil:#f1d6a8;--porcelain:#fff8ed;--etch:#eed6b05e;--tiny:clamp(10px,.75vw
  #home .choices .invitation{min-height:47px;gap:12px;padding:0 19px}
  #home .choices>*{font-size:clamp(16px,4.45vw,20px)}
  .baseline{inset:auto var(--edge) 12px;display:flex;justify-content:center}
- .baseline .onward,.baseline .social,.baseline .directoryLink{display:none}
+ .baseline .onward,.baseline .social{display:none}
  [data-look=Prive] .baseline{min-height:34px}
  [data-look=Prive] .compositions{margin-top:-40px}
  [data-look=Prive] .compositions h1{margin:.13em auto .28em}
@@ -612,7 +610,6 @@ body{--foil:#f1d6a8;--porcelain:#fff8ed;--etch:#eed6b05e;--tiny:clamp(10px,.75vw
  [data-look=Signature] .address{justify-content:center}
  [data-look=Signature] .address:after{content:"";width:32px;height:1px;background:var(--foil)}
  [data-look=Signature] .address:before{width:32px}
- :is([data-look=Maison],[data-look=Signature]) .baseline .onward{display:flex;flex-direction:row;gap:10px}
  .onward span{height:22px}
 }
 @media(max-width:370px){
@@ -1194,22 +1191,20 @@ function masthead(){
 }
 function identity(){
  const city=`<p class="address smallType">${esc(content.copy.location)}</p>`
- const gallery=`<a class="browse" href="#gallery">View gallery ${icon('up',14)}</a>`
  const tour=`<button class="invitation" data-menu>Explore my world ${slimArrow}</button>`
  const bio=`<p class="descriptor">${esc(content.copy.bio)}</p>`
  const title=`<h1>Makayla <em>Moon</em></h1>`
  let hero
  if(house==='Prive'){
-  hero=`${city}${title}${bio}<div class="choices">${tour}${gallery}</div>`
+  hero=`${city}${title}${bio}<div class="choices">${tour}</div>`
  }else if(house==='Maison'){
   hero=`${city}<h1>Makayla <em>Moon</em></h1>${bio}<div class="choices">${tour}</div>`
  }else{
-  hero=`${city}${title}${bio}<div class="choices"><a href="#gallery" class="invitation">View my gallery ${slimArrow}</a><button data-menu class="browse">Explore ${icon('up',14)}</button></div>`
+  hero=`${city}${title}${bio}<div class="choices">${tour}</div>`
  }
  const socials=`<div class="social">${external('Instagram',icon('ig',17))}${external('Twitch',icon('twitch',16))}${external('X',icon('x',16))}</div>`
  const scroll=`<a href="#platforms" class="onward smallType" aria-label="Scroll to online platforms"><span></span>Scroll</a>`
- const detail=house==='Prive'?`<a class="directoryLink smallType" href="#platforms">Online ${icon('up',14)}</a>`:house==='Maison'?`<button class="directoryLink smallType" data-menu>${icon('menu',20)} Menu</button>`:`<a class="directoryLink" href="#services">Services ${icon('up',14)}</a>`
- return `<div class="heroText compositions">${hero}</div><div class="baseline">${detail}${scroll}${socials}</div>`
+ return `<div class="heroText compositions">${hero}</div><div class="baseline">${scroll}${socials}</div>`
 }
 </script><!--
 Copyright 2015 the Cormorant Project Authors (github.com/CatharsisFonts/Cormorant)
