@@ -33,7 +33,7 @@ tools/
   carve.py                 SVG  ->  gold-relief PNG (needs playwright)
 tests/
   check_index.py           18 functional checks against dist/index.html
-  check_studio.py          13 checks incl. export round trip
+  check_studio.py          22 checks incl. metrics + export round trip
   shoot.py                 preview screenshots into preview/
 patches/                                         historical one-shot edits, kept for provenance
 preview/                                         screenshots of the built site
@@ -61,7 +61,7 @@ Both are deterministic: rebuilding from unchanged sources reproduces the committ
 | --- | --- |
 | `index.html` | Seven sections — Home, Platforms, Gallery, Services, Etiquette, Booking, **Moon Letters**. Self-contained: fonts and photographs embedded as data URIs; the Content-Security-Policy allows no network requests. |
 | `newsletter.html` | Full opt-in flow: email **and** SMS, age confirmation, consent copy, double-opt-in and unsubscribe deep links. Calls `/api/newsletter/` when that API exists; on `file://` it runs a clearly-labelled local preview mode. |
-| `studio.html` | Creator Studio — edit collections, captions, alt text, page images, colour direction, page copy and platform links; preview (incl. phone view) and export the website. Drafts live in the browser (IndexedDB); nothing is uploaded. Exports include the `#letters` section. |
+| `studio.html` | Creator Studio — a **Metrics** dashboard (weekly audience readings, KPI cards, series trend chart, CSV export), plus the CMS: edit collections, captions, alt text, page images, colour direction, page copy and platform links; preview (incl. phone view) and export the website. Drafts and readings live in the browser (IndexedDB); nothing is uploaded. Exports include the `#letters` section. |
 
 ### The three ways to sign up
 
@@ -92,6 +92,6 @@ Then visit `http://localhost:8080/`. The standalone signup flow uses its local-p
 python -m pip install playwright && python -m playwright install chromium   # once
 python -I tools/build.py
 python -I tests/check_index.py     # 18/18
-python -I tests/check_studio.py    # 13/13 incl. export round trip
+python -I tests/check_studio.py    # 22/22 incl. metrics + export round trip
 python -I tests/shoot.py           # refresh preview/
 ```

@@ -1,12 +1,33 @@
 const $=s=>document.querySelector(s)
 const titles={home:'Home',platforms:'Platforms',services:'Services',etiquette:'Etiquette',booking:'Booking'}
 const labels={location:'Entry and home location',bio:'Home introduction',gallery:'Gallery subtitle',services:'Services introduction',etiquette:'Etiquette introduction',booking:'Booking introduction'}
+// Metrics readings are a weekly snapshot, kept in this browser only.
+const metricFields=[['email','Email subscribers'],['sms','Text subscribers'],['instagram','Instagram'],['tiktok','TikTok'],['x','X'],['twitch','Twitch'],['visits','Site visits'],['inquiries','Booking inquiries']]
+const SERIES={email:['Email list',r=>r.email],sms:['Text list',r=>r.sms],following:['Social following',r=>socialTotal(r)],visits:['Site visits',r=>r.visits],inquiries:['Booking inquiries',r=>r.inquiries]}
+const socialTotal=r=>r.instagram+r.tiktok+r.x+r.twitch
+const fmt=n=>Number(n).toLocaleString('en-CA')
+const readingDate=d=>new Date(d+'T12:00:00').toLocaleDateString('en-CA',{month:'short',day:'numeric'})
+const SAMPLES=[
+ ['2026-09-28',318,62,11840,8120,1950,585,640,3],
+ ['2026-10-05',331,66,11950,8240,1972,590,715,4],
+ ['2026-10-12',344,69,12060,8360,1990,596,688,5],
+ ['2026-10-19',352,73,12180,8470,2005,601,802,4],
+ ['2026-10-26',366,76,12330,8580,2028,607,760,6],
+ ['2026-11-02',379,80,12470,8700,2044,612,910,5],
+ ['2026-11-09',391,83,12560,8810,2060,618,845,7],
+ ['2026-11-16',405,86,12680,8950,2076,624,1020,6],
+ ['2026-11-23',418,90,12790,9070,2091,630,930,8],
+ ['2026-11-30',430,92,12860,9180,2105,636,1080,7],
+ ['2026-12-07',441,95,12905,9340,2112,642,990,9],
+ ['2026-12-14',452,98,12960,9470,2120,648,1105,8]
+].map(([date,email,sms,instagram,tiktok,x,twitch,visits,inquiries])=>({date,email,sms,instagram,tiktok,x,twitch,visits,inquiries,sample:true}))
 const uid=()=> 'p'+crypto.randomUUID().replaceAll('-','')
 const number=i=>String(i+1).padStart(2,'0')
 const current=()=>draft.sets[index]
 const first=()=>Object.keys(draft.photos)[0]
 const root=$('#workspace')
-let draft=content,index=0,tab='sets',photoId='p0',db,saveTimer,rev=0,toast,action,adding=false
+let draft=content,index=0,tab='metrics',photoId='p0',db,saveTimer,rev=0,toast,action,adding=false
+let readings=[],metricsSeries='email'
 const state=t=>$('#state').textContent=t
 function notify(text){
  clearTimeout(toast)
@@ -30,14 +51,30 @@ function dirty(){
 }
 function openDraft(){
  try{
-  const req=indexedDB.open('makayla-moon-studio-1',1)
-  req.onupgradeneeded=()=>req.result.createObjectStore('drafts')
+  const req=indexedDB.open('makayla-moon-studio-1',2)
+  req.onupgradeneeded=()=>{
+   const store=req.result
+   if(!store.objectStoreNames.contains('drafts'))store.createObjectStore('drafts')
+   if(!store.objectStoreNames.contains('metrics'))store.createObjectStore('metrics')
+  }
   req.onerror=()=>ready()
   req.onsuccess=()=>{
    db=req.result
-   const read=db.transaction('drafts').objectStore('drafts').get('draft')
-   read.onsuccess=()=>{if(read.result)draft=read.result;ready()}
-   read.onerror=()=>{db=null;ready()}
+   let pending=2
+   const done=()=>{if(--pending===0)ready()}
+   try{
+    const read=db.transaction('drafts').objectStore('drafts').get('draft')
+    read.onsuccess=()=>{if(read.result)draft=read.result;done()}
+    read.onerror=()=>{db=null;done()}
+   }catch{db=null;done()}
+   try{
+    const stored=db.transaction('metrics').objectStore('metrics').get('readings')
+    stored.onsuccess=()=>{
+     if(Array.isArray(stored.result))readings=stored.result.filter(isReading).sort((a,b)=>b.date.localeCompare(a.date))
+     done()
+    }
+    stored.onerror=done
+   }catch{done()}
   }
  }catch{ready()}
 }
@@ -159,6 +196,104 @@ function pages(){
  <article><h2>Page text</h2><div class="fields">${Object.entries(labels).map(([k,v],i)=>field(v,'copy.'+k,draft.copy[k],[38,90,42][i]||320,i>=3)).join('')}</div>
  <h2>Platforms & links</h2><p>Use a full https:// address. Clear a field to hide that link.</p><div class="fields">${Object.entries(draft.links).map(([k,v])=>field(k,'links.'+k,v,1000)).join('')}</div></article>`
 }
+function isReading(r){
+ return !!r&&/^\d{4}-\d{2}-\d{2}$/.test(r.date)&&metricFields.every(([k])=>Number.isInteger(r[k])&&r[k]>=0)
+}
+function metricsData(){return readings.length?readings:SAMPLES}
+function saveMetrics(){
+ if(!db)return
+ try{db.transaction('metrics','readwrite').objectStore('metrics').put(readings,'readings')}
+ catch{notify('Readings stay in this tab only. Save a backup of your site separately.')}
+}
+function delta(now,before){
+ if(!Number.isInteger(before))return ''
+ const d=now-before
+ return `<span class="delta ${d>0?'up':d<0?'down':''}">${d>0?'+':''}${fmt(d)} <small>this week</small></span>`
+}
+function kpis(){
+ const data=metricsData().slice().sort((a,b)=>b.date.localeCompare(a.date))
+ const [now,prev]=data
+ if(!now)return '<p>No readings yet. Add one to start the dashboard.</p>'
+ const cards=[['email','Email subscribers'],['sms','Text subscribers'],['following','Social following'],['visits','Site visits'],['inquiries','Booking inquiries']]
+ return `<div class="kpis">${cards.map(([key,name])=>`<div class="card"><small>${name}</small><b>${fmt(SERIES[key][1](now))}</b>${delta(SERIES[key][1](now),prev&&SERIES[key][1](prev))}</div>`).join('')}</div>`
+}
+function chart(){
+ const data=metricsData().slice().sort((a,b)=>a.date.localeCompare(b.date))
+ const [name,get]=SERIES[metricsSeries]
+ const values=data.map(get)
+ if(!values.length)return '<p class="muted">Add a reading to draw the trend.</p>'
+ const narrow=innerWidth<560
+ const w=narrow?360:640,h=narrow?210:250,left=narrow?34:46,right=narrow?10:16,top=18,bottom=34
+ let max=Math.max(...values,1),min=Math.min(...values,0)
+ if(max===min){min=Math.max(0,Math.floor(max*.9));max=Math.ceil(max*1.1)}
+ const span=max-min||1
+ const x=i=>data.length===1?w/2:left+i*(w-left-right)/(data.length-1)
+ const y=v=>top+(1-(v-min)/span)*(h-top-bottom)
+ const points=values.map((v,i)=>[x(i),y(v)])
+ const line=points.map(([px,py])=>`${px.toFixed(1)},${py.toFixed(1)}`).join(' ')
+ const area=`M${left},${h-bottom} L${line.replaceAll(' ', ' L')} L${points.at(-1)[0].toFixed(1)},${h-bottom} Z`
+ const ticks=[0,1,2].map(i=>Math.round(min+span*i/2))
+ return `<svg class="chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="${name}: ${fmt(values.at(-1))} in the latest reading, ${values.length} readings shown.">
+ ${ticks.map(t=>`<line x1="${left}" x2="${w-right}" y1="${y(t)}" y2="${y(t)}" class="grid"/><text x="${left-7}" y="${y(t)+4}" text-anchor="end">${fmt(t)}</text>`).join('')}
+ <path d="${area}" class="area"/><polyline points="${line}" class="line"/>
+ ${points.map(([px,py],i)=>`<circle cx="${px}" cy="${py}" r="${i===points.length-1?5:3.5}" class="${i===points.length-1?'last':'dot'}"><title>${readingDate(data[i].date)}: ${fmt(values[i])}</title></circle>`).join('')}
+ <text x="${left}" y="${h-10}" class="axis">${readingDate(data[0].date)}</text>
+ <text x="${w-right}" y="${h-10}" text-anchor="end" class="axis">${readingDate(data.at(-1).date)}</text>
+ </svg>`
+}
+function metricRows(){
+ const data=metricsData().slice().sort((a,b)=>b.date.localeCompare(a.date))
+ return `<div class="tableWrap"><table class="readings"><thead><tr><th scope="col">Week of</th><th scope="col">Email</th><th scope="col">Text</th><th scope="col">Social</th><th scope="col">Visits</th><th scope="col">Inquiries</th><th scope="col"><span class="sr">Actions</span></th></tr></thead><tbody>
+ ${data.map(r=>`<tr><td>${readingDate(r.date)}${r.sample?'<small class="sampleTag">sample</small>':''}</td><td>${fmt(r.email)}</td><td>${fmt(r.sms)}</td><td>${fmt(socialTotal(r))}</td><td>${fmt(r.visits)}</td><td>${fmt(r.inquiries)}</td><td>${readings.length?`<button class="del" data-act="delReading" data-id="${r.date}" aria-label="Remove reading for ${readingDate(r.date)}">Remove</button>`:''}</td></tr>`).join('')}
+ </tbody></table></div>`
+}
+function metrics(){
+ const data=metricsData(),latest=data.slice().sort((a,b)=>b.date.localeCompare(a.date))[0]
+ return `<aside><div class="row spread"><h2>Metrics</h2>${btn('+ Reading','addReading','','solid')}</div>
+ <p>${readings.length?'Saved in this browser only. Keep a copy with Export CSV.':'Sample readings for layout only. Add yours to replace them.'}</p>
+ ${latest?`<p class="stampDate">Latest · ${readingDate(latest.date)}</p>`:''}
+ <div class="row">${btn('Export CSV','csv')}${readings.length?btn('Clear','clearReadings','','danger'):''}</div>
+ <p class="muted">One reading per week works best. Blank fields carry the previous reading, or start at zero.</p></aside>
+ <article><h2>Audience overview</h2>${kpis()}
+ <div class="row spread trend"><h3>Trend</h3><div class="row">${Object.entries(SERIES).map(([k,[name]])=>`<button data-act="series" data-id="${k}" aria-pressed="${k===metricsSeries}">${name}</button>`).join('')}</div></div>
+ ${chart()}
+ <h3>All readings</h3>${metricRows()}</article>`
+}
+function readingDialog(){
+ const today=new Date().toISOString().slice(0,10)
+ // Carry forward only real readings; sample figures must never become saved data.
+ const latest=readings.slice().sort((a,b)=>b.date.localeCompare(a.date))[0]
+ $('#reading').innerHTML=`<form method="dialog"><div class="row spread"><h2>Add a reading</h2><button type="button" data-act="closeReading">Close ×</button></div>
+ <p>${readings.length?'Weekly snapshot for your dashboard.':'Your first reading replaces the sample data.'} An existing date updates in place.</p>
+ <div class="fields"><label>Week of<input type="date" name="date" value="${today}" max="${today}" required></label>
+ ${metricFields.map(([k,name])=>`<label>${name}<input type="number" name="${k}" min="0" max="1000000000" step="1" inputmode="numeric" value="${latest?latest[k]:''}" placeholder="${latest?latest[k]:0}">`).join('')}</div>
+ <p class="muted">A blank field reuses the previous reading${latest?'':' or starts at zero'}.</p>
+ <div class="row"><button class="solid" type="submit">Save reading</button><button type="button" data-act="clearReadingFields">Clear fields</button></div></form>`
+ $('#reading').showModal()
+ $('#reading form').onsubmit=e=>{
+  e.preventDefault()
+  const form=e.target,date=form.elements.date.value
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return notify('Choose the week this reading covers.')
+  const next={date,sample:false}
+  for(const [k,name] of metricFields){
+   const raw=form.elements[k].value.trim()
+   const n=raw===''?(latest?latest[k]:0):Number(raw)
+   if(!Number.isInteger(n)||n<0||n>1000000000)return notify('Enter whole numbers from zero for '+name.toLowerCase()+'.')
+   next[k]=n
+  }
+  const existed=readings.some(r=>r.date===date)
+  readings=readings.filter(r=>r.date!==date).concat(next).sort((a,b)=>b.date.localeCompare(a.date))
+  saveMetrics();$('#reading').close();render()
+  notify((existed?'Updated':'Added')+' the reading for '+readingDate(date)+'.')
+ }
+}
+function csv(){
+ const data=metricsData().slice().sort((a,b)=>a.date.localeCompare(b.date))
+ const head=['date',...metricFields.map(([k])=>k)]
+ const body=[head.join(','),...data.map(r=>[r.date,...metricFields.map(([k])=>r[k])].join(','))].join('\r\n')
+ download('Moon-Metrics-'+new Date().toISOString().slice(0,10)+'.csv','text/csv;charset=utf-8',body)
+ notify('CSV prepared for your spreadsheet.')
+}
 function backups(){
  return `<aside><h2>Backups</h2><p>Keep Studio and your backups private. Both contain unpublished material.</p></aside>
  <article><h2>Your local draft</h2><p>Keep one Studio tab open at a time. Automatic saves belong to this browser and can disappear if its data is cleared or the file moves. Save a backup before switching browsers or devices.</p>
@@ -168,7 +303,7 @@ function backups(){
  <h2>Photography</h2><p>Use JPEG, PNG or WebP. Studio saves a compressed copy up to 1920 pixels on its longest side. Keep the originals separately. Every image increases the download size, so keep each release curated.</p></article>`
 }
 function render(){
- root.innerHTML=({sets:collections,library,pages,backup:backups})[tab]()
+ root.innerHTML=({metrics,sets:collections,library,pages,backup:backups})[tab]()
  document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(tab===b.dataset.tab)))
  if(tab==='sets')tones()
 }
@@ -264,6 +399,19 @@ document.addEventListener('click',e=>{
  const {act,id,tab:dest}=b.dataset,n=Number(id),s=current()
  if(dest)return switchTab(dest)
  switch(act){
+  case 'addReading':return readingDialog()
+  case 'closeReading':return $('#reading').close()
+  case 'clearReadingFields':
+   e.target.closest('form').querySelectorAll('input[type=number]').forEach(input=>input.value='')
+   return
+  case 'delReading':
+   if(!confirm('Remove the reading for '+readingDate(id)+' from this browser?'))return
+   readings=readings.filter(r=>r.date!==id);saveMetrics();return render()
+  case 'clearReadings':
+   if(!confirm('Remove every reading saved in this browser? The sample readings return until you add your own.'))return
+   readings=[];saveMetrics();return render()
+  case 'csv':return csv()
+  case 'series':metricsSeries=id;return render()
   case 'set':index=n;return switchTab('sets')
   case 'new':draft.sets.push({title:'New collection',theme:'auto',story:'',photos:[],visible:false});index=draft.sets.length-1;scrollTo(0,0);break
   case 'removeSet':

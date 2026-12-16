@@ -11,6 +11,10 @@ The two browser files work locally. Open them in a current desktop Chromium brow
 5. Enable Include in website for finished sets. The first public collection supplies the gallery cover and Explore thumbnail. In Pages & links choose the other page images and colour directions, revise introductions and review external HTTPS links. Clear a link to hide it.
 6. Preview the public result, including Phone view. Export website downloads a complete HTML file. Inspect that file before sharing. Uploading or deploying it is a separate operation.
 
+## Metrics
+
+Studio opens on a dashboard of weekly readings: email and text subscribers, social following (Instagram, TikTok, X, Twitch), site visits and booking inquiries. Add one reading per week; blank fields reuse the previous numbers. KPI cards compare the latest week with the one before, the trend chart switches between series, and Export CSV produces a spreadsheet-ready file. Readings are stored only in this browser, separately from the site draft, so a site backup does not include them — export a CSV if you need a copy. Sample readings are shown until you add your first real one.
+
 ## Newsletter
 
 Keep newsletter.html next to your exported website. In local previews it sends nothing. For signup, use the Makayla Moon Newsletter server package at the same HTTPS origin and place the exported visitor file at public/index.html. Keep Studio and private drafts off the public server.
@@ -21,7 +25,7 @@ Drafts use IndexedDB in the current browser. Local file storage may be unavailab
 
 ## Boundaries
 
-The existing photos, creative copy and palettes are placeholders. Review rates, terms, availability, links and photography with the owner before launch. The request, calendar and email screens remain demonstrations. Use sample details only. No account service, server, analytics, live delivery or automatic deployment is connected. The single-file format embeds assets upfront. Keep releases small. For production hosting, consider serving appropriately sized image variants separately.
+The existing photos, creative copy and palettes are placeholders. Review rates, terms, availability, links and photography with the owner before launch. The request, calendar and email screens remain demonstrations. Use sample details only. The metrics dashboard holds only numbers you type in; no account service, server, analytics feed, live delivery or automatic deployment is connected. The single-file format embeds assets upfront. Keep releases small. For production hosting, consider serving appropriately sized image variants separately.
 
 ## Rebuild
 

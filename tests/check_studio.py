@@ -25,7 +25,33 @@ with sync_playwright() as p:
 
     check('studio loads, draft open', 'draft' in pg.text_content('#state').lower() or 'memory' in pg.text_content('#state').lower())
     tabs = pg.eval_on_selector_all('nav [data-tab]', 'els=>els.map(e=>e.dataset.tab)')
-    check('four tabs', tabs == ['sets', 'library', 'pages', 'backup'])
+    check('five tabs', tabs == ['metrics', 'sets', 'library', 'pages', 'backup'])
+    check('metrics opens first', 'Audience overview' in pg.text_content('#workspace'))
+
+    # metrics dashboard: sample data, chart, add reading, persistence in IndexedDB
+    check('five KPI cards', pg.locator('.card').count() == 5)
+    check('chart plots every sample reading', pg.locator('.chart circle').count() == 12)
+    check('sample rows are labelled', pg.locator('.sampleTag').count() == 12)
+    pg.click('button[data-act="series"][data-id="visits"]')
+    check('trend switches series', 'Site visits' in pg.get_attribute('.chart', 'aria-label'))
+    pg.click('button[data-act="addReading"]')
+    pg.wait_for_selector('#reading[open]')
+    check('blank reading starts empty, not prefilled from samples', pg.input_value('#reading input[name=email]') == '')
+    pg.fill('#reading input[name=date]', '2026-12-15')
+    pg.fill('#reading input[name=email]', '460')
+    pg.fill('#reading input[name=sms]', '101')
+    pg.fill('#reading input[name=visits]', '1200')
+    pg.fill('#reading input[name=inquiries]', '10')
+    pg.click('#reading button[type=submit]')
+    pg.wait_for_timeout(300)
+    check('first real reading replaces samples', pg.locator('.readings tbody tr').count() == 1 and pg.locator('.sampleTag').count() == 0)
+    pg.reload()
+    pg.wait_for_function("document.querySelector('#state') && !/Opening/.test(document.querySelector('#state').textContent)")
+    pg.wait_for_timeout(250)
+    check('readings survive reload', pg.locator('.readings tbody tr').count() == 1 and '460' in pg.text_content('.card b'))
+    with pg.expect_download() as csv:
+        pg.click('button[data-act="csv"]')
+    check('CSV export downloads', csv.value.suggested_filename.endswith('.csv'))
 
     for tab, marker in [('sets', 'Collections'), ('library', 'Photo details'), ('pages', 'Page text'), ('backup', 'Backups')]:
         pg.click(f'nav [data-tab="{tab}"]')

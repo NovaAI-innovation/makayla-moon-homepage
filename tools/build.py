@@ -1,6 +1,6 @@
 """Build the deployable pages from this repo's sources.
 
-Outputs dist/index.html, dist/studio.html, dist/newsletter.html.
+Outputs dist/index.html, dist/studio.html, dist/newsletter.html, dist/booking.html.
 Standard library only. Run from anywhere: python tools/build.py [out_dir]
 """
 from pathlib import Path
@@ -76,3 +76,9 @@ print('studio.html', (OUT / 'studio.html').stat().st_size)
 # ---------------------------------------------------------------- newsletter
 (OUT / 'newsletter.html').write_bytes((SRC / 'newsletter.html').read_bytes())
 print('newsletter.html', (OUT / 'newsletter.html').stat().st_size)
+
+# ---------------------------------------------------------------- booking (free-scroll standalone)
+booking = read('booking.html').replace('@@STYLE@@', css).replace('@@DATA@@', encode({'copy': data['copy']})).replace('@@SCRIPT@@', read('booking-script.js'))
+booking = booking.replace('</title>', '</title>' + chr(10) + favicons, 1)
+(OUT / 'booking.html').write_text(booking, encoding='utf8')
+print('booking.html', (OUT / 'booking.html').stat().st_size)

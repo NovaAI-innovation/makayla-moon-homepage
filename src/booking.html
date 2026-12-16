@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src data:; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<title>Makayla Moon · Booking</title>
+<style>
+@@STYLE@@
+</style>
+<style>
+/* Booking page — free scroll, no snapping, comfortable widths */
+html{scroll-snap-type:none!important}
+.bookingPage{max-width:980px;margin:0 auto;padding:calc(clamp(74px,7vw,102px) + 20px) 6vw 80px}
+.bookingPage .col{max-width:640px;margin:0 auto}
+.bookingPage h1{font-size:clamp(44px,5vw,72px);margin:.16em 0 .3em}
+.bookingPage .kicker{margin-bottom:8px}
+.bookingPage .intro{margin-bottom:28px}
+.bookingPage .fieldBlock{border:1px solid var(--line);background:linear-gradient(130deg,#16302a99,#0b1b17d9);padding:clamp(22px,3vw,40px)}
+.bookingPage fieldset{margin-bottom:28px}
+.bookingPage .pair,.bookingPage label{margin-bottom:16px}
+.bookingPage input,.bookingPage select,.bookingPage textarea{font-size:16px;padding:12px;border-radius:0}
+.bookingPage .actions{margin-top:20px}
+</style>
+</head>
+<body>
+<header><nav aria-label="Primary"><div><a href="./">Back to site</a></div><a class="brand" href="./">Makayla Moon</a><div><a href="./#services">Services</a><a href="./#etiquette">Etiquette</a><a class="book" href="./#letters">Letters</a></div></nav></header>
+
+<main class="bookingPage">
+<div class="col">
+<p class="kicker">Booking</p>
+<h1>Make a <em>request</em></h1>
+<p class="intro" id="bookingIntro"></p>
+<div class="fieldBlock">
+<div id="formHost"></div>
+</div>
+<p class="hint" style="margin-top:28px">Dates are for ages 21 and over. Please be honest in your first message — screening and deposits are arranged by email. <a href="./#etiquette">Read the etiquette notes first</a>.</p>
+</div>
+</main>
+<footer><p style="text-align:center;padding:0 24px">Makayla Moon · Edmonton · Edmonton time for all appointments</p></footer>
+<script type="application/json" id="content">@@DATA@@</script>
+<script>@@SCRIPT@@</script>
+</body>
+</html>

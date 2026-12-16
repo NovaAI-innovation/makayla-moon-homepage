@@ -28,8 +28,8 @@ const arrow = icon('arr',20)
 const external = (name,txt=name)=>!accounts[name]?"":`<a href="${esc(accounts[name])}" target="_blank" rel="noopener noreferrer" aria-label="${name}, opens in a new tab">${txt} ${icon('up',14)}</a>`
 const closeBtn = `<button class="round" data-close aria-label="Close">${icon('close')}</button>`
 const controls = type=>`<button type="button" class="round prev" data-${type}="-1" aria-label="Previous">${arrow}</button><span class="small" aria-live="polite"></span><button type="button" class="round" data-${type}="1" aria-label="Next">${arrow}</button>`
-const sections = ['home','platforms','gallery','services','etiquette','booking','letters']
-const tiles = ['home','platforms','gallery','services','booking']
+const sections = ['home','platforms','gallery','services','etiquette','letters']
+const tiles = ['home','platforms','gallery','services','letters']
 const directory=[
  ['heart','Follow',['Instagram','TikTok','X']],
  ['live','Watch live',['Twitch','Kick','Chaturbate']],
@@ -59,7 +59,7 @@ const policies = [
  ['VIP arrangements',`<p>Monthly or quarterly arrangements include priority scheduling. They are prepaid, do not renew automatically and cannot be applied to existing dates.</p><p>Use your VIP time within 30 days. I may be able to offer a seven-day extension in an emergency. Arrangements are non-refundable.</p>${choice(17,'Ask about VIP')}`]
 ]
 const etiquette=[
- ['Making a first request',`<p>Please start with the <a href="#booking">request form</a>. Tell me your plans, timing and location. For a first meeting, I handle screening and deposits over email. Once those are complete we can arrange to talk by phone or text.</p><p>Allow time for a reply before making travel plans. I’ll confirm the details with you personally.</p>`],
+  ['Making a first request',`<p>Please start with the <a href="pay-card.html">request form</a>. Tell me your plans, timing and location. For a first meeting, I handle screening and deposits over email. Once those are complete we can arrange to talk by phone or text.</p><p>Allow time for a reply before making travel plans. I’ll confirm the details with you personally.</p>`],
  ['Before we meet',`<p>Please arrive on time, freshly showered and ready to enjoy our time together. If you’re running behind, let me know. Please avoid arriving early.</p><p>Leave the agreed amount in an unsealed envelope somewhere visible when we meet. In public, a card or a small gift bag works well.</p><p>Your booking is for time and companionship. Respect, mutual consent and clear boundaries matter to me. If you have a particular request, please ask ahead of time.</p>`],
  ['Overnights & travel',`<p>Let me know what you’d like your evening to look like. For multiple nights, please allow six to seven hours of sleep each night. On stays of 24 hours or longer, I need two to three hours of quiet time each day.</p><p>I arrange my own flights. Please review the <a href="#services" data-expand="service2">travel details</a> and <a href="#services" data-expand="service4">deposit policy</a> before finalizing plans.</p>`]
 ]
@@ -68,7 +68,7 @@ const marker=(i)=>`<div class="marker"><span class="meter small">${pad(i+1)} <i 
 const exploreButton = `<button class="explore small" aria-label="Explore" data-menu>${icon('grid',16)}<span>Explore</span></button>`
 function layout(){
  return `<a class="skip" href="#home">Skip to content</a>
- <header><nav aria-label="Primary"><div>${exploreButton}<a href="#gallery">Gallery</a><a href="#platforms">Platforms</a></div>${brand}<div><a href="#services">Services</a><a href="#etiquette">Etiquette</a><a class="book" href="#booking">Booking ${icon('up',15)}</a></div></nav></header>
+  <header><nav aria-label="Primary"><div>${exploreButton}<a href="#gallery">Gallery</a><a href="#platforms">Platforms</a></div>${brand}<div><a href="#services">Services</a><a href="#etiquette">Etiquette</a><a class="book" href="pay-card.html">Support ${icon('up',15)}</a></div></nav></header>
  <main>
  <section id="home" class="forest stage" tabindex="-1">
  <div class="heroPic">${picture(0,'',true)}</div>
@@ -82,12 +82,12 @@ function layout(){
  ${directory.filter(row=>row[2].some(n=>accounts[n])).map(([ic,title,links])=>`<div class="linkRow"><h3>${icon(ic,21)}${title}</h3><div>${links.map(n=>external(n)).join('')}</div></div>`).join('')}
  </div>${marker(1)}</section>
  ${galleryMarkup()}
- <section id="services" class="editorial" tabindex="-1"><div class="columns"><div class="portrait"><div class="pin">${picture(3)}<p class="small">Edmonton &nbsp; / &nbsp; Available for travel</p></div></div>
- <div class="reading"><p class="kicker">Services & rates</p><h2>Time <em>together</em></h2><p class="intro">${esc(content.copy.services)}</p>${accordion(policies,'service')}<a class="button primary" href="#booking">Request a date ${arrow}</a></div></div>${marker(3)}</section>
- <section id="etiquette" class="editorial reverse" tabindex="-1"><div class="columns"><div class="portrait"><div class="pin">${picture(7)}<p class="small">Makayla Moon &nbsp; / &nbsp; Etiquette</p></div></div><div class="reading"><p class="kicker">Etiquette</p><h2>Before <em>we meet</em></h2><p class="intro">${esc(content.copy.etiquette)}</p>${accordion(etiquette,'guide')}<a class="button" href="#booking">Start a request ${arrow}</a></div></div>${marker(4)}</section>
- <section id="booking" class="editorial" tabindex="-1"><div class="columns"><div class="portrait"><div class="pin">${picture(4)}<p class="small">Private requests &nbsp; / &nbsp; Edmonton</p></div></div><div class="reading"><p class="kicker">Booking</p><h2>Make a <em>request</em></h2>
- <p class="intro">${esc(content.copy.booking)}</p>
- ${formMarkup()}</div></div>${marker(5)}</section>
+  <section id="services" class="editorial" tabindex="-1"><div class="columns"><div class="portrait"><div class="pin">${picture(3)}<p class="small">Edmonton &nbsp; / &nbsp; Available for travel</p></div></div>
+  <div class="reading"><p class="kicker">Services & rates</p><h2>Time <em>together</em></h2><p class="intro">${esc(content.copy.services)}</p>${accordion(policies,'service')}<a class="button primary" href="pay-card.html">Request a date ${arrow}</a></div></div>${marker(3)}</section>
+  <section id="etiquette" class="editorial reverse" tabindex="-1"><div class="columns"><div class="portrait"><div class="pin">${picture(7)}<p class="small">Makayla Moon &nbsp; / &nbsp; Etiquette</p></div></div><div class="reading"><p class="kicker">Etiquette</p><h2>Before <em>we meet</em></h2><p class="intro">${esc(content.copy.etiquette)}</p>${accordion(etiquette,'guide')}<a class="button primary" href="pay-card.html">Start a request ${arrow}</a></div></div>${marker(4)}</section>
+  <section id="payments" class="editorial" tabindex="-1"><div class="columns"><div class="portrait"><div class="pin">${picture(4)}<p class="small">Support &nbsp; / &nbsp; Choose your way</p></div></div><div class="reading"><p class="kicker">Support</p><h2>Choose <em>how</em></h2>
+  <p class="intro">Back an initiative or simply show you care. Pick the way that works for you.</p>
+  <div class="actions" style="margin-top:26px"><a class="button primary" href="pay-card.html">Card ${arrow}</a><a href="pay-crypto.html" class="inline">On-chain</a></div><p class="hint" style="margin-top:20px">Preview only. No payment is taken in this version.</p></div></div>${marker(5)}</section>
  <section id="letters" class="editorial reverse" tabindex="-1"><div class="columns"><div class="portrait"><div class="pin"><span class="portraitSlot" data-page="letters"></span><p class="small">Moon Letters &nbsp; / &nbsp; News &amp; offers</p></div></div>
  <div class="reading"><p class="kicker">Newsletter</p><h2>Moon <em>Letters</em></h2>
  <p class="intro">A note from me when a new collection lands, with occasional news and offers. No noise, and you can leave whenever you like.</p>
@@ -158,7 +158,12 @@ function initLetters(){
  }
 }
 function initRequest(){
- const form=$('#request'), fields=all('fieldset',form)
+ const form=$('#request')
+ if(!form){
+  all('[data-choice]').forEach(btn=>btn.onclick=()=>{ location.href='booking.html?service='+btn.dataset.choice })
+  return
+ }
+ const fields=all('fieldset',form)
  let step=0
  const val=id=>$('#'+id).value.trim()
  const show=(id,flag)=>{
@@ -287,7 +292,7 @@ function swipe(target,move){
 }
 function openPanel(key){
  const pages={
-  contact:['Get in touch',`<p>For availability, travel or a custom request, start with the booking form. You can add a question in the notes field.</p><p class="hint">Preview only. Please use sample details.</p><a class="button primary" href="#booking">View form ${arrow}</a>`],
+  contact:['Get in touch',`<p>For availability, travel or a custom request, start with the booking form. You can add a question in the notes field.</p><p class="hint">Preview only. Please use sample details.</p><a class="button primary" href="booking.html">View form ${arrow}</a>`],
   privacy:['Privacy',`<p>This preview keeps your sample answers in the open page. It does not submit the form or save your details. Use “Start over” after the receipt or exit to clear the form.</p><p>Social, streaming and shop links open external websites with their own privacy practices.</p><p class="hint">Draft space for the live site’s collection, retention and deletion policy.</p>`],
   terms:['Terms',`<p>This site is intended for adults aged 18 and over. Date requests are for people aged 21 and over. This preview cannot make a reservation or accept a payment.</p><p>Review the <a href="#services" data-expand="service4">deposit and cancellation information</a> and <a href="#etiquette">etiquette</a>.</p><p class="hint">Draft for owner review before publication.</p>`],
   schedule:['Choose a time',`<p>Sample availability after approval. Times shown in Edmonton time. No calendar is connected.</p><div class="slots">${['Friday · 5:30 pm','Saturday · 2:00 pm','Sunday · 6:30 pm'].map(t=>`<button aria-pressed="false">${t}</button>`).join('')}</div><p role="status" class="hint">Select a sample time.</p><button class="button primary" id="hold" disabled>Preview confirmation</button>`]

@@ -27,11 +27,14 @@ with sync_playwright() as p:
             pg.wait_for_timeout(900)
             pg.screenshot(path=str(out / ('%s-%d.png' % (label, w))))
             pg.close()
-    # studio page (no gate)
+    # studio page (no gate) — opens on the metrics dashboard
     pg = b.new_page(viewport=dict(width=1440, height=900))
     pg.goto((repo / 'studio.html').as_uri())
     pg.wait_for_function("document.querySelector('#workspace') && document.querySelector('#workspace').children.length")
     pg.wait_for_timeout(600)
+    pg.screenshot(path=str(out / 'studio-metrics.png'))
+    pg.click('nav [data-tab="sets"]')
+    pg.wait_for_timeout(300)
     pg.screenshot(path=str(out / 'studio-pages.png'))
     pg.close()
     # newsletter page
