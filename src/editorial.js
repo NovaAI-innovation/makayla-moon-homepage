@@ -25,12 +25,16 @@ function setupScenes(){
  const observer=new IntersectionObserver(entries=>{
   for(const e of entries)if(e.isIntersecting){
    const node=e.target
-   const theme=content.palettes[node.id]
-   light(node,content.slots[node.id],theme)
+   const slot=node.id==='payments'?'booking':node.id
+   const theme=content.palettes[slot]
+   light(node,content.slots[slot],theme)
    observer.unobserve(node)
   }
  },{rootMargin:'240px'})
- for(const key of Object.keys(content.slots))observer.observe($('#'+key))
+ for(const slot of Object.keys(content.slots)){
+  const node=document.getElementById(slot==='booking'?'payments':slot)
+  if(node)observer.observe(node)
+ }
  all('.issue').forEach((btn,i)=>{
   btn.onfocus=()=>feature(i)
   btn.onpointerenter=e=>{if(e.pointerType==='mouse')feature(i)}

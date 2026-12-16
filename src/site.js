@@ -28,7 +28,7 @@ const arrow = icon('arr',20)
 const external = (name,txt=name)=>!accounts[name]?"":`<a href="${esc(accounts[name])}" target="_blank" rel="noopener noreferrer" aria-label="${name}, opens in a new tab">${txt} ${icon('up',14)}</a>`
 const closeBtn = `<button class="round" data-close aria-label="Close">${icon('close')}</button>`
 const controls = type=>`<button type="button" class="round prev" data-${type}="-1" aria-label="Previous">${arrow}</button><span class="small" aria-live="polite"></span><button type="button" class="round" data-${type}="1" aria-label="Next">${arrow}</button>`
-const sections = ['home','platforms','gallery','services','etiquette','letters']
+const sections = ['home','platforms','gallery','services','etiquette','payments','letters']
 const tiles = ['home','platforms','gallery','services','letters']
 const directory=[
  ['heart','Follow',['Instagram','TikTok','X']],
@@ -59,16 +59,16 @@ const policies = [
  ['VIP arrangements',`<p>Monthly or quarterly arrangements include priority scheduling. They are prepaid, do not renew automatically and cannot be applied to existing dates.</p><p>Use your VIP time within 30 days. I may be able to offer a seven-day extension in an emergency. Arrangements are non-refundable.</p>${choice(17,'Ask about VIP')}`]
 ]
 const etiquette=[
-  ['Making a first request',`<p>Please start with the <a href="pay-card.html">request form</a>. Tell me your plans, timing and location. For a first meeting, I handle screening and deposits over email. Once those are complete we can arrange to talk by phone or text.</p><p>Allow time for a reply before making travel plans. I’ll confirm the details with you personally.</p>`],
+  ['Making a first request',`<p>Please start with the <a href="booking.html">request form</a>. Tell me your plans, timing and location. For a first meeting, I handle screening and deposits over email. Once those are complete we can arrange to talk by phone or text.</p><p>Allow time for a reply before making travel plans. I’ll confirm the details with you personally.</p>`],
  ['Before we meet',`<p>Please arrive on time, freshly showered and ready to enjoy our time together. If you’re running behind, let me know. Please avoid arriving early.</p><p>Leave the agreed amount in an unsealed envelope somewhere visible when we meet. In public, a card or a small gift bag works well.</p><p>Your booking is for time and companionship. Respect, mutual consent and clear boundaries matter to me. If you have a particular request, please ask ahead of time.</p>`],
  ['Overnights & travel',`<p>Let me know what you’d like your evening to look like. For multiple nights, please allow six to seven hours of sleep each night. On stays of 24 hours or longer, I need two to three hours of quiet time each day.</p><p>I arrange my own flights. Please review the <a href="#services" data-expand="service2">travel details</a> and <a href="#services" data-expand="service4">deposit policy</a> before finalizing plans.</p>`]
 ]
 const accordion=(rows,id)=>rows.map(([title,copy],i)=>`<details id="${id+i}"><summary><span class="small">${pad(i+1)}</span>${title}<span class="plus"></span></summary><div class="prose">${copy}</div></details>`).join('')
-const marker=(i)=>`<div class="marker"><span class="meter small">${pad(i+1)} <i style="--i:${(i+1)/sections.length*100}%"></i> ${pad(sections.length)}</span><a class="scroll small" href="#${sections[i+1]||'home'}">${icon('down',16)} ${i===0?'Scroll to explore':i===sections.length-1?'Back to top':'Next · '+sections[i+1]}</a><div class="social">${external('Instagram',icon('ig'))}${external('Twitch',icon('twitch'))}${external('X',icon('x'))}</div></div>`
+const marker=(i)=>`<div class="marker"><span class="meter small">${pad(i+1)} <i style="--i:${(i+1)/sections.length*100}%"></i> ${pad(sections.length)}</span><a class="scroll small" href="#${sections[i+1]||'home'}">${icon('down',16)} ${i===0?'Scroll to explore':i===sections.length-1?'Back to top':'Next · '+(sections[i+1]==='payments'?'support':sections[i+1])}</a><div class="social">${external('Instagram',icon('ig'))}${external('Twitch',icon('twitch'))}${external('X',icon('x'))}</div></div>`
 const exploreButton = `<button class="explore small" aria-label="Explore" data-menu>${icon('grid',16)}<span>Explore</span></button>`
 function layout(){
  return `<a class="skip" href="#home">Skip to content</a>
-  <header><nav aria-label="Primary"><div>${exploreButton}<a href="#gallery">Gallery</a><a href="#platforms">Platforms</a></div>${brand}<div><a href="#services">Services</a><a href="#etiquette">Etiquette</a><a class="book" href="pay-card.html">Support ${icon('up',15)}</a></div></nav></header>
+  <header><nav aria-label="Primary"><div>${exploreButton}<a href="#gallery">Gallery</a><a href="#platforms">Platforms</a></div>${brand}<div><a href="#services">Services</a><a href="#etiquette">Etiquette</a><a class="book" href="#payments">Support ${icon('up',15)}</a></div></nav></header>
  <main>
  <section id="home" class="forest stage" tabindex="-1">
  <div class="heroPic">${picture(0,'',true)}</div>
@@ -83,11 +83,11 @@ function layout(){
  </div>${marker(1)}</section>
  ${galleryMarkup()}
   <section id="services" class="editorial" tabindex="-1"><div class="columns"><div class="portrait"><div class="pin">${picture(3)}<p class="small">Edmonton &nbsp; / &nbsp; Available for travel</p></div></div>
-  <div class="reading"><p class="kicker">Services & rates</p><h2>Time <em>together</em></h2><p class="intro">${esc(content.copy.services)}</p>${accordion(policies,'service')}<a class="button primary" href="pay-card.html">Request a date ${arrow}</a></div></div>${marker(3)}</section>
-  <section id="etiquette" class="editorial reverse" tabindex="-1"><div class="columns"><div class="portrait"><div class="pin">${picture(7)}<p class="small">Makayla Moon &nbsp; / &nbsp; Etiquette</p></div></div><div class="reading"><p class="kicker">Etiquette</p><h2>Before <em>we meet</em></h2><p class="intro">${esc(content.copy.etiquette)}</p>${accordion(etiquette,'guide')}<a class="button primary" href="pay-card.html">Start a request ${arrow}</a></div></div>${marker(4)}</section>
-  <section id="payments" class="editorial" tabindex="-1"><div class="columns"><div class="portrait"><div class="pin">${picture(4)}<p class="small">Support &nbsp; / &nbsp; Choose your way</p></div></div><div class="reading"><p class="kicker">Support</p><h2>Choose <em>how</em></h2>
-  <p class="intro">Back an initiative or simply show you care. Pick the way that works for you.</p>
-  <div class="actions" style="margin-top:26px"><a class="button primary" href="pay-card.html">Card ${arrow}</a><a href="pay-crypto.html" class="inline">On-chain</a></div><p class="hint" style="margin-top:20px">Preview only. No payment is taken in this version.</p></div></div>${marker(5)}</section>
+  <div class="reading"><p class="kicker">Services & rates</p><h2>Time <em>together</em></h2><p class="intro">${esc(content.copy.services)}</p>${accordion(policies,'service')}<a class="button primary" href="booking.html">Request a date ${arrow}</a></div></div>${marker(3)}</section>
+  <section id="etiquette" class="editorial reverse" tabindex="-1"><div class="columns"><div class="portrait"><div class="pin">${picture(7)}<p class="small">Makayla Moon &nbsp; / &nbsp; Etiquette</p></div></div><div class="reading"><p class="kicker">Etiquette</p><h2>Before <em>we meet</em></h2><p class="intro">${esc(content.copy.etiquette)}</p>${accordion(etiquette,'guide')}<a class="button primary" href="booking.html">Start a request ${arrow}</a></div></div>${marker(4)}</section>
+  <section id="payments" class="editorial" tabindex="-1"><div class="columns"><div class="portrait"><div class="pin">${imageTag(content.slots.booking)}<p class="small">Support &nbsp; / &nbsp; Makayla Moon</p></div></div><div class="reading"><p class="kicker">Support</p><h2>Show <em>support</em></h2>
+  <p class="intro">Support options are currently unavailable.</p>
+  </div></div>${marker(5)}</section>
  <section id="letters" class="editorial reverse" tabindex="-1"><div class="columns"><div class="portrait"><div class="pin"><span class="portraitSlot" data-page="letters"></span><p class="small">Moon Letters &nbsp; / &nbsp; News &amp; offers</p></div></div>
  <div class="reading"><p class="kicker">Newsletter</p><h2>Moon <em>Letters</em></h2>
  <p class="intro">A note from me when a new collection lands, with occasional news and offers. No noise, and you can leave whenever you like.</p>
