@@ -30,8 +30,10 @@ with sync_playwright() as p:
     pg.wait_for_selector('#letters')
     check('site revealed', pg.is_visible('#home'))
 
-    check('7 sections in DOM', pg.eval_on_selector_all('main>section', 'els=>els.length') == 7)
-    check('marker reads 07', '07' in pg.text_content('.marker .meter'))
+    check('6 sections in DOM', pg.eval_on_selector_all('main>section', 'els=>els.length') == 6)
+    check('marker reads 06', '06' in pg.text_content('.marker .meter'))
+    check('no #booking section', pg.locator('#booking').count() == 0)
+    check('no links to #booking', pg.locator('a[href="#booking"]').count() == 0)
     check('masthead carries only menu + emblem', pg.locator('header .request').count() == 0 and pg.locator('header .opener').count() == 1)
     check('footer #letters link', pg.locator('footer a[href="#letters"]').count() == 1)
     check('footer studio link', pg.locator('footer a[href="studio.html"]').count() == 1)

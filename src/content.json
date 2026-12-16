@@ -18,22 +18,19 @@
     "bio": "Content creator, digital artist & companion",
     "gallery": "Selected collections",
     "services": "A quick coffee, a long dinner or a weekend away. I’m based in Edmonton and welcome travel inquiries. Dates are for ages 21 and over.",
-    "etiquette": "A few things I’d like you to know, from our first email to our time together.",
-    "booking": "For dates, please be 21 or older. I usually reply by email within 24 hours. Your time is reserved once I confirm it with you."
+    "etiquette": "A few things I’d like you to know, from our first email to our time together."
   },
   "palettes": {
     "home": "pine",
     "platforms": "tide",
     "services": "night",
-    "etiquette": "pine",
-    "booking": "rose"
+    "etiquette": "pine"
   },
   "slots": {
     "home": "p0",
     "platforms": "p1",
     "services": "p3",
-    "etiquette": "p7",
-    "booking": "p4"
+    "etiquette": "p7"
   },
   "photos": {
     "p0": {

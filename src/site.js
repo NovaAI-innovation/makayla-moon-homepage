@@ -28,8 +28,8 @@ const arrow = icon('arr',20)
 const external = (name,txt=name)=>!accounts[name]?"":`<a href="${esc(accounts[name])}" target="_blank" rel="noopener noreferrer" aria-label="${name}, opens in a new tab">${txt} ${icon('up',14)}</a>`
 const closeBtn = `<button class="round" data-close aria-label="Close">${icon('close')}</button>`
 const controls = type=>`<button type="button" class="round prev" data-${type}="-1" aria-label="Previous">${arrow}</button><span class="small" aria-live="polite"></span><button type="button" class="round" data-${type}="1" aria-label="Next">${arrow}</button>`
-const sections = ['home','platforms','gallery','services','etiquette','booking','letters']
-const tiles = ['home','platforms','gallery','services','booking']
+const sections = ['home','platforms','gallery','services','etiquette','letters']
+const tiles = ['home','platforms','gallery','services']
 const directory=[
  ['heart','Follow',['Instagram','TikTok','X']],
  ['live','Watch live',['Twitch','Kick','Chaturbate']],
@@ -47,8 +47,8 @@ const rates=[
 ]
 const dollars=n=>'$'+n.toLocaleString('en-CA')
 const optionName=i=>rates[i][1]+(rates[i][0]?' · '+rates[i][0]:'')
-const priceRows=(a,b)=>rates.slice(a,b).map(([time,name,value],j)=>`<button type="button" class="rate" data-choice="${a+j}" aria-label="Request ${optionName(a+j)}"><span>${time}</span><span>${name}</span><span>${dollars(value)}</span>${icon('up',15)}</button>`).join('')
-const choice=(n,txt)=>`<button type="button" class="inline" data-choice="${n}">${txt} ${arrow}</button>`
+const priceRows=(a,b)=>rates.slice(a,b).map(([time,name,value],j)=>`<button type="button" class="rate" aria-label="Request ${optionName(a+j)}"><span>${time}</span><span>${name}</span><span>${dollars(value)}</span>${icon('up',15)}</button>`).join('')
+const choice=(txt)=>`<button type="button" class="inline" data-info="contact">${txt} ${arrow}</button>`
 const policies = [
  ['In person',`<p>For a first meeting, I love a two-hour date. For three hours or longer, please plan to include a meal. Choose a duration to start your request.</p>${priceRows(0,9)}<p>Coffee and cocktail consultations are prepaid. The eight and fourteen-hour daytime options cover waking hours.</p>`],
  ['Extended stays',`<p>From dinner and breakfast to an entire weekend away. Please read my <a href="#etiquette" data-expand="guide2">overnight and travel notes</a> before choosing a stay.</p>${priceRows(9,14)}`],
@@ -59,7 +59,7 @@ const policies = [
  ['VIP arrangements',`<p>Monthly or quarterly arrangements include priority scheduling. They are prepaid, do not renew automatically and cannot be applied to existing dates.</p><p>Use your VIP time within 30 days. I may be able to offer a seven-day extension in an emergency. Arrangements are non-refundable.</p>${choice(17,'Ask about VIP')}`]
 ]
 const etiquette=[
- ['Making a first request',`<p>Please start with the <a href="#booking">request form</a>. Tell me your plans, timing and location. For a first meeting, I handle screening and deposits over email. Once those are complete we can arrange to talk by phone or text.</p><p>Allow time for a reply before making travel plans. I’ll confirm the details with you personally.</p>`],
+ ['Making a first request',`<p>Please start with the <a href="#services">services & rates</a>. Tell me your plans, timing and location. For a first meeting, I handle screening and deposits over email. Once those are complete we can arrange to talk by phone or text.</p><p>Allow time for a reply before making travel plans. I’ll confirm the details with you personally.</p>`],
  ['Before we meet',`<p>Please arrive on time, freshly showered and ready to enjoy our time together. If you’re running behind, let me know. Please avoid arriving early.</p><p>Leave the agreed amount in an unsealed envelope somewhere visible when we meet. In public, a card or a small gift bag works well.</p><p>Your booking is for time and companionship. Respect, mutual consent and clear boundaries matter to me. If you have a particular request, please ask ahead of time.</p>`],
  ['Overnights & travel',`<p>Let me know what you’d like your evening to look like. For multiple nights, please allow six to seven hours of sleep each night. On stays of 24 hours or longer, I need two to three hours of quiet time each day.</p><p>I arrange my own flights. Please review the <a href="#services" data-expand="service2">travel details</a> and <a href="#services" data-expand="service4">deposit policy</a> before finalizing plans.</p>`]
 ]
@@ -68,7 +68,7 @@ const marker=(i)=>`<div class="marker"><span class="meter small">${pad(i+1)} <i 
 const exploreButton = `<button class="explore small" aria-label="Explore" data-menu>${icon('grid',16)}<span>Explore</span></button>`
 function layout(){
  return `<a class="skip" href="#home">Skip to content</a>
- <header><nav aria-label="Primary"><div>${exploreButton}<a href="#gallery">Gallery</a><a href="#platforms">Platforms</a></div>${brand}<div><a href="#services">Services</a><a href="#etiquette">Etiquette</a><a class="book" href="#booking">Booking ${icon('up',15)}</a></div></nav></header>
+ <header><nav aria-label="Primary"><div>${exploreButton}<a href="#gallery">Gallery</a><a href="#platforms">Platforms</a></div>${brand}<div><a href="#services">Services</a><a href="#etiquette">Etiquette</a></div></nav></header>
  <main>
  <section id="home" class="forest stage" tabindex="-1">
  <div class="heroPic">${picture(0,'',true)}</div>
@@ -82,51 +82,25 @@ function layout(){
  ${directory.filter(row=>row[2].some(n=>accounts[n])).map(([ic,title,links])=>`<div class="linkRow"><h3>${icon(ic,21)}${title}</h3><div>${links.map(n=>external(n)).join('')}</div></div>`).join('')}
  </div>${marker(1)}</section>
  ${galleryMarkup()}
- <section id="services" class="editorial" tabindex="-1"><div class="columns"><div class="portrait"><div class="pin">${picture(3)}<p class="small">Edmonton &nbsp; / &nbsp; Available for travel</p></div></div>
- <div class="reading"><p class="kicker">Services & rates</p><h2>Time <em>together</em></h2><p class="intro">${esc(content.copy.services)}</p>${accordion(policies,'service')}<a class="button primary" href="#booking">Request a date ${arrow}</a></div></div>${marker(3)}</section>
- <section id="etiquette" class="editorial reverse" tabindex="-1"><div class="columns"><div class="portrait"><div class="pin">${picture(7)}<p class="small">Makayla Moon &nbsp; / &nbsp; Etiquette</p></div></div><div class="reading"><p class="kicker">Etiquette</p><h2>Before <em>we meet</em></h2><p class="intro">${esc(content.copy.etiquette)}</p>${accordion(etiquette,'guide')}<a class="button" href="#booking">Start a request ${arrow}</a></div></div>${marker(4)}</section>
- <section id="booking" class="editorial" tabindex="-1"><div class="columns"><div class="portrait"><div class="pin">${picture(4)}<p class="small">Private requests &nbsp; / &nbsp; Edmonton</p></div></div><div class="reading"><p class="kicker">Booking</p><h2>Make a <em>request</em></h2>
- <p class="intro">${esc(content.copy.booking)}</p>
- ${formMarkup()}</div></div>${marker(5)}</section>
- <section id="letters" class="editorial reverse" tabindex="-1"><div class="columns"><div class="portrait"><div class="pin"><span class="portraitSlot" data-page="letters"></span><p class="small">Moon Letters &nbsp; / &nbsp; News &amp; offers</p></div></div>
- <div class="reading"><p class="kicker">Newsletter</p><h2>Moon <em>Letters</em></h2>
- <p class="intro">A note from me when a new collection lands, with occasional news and offers. No noise, and you can leave whenever you like.</p>
- <form id="lettersForm" autocomplete="off" novalidate>
- <label>Email address<input type="email" id="letterEmail" placeholder="you@example.com" maxlength="254" autocomplete="email" required></label>
- <label class="consent"><input type="checkbox" id="letterConsent" required><span>I agree to receive the Makayla Moon newsletter with new collections, announcements and offers. I can unsubscribe at any time. <a href="#letters" data-info="privacy">Privacy</a>.</span></label>
- <div class="actions"><button class="button primary">Join the list ${arrow}</button><a href="#gallery" class="inline">See the collections</a></div>
- <p class="hint lettersNote">Preview only. Nothing is sent or saved. Each subscription would be confirmed by email, and links would expire in 24 hours. Text messages and the full opt-in flow are on the <a href="newsletter.html">signup page</a>.</p>
- </form>
- <div class="result" id="lettersResult" hidden tabindex="-1"><p class="kicker lettersFrom">Moon Letters</p><h3>You’re on the list</h3><p>A confirmation note would arrive at <b data-mail></b>. Open its link within 24 hours to confirm. Nothing was sent in this preview.</p><div class="actions"><button type="button" class="inline" id="lettersReset">Use a different email</button></div></div>
- </div></div>${marker(6)}</section>
- </main>
+<section id="services" class="editorial" tabindex="-1"><div class="columns"><div class="portrait"><div class="pin">${picture(3)}<p class="small">Edmonton &nbsp; / &nbsp; Available for travel</p></div></div>
+<div class="reading"><p class="kicker">Services & rates</p><h2>Time <em>together</em></h2><p class="intro">${esc(content.copy.services)}</p>${accordion(policies,'service')}<a class="button primary" href="#services" data-expand="service0">View rates ${arrow}</a></div></div>${marker(3)}</section>
+<section id="etiquette" class="editorial reverse" tabindex="-1"><div class="columns"><div class="portrait"><div class="pin">${picture(7)}<p class="small">Makayla Moon &nbsp; / &nbsp; Etiquette</p></div></div><div class="reading"><p class="kicker">Etiquette</p><h2>Before <em>we meet</em></h2><p class="intro">${esc(content.copy.etiquette)}</p>${accordion(etiquette,'guide')}</div></div>${marker(4)}</section>
+<section id="letters" class="editorial reverse" tabindex="-1"><div class="columns"><div class="portrait"><div class="pin"><span class="portraitSlot" data-page="letters"></span><p class="small">Moon Letters &nbsp; / &nbsp; News &amp; offers</p></div></div>
+<div class="reading"><p class="kicker">Newsletter</p><h2>Moon <em>Letters</em></h2>
+<p class="intro">A note from me when a new collection lands, with occasional news and offers. No noise, and you can leave whenever you like.</p>
+<form id="lettersForm" autocomplete="off" novalidate>
+<label>Email address<input type="email" id="letterEmail" placeholder="you@example.com" maxlength="254" autocomplete="email" required></label>
+<label class="consent"><input type="checkbox" id="letterConsent" required><span>I agree to receive the Makayla Moon newsletter with new collections, announcements and offers. I can unsubscribe at any time. <a href="#letters" data-info="privacy">Privacy</a>.</span></label>
+<div class="actions"><button class="button primary">Join the list ${arrow}</button><a href="#gallery" class="inline">See the collections</a></div>
+<p class="hint lettersNote">Preview only. Nothing is sent or saved. Each subscription would be confirmed by email, and links would expire in 24 hours. Text messages and the full opt-in flow are on the <a href="newsletter.html">signup page</a>.</p>
+</form>
+<div class="result" id="lettersResult" hidden tabindex="-1"><p class="kicker lettersFrom">Moon Letters</p><h3>You're on the list</h3><p>A confirmation note would arrive at <b data-mail></b>. Open its link within 24 hours to confirm. Nothing was sent in this preview.</p><div class="actions"><button type="button" class="inline" id="lettersReset">Use a different email</button></div></div>
+</div></div>${marker(5)}</section>
+</main>
  <footer>${brand}<div>${external('Shop')}<a href="#letters">Newsletter</a><a href="studio.html">Studio</a><button data-info="contact">Contact</button><button data-info="privacy">Privacy</button><button data-info="terms">Terms</button></div><div><button id="leave">Exit</button></div></footer>`
 }
-function formMarkup(){
- return `<div class="testnote">Preview only. Use sample details. Nothing is sent or saved. <button type="button" id="example">Fill example</button></div>
- <ol class="steps">${['Plans','Contact','Review'].map((x,i)=>`<li>${pad(i+1)} &nbsp;${x}</li>`).join('')}</ol>
- <form id="request" method="post" autocomplete="off">
- <fieldset><legend>Your plans</legend>
- <label>Service<select id="service" required><option value="">Choose a service</option>${rates.map((r,i)=>`<option value="${i}">${optionName(i)}</option>`).join('')}</select></label>
- <div class="pair" id="places"><label>City<input id="city" required placeholder="Edmonton"></label><label>Location<select id="place" required><option value="">Choose a location</option><option>Incall · My location</option><option>Outcall · Your location</option><option>To be arranged</option></select></label></div>
- <div class="pair" id="when"><label>Preferred date<input type="date" id="date" required></label><label>Time in Edmonton<input type="time" id="time" required></label></div>
- <label>Additional details <span>Optional</span><textarea id="notes" placeholder="Plans, alternative dates or questions" maxlength="800" rows="2"></textarea></label>
- <div class="actions"><button class="button primary">Continue ${arrow}</button><a href="#services" class="inline">View rates</a></div>
- </fieldset>
- <fieldset disabled hidden><legend>How to reach you</legend>
- <div class="pair"><label>Full name<input required id="fullName" placeholder="Your name"></label><label>Pronouns <span>Optional</span><input id="pronouns" placeholder="Your pronouns"></label></div>
- <label>Email address<input required type="email" id="mail" placeholder="you@example.com"></label>
- <label>Have we met?<select id="met"><option>First meeting</option><option>Returning client</option></select></label>
- <p class="hint" id="first">For a first meeting, I handle screening and deposits over email.</p>
- <div class="pair" id="methods" hidden><label>Preferred contact<select id="channel"><option>Email</option><option>Phone call</option><option>Text message</option></select></label><label id="phonewrap" hidden>Phone number<input type="tel" id="phone" required></label></div>
- <div class="actions"><button class="button primary">Review request ${arrow}</button><button class="inline" type="button" data-step="0">Back</button></div></fieldset>
- <fieldset disabled hidden><legend>Review your details</legend><dl id="summary"></dl>
- <div class="actions"><button class="button primary">Preview receipt ${arrow}</button><button class="inline" type="button" data-step="1">Edit details</button></div></fieldset>
- </form>
- <div class="result" hidden tabindex="-1"><p class="kicker">Sample receipt · MM–024</p><h3>Awaiting review</h3><p>This is how a received request would appear. No email was sent and no time has been reserved.</p><div class="actions"><button type="button" class="button primary" data-info="schedule">Preview scheduling ${arrow}</button><button type="button" class="inline" id="reset">Start over</button></div></div>`
-}
 function initLetters(){
- const form=$('#lettersForm'), result=$('#lettersResult')
+  const form=$('#lettersForm'), result=$('#lettersResult')
  if(!form)return
  const mail=$('#letterEmail'), consent=$('#letterConsent')
  mail.oninput=()=>mail.setCustomValidity('')
@@ -156,65 +130,6 @@ function initLetters(){
   form.hidden=false
   mail.focus({preventScroll:true})
  }
-}
-function initRequest(){
- const form=$('#request'), fields=all('fieldset',form)
- let step=0
- const val=id=>$('#'+id).value.trim()
- const show=(id,flag)=>{
-   const box=$('#'+id)
-   box.hidden=!flag
-   all('input,select',box).forEach(i=>i.disabled=!flag)
- }
- function sync(){
-   const type=Number(val('service')), first=$('#met').selectedIndex===0
-   show('places',![14,15,17].includes(type))
-   show('when',![15,17].includes(type))
-   show('methods',!first)
-   show('first',first)
-   show('phonewrap',!first&&val('channel')!=='Email')
-   $('#date').min=new Date().toLocaleDateString('sv-SE',{timeZone:'America/Edmonton'})
- }
- function review(){
-   const list=$('#summary')
-   list.replaceChildren()
-   const items=[['Service',optionName(val('service'))],['Location',$('#places').hidden?'':val('city')+' · '+val('place')],['Preference',$('#when').hidden?'':val('date')+' · '+val('time')+' Edmonton time'],['Notes',val('notes')],['Name',[val('fullName'),val('pronouns')].filter(Boolean).join(' · ')],['Email',val('mail')],['Contact',$('#methods').hidden?'First meeting · Email':val('channel')+($('#phonewrap').hidden?'':' · '+val('phone'))]]
-   for(const [label,value] of items){
-    if(!value)continue
-    for(const [tag,text] of [['dt',label],['dd',value]]){
-      const el=document.createElement(tag);el.textContent=text;list.append(el)
-    }
-   }
- }
- function go(n,focus=true){
-   step=n
-   fields.forEach((f,i)=>f.disabled=f.hidden=i!==n)
-   all('.steps li').forEach((li,i)=>li.classList.toggle('active',i===n))
-   $('.steps').hidden=form.hidden=n===3
-   $('.result').hidden=n!==3
-   if(n===2)review()
-   sync()
-   if(focus){
-     const target=n===3?$('.result'):fields[n]
-     target.tabIndex=-1;target.focus({preventScroll:true})
-     $('.testnote').scrollIntoView({block:'start'})
-   }
- }
- form.addEventListener('submit',e=>{e.preventDefault();go(step+1)})
- form.addEventListener('change',sync)
- all('[data-step]').forEach(b=>b.onclick=()=>go(Number(b.dataset.step)))
- $('#example').onclick=()=>{
-   if(!val('service')) $('#service').value='1'
-   for(const [key,value] of Object.entries({date:new Date(Date.now()+14*86400000).toISOString().slice(0,10),time:'17:30',city:'Edmonton',fullName:'Alex Example',mail:'alex@example.invalid',phone:'555 0100'})) $('#'+key).value=value
-   $('#place').selectedIndex=3
-   go(step===3?0:step,false)
-   $('#example').textContent='Example filled'
- }
- $('#reset').onclick=()=>{form.reset();$('#example').textContent='Fill example';go(0)}
- all('[data-choice]').forEach(btn=>btn.onclick=()=>{
-   $('#service').value=btn.dataset.choice;go(0,false);navigate('booking')
- })
- go(0,false)
 }
 const overview=$('#overview'),lightbox=$('#lightbox'),panel=$('#panel')
 let active='home',selected=2,collection=0,slide=0
@@ -267,13 +182,13 @@ function refreshMenu(){
  light(overview,pageId(selected),"night")
  all('.tile').forEach((tile,i)=>{
   let d=i-selected
-  if(innerWidth<=760)d=(d+7)%5-2
+  if(innerWidth<=760)d=(d+tiles.length)-2
   tile.style.setProperty('--d',d)
   tile.style.setProperty('--s',1-Math.min(2,Math.abs(d))*.12)
   tile.classList.toggle('selected',d===0)
   tile.style.zIndex=5-Math.abs(d)
  })
- $('.controls span',overview).textContent=pad(selected+1)+' / 05'
+  $('.controls span',overview).textContent=pad(selected+1)+' / '+pad(tiles.length)
 }
 function swipe(target,move){
  let start
@@ -287,7 +202,7 @@ function swipe(target,move){
 }
 function openPanel(key){
  const pages={
-  contact:['Get in touch',`<p>For availability, travel or a custom request, start with the booking form. You can add a question in the notes field.</p><p class="hint">Preview only. Please use sample details.</p><a class="button primary" href="#booking">View form ${arrow}</a>`],
+  contact:['Get in touch',`<p>For availability, travel or a custom request, tell me your plans in the notes field below.</p><p class="hint">Preview only. Please use sample details.</p>`],
   privacy:['Privacy',`<p>This preview keeps your sample answers in the open page. It does not submit the form or save your details. Use “Start over” after the receipt or exit to clear the form.</p><p>Social, streaming and shop links open external websites with their own privacy practices.</p><p class="hint">Draft space for the live site’s collection, retention and deletion policy.</p>`],
   terms:['Terms',`<p>This site is intended for adults aged 18 and over. Date requests are for people aged 21 and over. This preview cannot make a reservation or accept a payment.</p><p>Review the <a href="#services" data-expand="service4">deposit and cancellation information</a> and <a href="#etiquette">etiquette</a>.</p><p class="hint">Draft for owner review before publication.</p>`],
   schedule:['Choose a time',`<p>Sample availability after approval. Times shown in Edmonton time. No calendar is connected.</p><div class="slots">${['Friday · 5:30 pm','Saturday · 2:00 pm','Sunday · 6:30 pm'].map(t=>`<button aria-pressed="false">${t}</button>`).join('')}</div><p role="status" class="hint">Select a sample time.</p><button class="button primary" id="hold" disabled>Preview confirmation</button>`]
@@ -378,9 +293,8 @@ $('#enter').onclick=()=>{
   $('#site').hidden=true
   $('#entry').hidden=false
   $('#enter').focus()
- }
- initRequest()
- setupScenes()
+  }
+  setupScenes()
  initLetters()
  const lettersSlot=$('#letters .portraitSlot')
  if(lettersSlot){const set=sets[1]||sets[0],id=(set&&set.photos[1])||(set&&set.photos[0]);if(id)lettersSlot.outerHTML=imageTag(id)}
