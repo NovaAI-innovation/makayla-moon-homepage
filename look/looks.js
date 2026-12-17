@@ -9,7 +9,7 @@ function masthead(){
  const menu=`<button class="opener" data-menu aria-label="Open site menu" aria-haspopup="dialog" aria-controls="overview"><span></span><b>Menu</b></button>`
  const home=homeMark()
  const pages=`<div class="chapters"><a href="#gallery">Gallery</a><a href="#platforms">Online</a><a href="#services">Services</a><a href="#etiquette">Etiquette</a></div>`
- const silk=house==='Lyra'?`<img class="mastSilk mastSilkLeft" width="666" height="140" src="@@SILK_LEFT@@" alt="" aria-hidden="true"><img class="mastSilk mastSilkRight" width="666" height="140" src="@@SILK_RIGHT@@" alt="" aria-hidden="true">`:''
+ const silk=house==='Lyra'?`<img class="mastSilk mastSilkLeft" width="1020" height="164" src="@@SILK_LEFT@@" alt="" aria-hidden="true"><img class="mastSilk mastSilkRight" width="932" height="164" src="@@SILK_RIGHT@@" alt="" aria-hidden="true">`:''
  return `<header class="mast"><nav aria-label="Primary">${silk}${house==='Maison'?home+pages+menu:menu+home}</nav></header>`
 }
 function identity(){
