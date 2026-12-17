@@ -29,7 +29,7 @@ const external = (name,txt=name)=>!accounts[name]?"":`<a href="${esc(accounts[na
 const closeBtn = `<button class="round" data-close aria-label="Close">${icon('close')}</button>`
 const controls = type=>`<button type="button" class="round prev" data-${type}="-1" aria-label="Previous">${arrow}</button><span class="small" aria-live="polite"></span><button type="button" class="round" data-${type}="1" aria-label="Next">${arrow}</button>`
 const sections = ['home','platforms','gallery','services','etiquette','payments','letters']
-const tiles = ['home','platforms','gallery','services','letters']
+const tiles = sections.filter(id=>id!=='payments')
 const directory=[
  ['heart','Follow',['Instagram','TikTok','X']],
  ['live','Watch live',['Twitch','Kick','Chaturbate']],
@@ -71,24 +71,24 @@ function layout(){
   <header><nav aria-label="Primary"><div>${exploreButton}<a href="#gallery">Gallery</a><a href="#platforms">Platforms</a></div>${brand}<div><a href="#services">Services</a><a href="#etiquette">Etiquette</a><a class="book" href="#payments">Support ${icon('up',15)}</a></div></nav></header>
  <main>
  <section id="home" class="forest stage" tabindex="-1">
- <div class="heroPic">${picture(0,'',true)}</div>
+ <div class="heroPic">${picture('home',true)}</div>
  <div class="heroText reveal"><p class="kicker">${esc(content.copy.location)}</p>
  <h1>Makayla<em><span class="crescent"></span>Moon${orbit}</em></h1>
  <p class="bio">${esc(content.copy.bio)}</p>
  <div class="actions"><button data-menu class="button primary">Explore my world ${arrow}</button><a class="button" href="#gallery">View gallery</a></div></div>
  ${marker(0)}</section>
- <section id="platforms" class="forest stage" tabindex="-1"><div class="platformPic">${picture(1)}</div>
+ <section id="platforms" class="forest stage" tabindex="-1"><div class="platformPic">${picture('platforms')}</div>
  <div class="directory reveal"><p class="kicker">Platforms</p><h2>Find me <em>online</em></h2>
  ${directory.filter(row=>row[2].some(n=>accounts[n])).map(([ic,title,links])=>`<div class="linkRow"><h3>${icon(ic,21)}${title}</h3><div>${links.map(n=>external(n)).join('')}</div></div>`).join('')}
  </div>${marker(1)}</section>
  ${galleryMarkup()}
-  <section id="services" class="editorial" tabindex="-1"><div class="columns"><div class="portrait"><div class="pin">${picture(3)}<p class="small">Edmonton &nbsp; / &nbsp; Available for travel</p></div></div>
+  <section id="services" class="editorial" tabindex="-1"><div class="columns"><div class="portrait"><div class="pin">${picture('services')}<p class="small">Edmonton &nbsp; / &nbsp; Available for travel</p></div></div>
   <div class="reading"><p class="kicker">Services & rates</p><h2>Time <em>together</em></h2><p class="intro">${esc(content.copy.services)}</p>${accordion(policies,'service')}<a class="button primary" href="booking.html">Request a date ${arrow}</a></div></div>${marker(3)}</section>
-  <section id="etiquette" class="editorial reverse" tabindex="-1"><div class="columns"><div class="portrait"><div class="pin">${picture(7)}<p class="small">Makayla Moon &nbsp; / &nbsp; Etiquette</p></div></div><div class="reading"><p class="kicker">Etiquette</p><h2>Before <em>we meet</em></h2><p class="intro">${esc(content.copy.etiquette)}</p>${accordion(etiquette,'guide')}<a class="button primary" href="booking.html">Start a request ${arrow}</a></div></div>${marker(4)}</section>
-  <section id="payments" class="editorial" tabindex="-1"><div class="columns"><div class="portrait"><div class="pin">${imageTag(content.slots.booking)}<p class="small">Support &nbsp; / &nbsp; Makayla Moon</p></div></div><div class="reading"><p class="kicker">Support</p><h2>Show <em>support</em></h2>
+  <section id="etiquette" class="editorial reverse" tabindex="-1"><div class="columns"><div class="portrait"><div class="pin">${picture('etiquette')}<p class="small">Makayla Moon &nbsp; / &nbsp; Etiquette</p></div></div><div class="reading"><p class="kicker">Etiquette</p><h2>Before <em>we meet</em></h2><p class="intro">${esc(content.copy.etiquette)}</p>${accordion(etiquette,'guide')}<a class="button primary" href="booking.html">Start a request ${arrow}</a></div></div>${marker(4)}</section>
+  <section id="payments" class="editorial" tabindex="-1"><div class="columns"><div class="reading"><p class="kicker">Support</p><h2>Show <em>support</em></h2>
   <p class="intro">Support options are currently unavailable.</p>
   </div></div>${marker(5)}</section>
- <section id="letters" class="editorial reverse" tabindex="-1"><div class="columns"><div class="portrait"><div class="pin"><span class="portraitSlot" data-page="letters"></span><p class="small">Moon Letters &nbsp; / &nbsp; News &amp; offers</p></div></div>
+ <section id="letters" class="editorial reverse" tabindex="-1"><div class="columns"><div class="portrait"><div class="pin">${picture('letters')}<p class="small">Moon Letters &nbsp; / &nbsp; News &amp; offers</p></div></div>
  <div class="reading"><p class="kicker">Newsletter</p><h2>Moon <em>Letters</em></h2>
  <p class="intro">A note from me when a new collection lands, with occasional news and offers. No noise, and you can leave whenever you like.</p>
  <form id="lettersForm" autocomplete="off" novalidate>
@@ -223,11 +223,9 @@ function initRequest(){
 }
 const overview=$('#overview'),lightbox=$('#lightbox'),panel=$('#panel')
 let active='home',selected=2,collection=0,slide=0
-function navigate(id,expand,origin){
+function navigate(id,expand){
  const target=document.getElementById(id)
  if(!sections.includes(id))return
- entering=true
- setTimeout(()=>entering=false,400)
  const viaMenu=overview.open
  if(panel.open)panel.close()
  if(viaMenu)overview.close()
@@ -238,26 +236,17 @@ function navigate(id,expand,origin){
  const animate=!reduce.matches
  target.focus({preventScroll:true})
  const far=Math.abs(target.getBoundingClientRect().y)>1.2*Math.max(innerHeight,1)
- // Lock to the section top. Direct scrollTo of the section's offsetTop is
- // exact; scrollIntoView + snap fight each other and stall between sections.
- // Adjacent hops animate smoothly; long jumps go instant (snap catches up).
  const dest=(detail||target)
- const y=dest.offsetTop-(detail?Math.round(parseFloat(getComputedStyle(detail).scrollMarginTop)||0):0)
+ const y=window.scrollY+dest.getBoundingClientRect().top-(detail?parseFloat(getComputedStyle(detail).scrollMarginTop)||0:0)
  window.scrollTo({top:y,behavior:animate&&!viaMenu&&!far?'smooth':'instant'})
- if(animate&&(viaMenu||far)){
-  const from=origin||'50% 45%'
-  // Opacity-only: a transform on the snapped section shifts its snap
-  // position (observed as a 77px drift) — never scale a scroll child.
-  target.animate([{opacity:.4},{opacity:1}],{duration:420,easing:'cubic-bezier(.22,.84,.26,1)'})
- }
 }
 function openMenu(){
  selected=active==='home'?2:Math.max(0,tiles.indexOf(active))
  overview.innerHTML=`<div class="topline">${brand}${closeBtn}</div>
  <div class="menuInner"><div class="stamp">${insignia}</div><h2 id="exploreTitle">Explore <em>my world</em></h2>
- <div class="tiles">${tiles.map((id,i)=>`<a href="#${id}" class="tile">${picture(i,'',true)}<span class="tileTitle"><span class="small">${pad(i+1)}</span>${id}</span><span class="round">${icon('up')}</span></a>`).join('')}</div>
+ <div class="tiles">${tiles.map((id,i)=>`<a href="#${id}" class="tile" aria-label="${id==='letters'?'Moon Letters':id}">${picture(id,true)}<span class="tileTitle"><span class="small">${pad(i+1)}</span>${id}</span><span class="round">${icon('up')}</span></a>`).join('')}</div>
  <div class="controls">${controls('move')}</div>
- <div class="extras"><a href="#letters">Newsletter</a><a href="#etiquette">Etiquette</a>${external('Shop')}</div></div>`
+ <div class="extras"><a href="#letters">Newsletter</a><a href="#payments">Support</a>${external('Shop')}</div></div>`
  overview.showModal()
  overview.scrollTop=0
  refreshMenu()
@@ -269,16 +258,19 @@ function openMenu(){
 }
 function shiftMenu(offset){selected=(selected+offset+tiles.length)%tiles.length;refreshMenu()}
 function refreshMenu(){
- light(overview,pageId(selected),"night")
+ light(overview,pageId(tiles[selected]),'night')
  all('.tile').forEach((tile,i)=>{
   let d=i-selected
-  if(innerWidth<=760)d=(d+7)%5-2
+  if(innerWidth<=760){
+   const middle=Math.floor(tiles.length/2)
+   d=(d+tiles.length+middle)%tiles.length-middle
+  }
   tile.style.setProperty('--d',d)
   tile.style.setProperty('--s',1-Math.min(2,Math.abs(d))*.12)
   tile.classList.toggle('selected',d===0)
-  tile.style.zIndex=5-Math.abs(d)
+  tile.style.zIndex=tiles.length-Math.abs(d)
  })
- $('.controls span',overview).textContent=pad(selected+1)+' / 05'
+ $('.controls span',overview).textContent=pad(selected+1)+' / '+pad(tiles.length)
 }
 function swipe(target,move){
  let start
@@ -333,8 +325,7 @@ document.addEventListener('click',e=>{
  else if(d.move)shiftMenu(Number(d.move))
  else if(link.matches('a[href^="#"]')){
   e.preventDefault()
-  const r=link.getBoundingClientRect()
-  navigate(link.hash.slice(1),d.expand,link.classList.contains('tile')?`${r.x+r.width/2}px ${r.y+r.height/2}px`:null)
+  navigate(link.hash.slice(1),d.expand)
  }
 })
 document.addEventListener('keydown',e=>{
@@ -360,19 +351,8 @@ function followHash(){
  if(!$('#site').hidden)navigate(sections.includes(location.hash.slice(1))?location.hash.slice(1):'home')
 }
 window.addEventListener('popstate',followHash)
-window.addEventListener('scrollend',()=>{
- if(entering)return
- const y=window.scrollY
- const id=sections.map(s=>[s,document.getElementById(s).offsetTop]).reduce((best,[s,o])=>Math.abs(y-o)<Math.abs(best[1]-y)?[s,o]:best,[sections[0],document.getElementById(sections[0]).offsetTop])
- const box=document.getElementById(id[0])
- const rect=box.getBoundingClientRect()
- if(Math.abs(rect.top)>2)window.scrollTo({top:id[1],behavior:'instant'})
-})
 window.addEventListener('scroll',track,{passive:true})
 window.addEventListener('resize',()=>{if(overview.open)refreshMenu();track()})
-let entering=false
-function setEntering(flag){entering=flag}
-window.setEntering=setEntering
 $('#enter').onclick=()=>{
  $('#site').innerHTML=layout()
  $('#entry').hidden=true
@@ -387,8 +367,6 @@ $('#enter').onclick=()=>{
  initRequest()
  setupScenes()
  initLetters()
- const lettersSlot=$('#letters .portraitSlot')
- if(lettersSlot){const set=sets[1]||sets[0],id=(set&&set.photos[1])||(set&&set.photos[0]);if(id)lettersSlot.outerHTML=imageTag(id)}
  followHash()
  track()
 }

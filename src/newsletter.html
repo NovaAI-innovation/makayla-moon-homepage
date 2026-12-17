@@ -5,40 +5,42 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src data:; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; form-action 'none'; base-uri 'none'">
 <title>Moon Letters · Makayla Moon</title>
+@@FONTS@@
 <style>
-:root{color-scheme:dark;--ink:#fcf6eb;--gold:#f2d18a;--muted:#c2cbc4;--line:#efd49c54;--panel:#112723}
+:root{color-scheme:dark;--ink:#fff9ee;--gold:#f2d18a;--muted:#d0d2c8;--line:#efd49c54;--display:"Cormorant Garamond",Georgia,serif}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 18% 30%,#23443a,transparent 53%),linear-gradient(115deg,#0e211d,#081411 76%);font:16px/1.55 "Segoe UI",Arial,sans-serif;min-height:100svh;display:grid;align-items:center}
+body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 18% 30%,#193629,transparent 53%),#09140f;font:16px/1.55 Inter,Arial,sans-serif;min-height:100svh;display:grid;align-items:center}
 main{width:min(1100px,91%);margin:0 auto;padding:42px 0;display:grid;grid-template-columns:1fr 1.2fr;align-items:center;gap:clamp(25px,6vw,92px)}
 header{text-align:center;padding:8px 0}
 .mark{width:clamp(92px,15vw,160px);height:auto;display:block;margin:0 auto 12px}
-.cap{font:600 11px/1.5 Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+.cap{font:500 12px/1.5 Inter,Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
 h1,h2,p{margin:0}
-h1,h2{font:normal clamp(43px,5.6vw,80px)/1.05 Georgia,serif;letter-spacing:-.05em}
+h1,h2{font:normal clamp(43px,5.6vw,80px)/1.05 var(--display);letter-spacing:-.045em}
 h1{margin:12px 0 20px}
 em{color:var(--gold)}
-.intro{font:normal 21px/1.48 Georgia,serif;color:#e6e6da;max-width:350px;margin:auto}
-section{background:linear-gradient(130deg,#1a322d99,#0c1c18cc);border:1px solid var(--line);border-radius:16px;padding:clamp(22px,3vw,45px);box-shadow:0 20px 65px #0002;min-width:0}
+.intro{font:normal 22px/1.4 var(--display);color:var(--ink);max-width:350px;margin:auto}
+section{background:linear-gradient(130deg,#16302a99,#0b1b17d9);border:1px solid var(--line);padding:clamp(22px,3vw,45px);min-width:0}
 h2{font-size:clamp(31px,3vw,42px);margin:0 0 10px}
 p,.description,details{color:var(--muted)}
 .lead{font-size:15px;margin-bottom:20px}
+.lead[data-unavailable]{margin:0;padding:12px 15px;border-inline-start:2px solid var(--gold);background:#f0ce8a12;color:var(--ink)}
 .choice{border-block-start:1px solid var(--line);padding:17px 0}
 label{cursor:pointer}
 .check{display:flex;align-items:flex-start;gap:14px}
-input[type=checkbox]{appearance:none;display:grid;place-content:center;border:1px solid #beae8b;border-radius:4px;margin:3px 0 0;flex:0 0 21px;height:21px;background:#0002;cursor:pointer}
+input[type=checkbox]{appearance:none;display:grid;place-content:center;border:1px solid #929e92;margin:3px 0 0;flex:0 0 24px;height:24px;background:#0002;cursor:pointer}
 input:checked{background:var(--gold)}
 input:checked:before{content:"";width:10px;height:5px;border:solid #11231f;border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
 strong{font-size:18px;font-weight:500;display:block}
 .description{display:block;font-size:14px;line-height:1.5;margin-top:4px}
 .field{display:block;padding:13px 0 1px 35px;font-size:14px;color:var(--gold)}
-.field input{width:100%;padding:13px 12px;display:block;border:1px solid #8b9286;border-radius:6px;background:#071813;color:var(--ink);margin-top:6px;font-size:16px}
+.field input{width:100%;padding:13px 12px;display:block;border:1px solid #929e92;background:#12271f;color:var(--ink);margin-top:6px;font-size:16px}
 .field input::placeholder{color:#a5b7ad}
 .age{border-top:1px solid var(--line);padding:18px 0;font-size:14px}
-button{font-family:inherit;font-weight:600;font-size:16px;cursor:pointer;background:#f2d18a;color:#09140f;min-height:50px;padding:10px 20px;border:0;border-radius:6px;width:100%}
-button:hover{background:#b8923f;color:#fff9ee}
+button{font-family:inherit;font-weight:500;font-size:13px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;background:var(--gold);color:#09140f;min-height:50px;padding:10px 20px;border:0;width:100%}
+button:hover{background:#8b6229;color:var(--ink)}
 button:disabled{opacity:.6;cursor:wait}
 :focus-visible{outline:3px solid #fff;outline-offset:4px}
 #notice:not(:empty){margin:14px 0;color:#ffdbac;font-size:15px}
@@ -50,19 +52,19 @@ details p{margin-top:8px}
 #preview{margin-bottom:16px;padding-left:12px;border-left:2px solid var(--gold);color:var(--gold)}
 a{color:var(--gold);text-underline-offset:4px}
 #again{display:inline-block;margin-top:12px}
-#home{display:inline-block;font-size:14px;margin-top:30px}
+#home{display:inline-flex;align-items:center;min-height:44px;font-size:14px;margin-top:18px}
 @media(max-width:810px){
  main{grid-template-columns:1fr;max-width:555px;padding:22px 0 38px;gap:24px}
- .mark{width:120px}.cap{font-size:10px}
+ .mark{width:100px}
  h1{font-size:52px;margin:4px 0 10px}
- .intro{font-size:18px;max-width:320px}
+ .intro{font-size:20px;max-width:320px}
  #home{margin-top:12px}
 }
 @media(max-width:440px){
  main{width:94%;gap:18px;padding-top:10px}
  section{padding:21px 17px}h1{font-size:45px}h2{font-size:30px}
  .check{gap:10px}.field{padding-left:0}.mark{width:95px}
- .intro{font-size:17px}.choice{padding:14px 0}
+ .choice{padding:14px 0}
 }
 </style>
 </head>
@@ -73,7 +75,7 @@ a{color:var(--gold);text-underline-offset:4px}
 <p class="cap">Makayla Moon</p>
 <h1>Moon <em>Letters</em></h1>
 <p class="intro">A note from me when a new collection lands, with occasional news and offers.</p>
-<a id="home" href="./" hidden>Return to the site</a>
+<a id="home" href="index.html">Return to the site</a>
 </header>
 <section aria-labelledby="title">
 <p id="preview" class="small" hidden>Local preview · Use sample details only. Nothing is stored or sent.</p>
@@ -161,6 +163,7 @@ function showAction(match){
 function signup(config){
  if(!config.channels.length){
   $('lead').textContent='Signups are currently closed. Please check back later.';
+  $('lead').setAttribute('data-unavailable','');
   return;
  }
  $('lead').textContent=(config.channels.length===2?'Choose one or both. ':'')+'Confirm each subscription using the link we send. Links expire in 24 hours.';
@@ -199,7 +202,6 @@ function signup(config){
 }
 async function start(){
  $('preview').hidden=!preview;
- $('home').hidden=preview;
  if(preview) return signup(sample);
  if(location.hash){
   const match=location.hash.match(/^#(stop|confirm)\/([A-Za-z0-9_-]{32})$/);
@@ -212,6 +214,7 @@ async function start(){
   signup(await result.json());
  }catch{
   $('lead').textContent='Signups are temporarily unavailable. Please try again later.';
+  $('lead').setAttribute('data-unavailable','');
  }
 }
 window.addEventListener('hashchange',()=>location.reload());

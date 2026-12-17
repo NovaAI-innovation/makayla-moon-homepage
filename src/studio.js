@@ -217,33 +217,41 @@ function kpis(){
  const cards=[['email','Email subscribers'],['sms','Text subscribers'],['following','Social following'],['visits','Site visits'],['inquiries','Booking inquiries']]
  return `<div class="kpis">${cards.map(([key,name])=>`<div class="card"><small>${name}</small><b>${fmt(SERIES[key][1](now))}</b>${delta(SERIES[key][1](now),prev&&SERIES[key][1](prev))}</div>`).join('')}</div>`
 }
+const narrowChart=matchMedia('(max-width: 559px)')
+narrowChart.addEventListener('change',()=>{
+ const svg=root.querySelector('.chart')
+ if(svg)svg.outerHTML=chart()
+})
 function chart(){
  const data=metricsData().slice().sort((a,b)=>a.date.localeCompare(b.date))
  const [name,get]=SERIES[metricsSeries]
  const values=data.map(get)
  if(!values.length)return '<p class="muted">Add a reading to draw the trend.</p>'
- const narrow=innerWidth<560
- const w=narrow?360:640,h=narrow?210:250,left=narrow?34:46,right=narrow?10:16,top=18,bottom=34
+ const narrow=narrowChart.matches
+ const w=narrow?360:640,h=narrow?210:250,right=16,top=20,bottom=40
  let max=Math.max(...values,1),min=Math.min(...values,0)
  if(max===min){min=Math.max(0,Math.floor(max*.9));max=Math.ceil(max*1.1)}
  const span=max-min||1
+ const ticks=[...new Set([min,Math.round(min+span/2),max])]
+ const compact=new Intl.NumberFormat('en-CA',{notation:'compact',maximumFractionDigits:1})
+ const tickLabels=ticks.map(t=>t>=100000?compact.format(t):fmt(t))
+ const left=14+10*Math.max(...tickLabels.map(label=>label.length))
  const x=i=>data.length===1?w/2:left+i*(w-left-right)/(data.length-1)
  const y=v=>top+(1-(v-min)/span)*(h-top-bottom)
  const points=values.map((v,i)=>[x(i),y(v)])
  const line=points.map(([px,py])=>`${px.toFixed(1)},${py.toFixed(1)}`).join(' ')
  const area=`M${left},${h-bottom} L${line.replaceAll(' ', ' L')} L${points.at(-1)[0].toFixed(1)},${h-bottom} Z`
- const ticks=[0,1,2].map(i=>Math.round(min+span*i/2))
  return `<svg class="chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="${name}: ${fmt(values.at(-1))} in the latest reading, ${values.length} readings shown.">
- ${ticks.map(t=>`<line x1="${left}" x2="${w-right}" y1="${y(t)}" y2="${y(t)}" class="grid"/><text x="${left-7}" y="${y(t)+4}" text-anchor="end">${fmt(t)}</text>`).join('')}
+ ${ticks.map((t,i)=>`<line x1="${left}" x2="${w-right}" y1="${y(t)}" y2="${y(t)}" class="grid"/><text x="${left-7}" y="${y(t)+5}" text-anchor="end">${tickLabels[i]}</text>`).join('')}
  <path d="${area}" class="area"/><polyline points="${line}" class="line"/>
  ${points.map(([px,py],i)=>`<circle cx="${px}" cy="${py}" r="${i===points.length-1?5:3.5}" class="${i===points.length-1?'last':'dot'}"><title>${readingDate(data[i].date)}: ${fmt(values[i])}</title></circle>`).join('')}
  <text x="${left}" y="${h-10}" class="axis">${readingDate(data[0].date)}</text>
- <text x="${w-right}" y="${h-10}" text-anchor="end" class="axis">${readingDate(data.at(-1).date)}</text>
+ ${data.length>1?`<text x="${w-right}" y="${h-10}" text-anchor="end" class="axis">${readingDate(data.at(-1).date)}</text>`:''}
  </svg>`
 }
 function metricRows(){
  const data=metricsData().slice().sort((a,b)=>b.date.localeCompare(a.date))
- return `<div class="tableWrap"><table class="readings"><thead><tr><th scope="col">Week of</th><th scope="col">Email</th><th scope="col">Text</th><th scope="col">Social</th><th scope="col">Visits</th><th scope="col">Inquiries</th><th scope="col"><span class="sr">Actions</span></th></tr></thead><tbody>
+ return `<div class="tableWrap" tabindex="0" role="region" aria-label="Metrics readings"><table class="readings"><thead><tr><th scope="col">Week of</th><th scope="col">Email</th><th scope="col">Text</th><th scope="col">Social</th><th scope="col">Visits</th><th scope="col">Inquiries</th><th scope="col"><span class="sr">Actions</span></th></tr></thead><tbody>
  ${data.map(r=>`<tr><td>${readingDate(r.date)}${r.sample?'<small class="sampleTag">sample</small>':''}</td><td>${fmt(r.email)}</td><td>${fmt(r.sms)}</td><td>${fmt(socialTotal(r))}</td><td>${fmt(r.visits)}</td><td>${fmt(r.inquiries)}</td><td>${readings.length?`<button class="del" data-act="delReading" data-id="${r.date}" aria-label="Remove reading for ${readingDate(r.date)}">Remove</button>`:''}</td></tr>`).join('')}
  </tbody></table></div>`
 }

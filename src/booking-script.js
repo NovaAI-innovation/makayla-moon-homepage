@@ -30,7 +30,7 @@ function formMarkup(){
  <div class="pair" id="places"><label>City<input id="city" required placeholder="Edmonton"></label><label>Location<select id="place" required><option value="">Choose a location</option><option>Incall · My location</option><option>Outcall · Your location</option><option>To be arranged</option></select></label></div>
  <div class="pair" id="when"><label>Preferred date<input type="date" id="date" required></label><label>Time in Edmonton<input type="time" id="time" required></label></div>
  <label>Additional details <span>Optional</span><textarea id="notes" placeholder="Plans, alternative dates or questions" maxlength="800" rows="3"></textarea></label>
- <div class="actions"><button class="button primary">Continue ${arrow}</button><a href="./#services" class="inline">View rates</a></div>
+ <div class="actions"><button class="button primary">Continue ${arrow}</button><a href="index.html#services" class="inline">View rates</a></div>
  </fieldset>
  <fieldset disabled hidden><legend>How to reach you</legend>
  <div class="pair"><label>Full name<input required id="fullName" placeholder="Your name"></label><label>Pronouns <span>Optional</span><input id="pronouns" placeholder="Your pronouns"></label></div>
@@ -77,7 +77,10 @@ function initRequest(preselect){
  function go(n,focus=true){
    step=n
    fields.forEach((f,i)=>f.disabled=f.hidden=i!==n)
-   all('.steps li').forEach((li,i)=>li.classList.toggle('active',i===n))
+   all('.steps li').forEach((li,i)=>{
+    if(i===n)li.setAttribute('aria-current','step')
+    else li.removeAttribute('aria-current')
+   })
    $('.steps').hidden=form.hidden=n===3
    $('.result').hidden=n!==3
    if(n===2)review()

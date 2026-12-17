@@ -11,8 +11,9 @@
 @@STYLE@@
 </style>
 <style>
-/* Booking page — free scroll, no snapping, comfortable widths */
-html{scroll-snap-type:none!important}
+.bookingHeader{background:#09140ff2;backdrop-filter:blur(12px)}
+.bookingHeader nav a.back{display:inline-flex;align-items:center;min-height:44px}
+.bookingHeader .insignia{width:clamp(48px,6vw,68px)}
 .bookingPage{max-width:980px;margin:0 auto;padding:calc(clamp(74px,7vw,102px) + 20px) 6vw 80px}
 .bookingPage .col{max-width:640px;margin:0 auto}
 .bookingPage h1{font-size:clamp(44px,5vw,72px);margin:.16em 0 .3em}
@@ -21,12 +22,15 @@ html{scroll-snap-type:none!important}
 .bookingPage .fieldBlock{border:1px solid var(--line);background:linear-gradient(130deg,#16302a99,#0b1b17d9);padding:clamp(22px,3vw,40px)}
 .bookingPage fieldset{margin-bottom:28px}
 .bookingPage .pair,.bookingPage label{margin-bottom:16px}
+.bookingPage .testnote{font-size:14px}
+.bookingPage .testnote button{min-height:44px}
 .bookingPage input,.bookingPage select,.bookingPage textarea{font-size:16px;padding:12px;border-radius:0}
 .bookingPage .actions{margin-top:20px}
+.bookingPage .hint a{color:var(--gold);text-decoration:underline;text-underline-offset:4px}
 </style>
 </head>
 <body>
-<header><nav aria-label="Primary"><div><a href="./">Back to site</a></div><a class="emblem" href="./" aria-label="Makayla Moon home"><img class="insignia" width="72" height="72" src="@@MARK@@" alt=""></a><div><a href="./#services">Services</a><a href="./#etiquette">Etiquette</a><a class="book" href="./#letters">Letters</a></div></nav></header>
+<header class="bookingHeader"><nav aria-label="Primary"><div><a class="back" href="index.html">Back to site</a></div><a class="emblem" href="index.html" aria-label="Makayla Moon home"><img class="insignia" width="72" height="72" src="@@MARK@@" alt=""></a><div><a href="index.html#services">Services</a><a href="index.html#etiquette">Etiquette</a><a class="book" href="index.html#letters">Letters</a></div></nav></header>
 
 <main class="bookingPage">
 <div class="col">
@@ -36,7 +40,7 @@ html{scroll-snap-type:none!important}
 <div class="fieldBlock">
 <div id="formHost"></div>
 </div>
-<p class="hint" style="margin-top:28px">Dates are for ages 21 and over. Please be honest in your first message — screening and deposits are arranged by email. <a href="./#etiquette">Read the etiquette notes first</a>.</p>
+<p class="hint" style="margin-top:28px">Dates are for ages 21 and over. Please be honest in your first message — screening and deposits are arranged by email. <a href="index.html#etiquette">Read the etiquette notes first</a>.</p>
 </div>
 </main>
 <footer><p style="text-align:center;padding:0 24px">Makayla Moon · Edmonton · Edmonton time for all appointments</p></footer>

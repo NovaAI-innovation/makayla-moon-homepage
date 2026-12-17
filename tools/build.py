@@ -44,7 +44,7 @@ site = site[:site.index(' <header><nav')] + ' ' + chr(36) + '{masthead()}\n' + s
 site = site[:site.index(' <div class="heroText')] + ' ' + chr(36) + '{identity()}</section>\n' + site[site.index(' <section id="platforms"'):]
 site = site.replace('<div class="topline">${brand}', '<div class="topline">${homeMark()}')
 scripts = '\n'.join([read('shared.js'), site, read('editorial.js'), (LOOK / 'looks.js').read_text(encoding='utf8')])
-licenses = '<!--\n' + '\n'.join(read(f) for f in sorted(['OFL-cormorantgaramond.txt', 'OFL-inter.txt'])) + '\n-->'
+licenses = '<!--\n' + '\n'.join(line.rstrip() for f in ['OFL-cormorantgaramond.txt', 'OFL-inter.txt'] for line in read(f).splitlines()) + '\n-->'
 template = (read('index.html')
             .replace('<link rel="stylesheet" href="site.css">', '<style>' + css + '</style>')
             .replace('<script src="site.js"></script>', '<script>' + scripts + '</script>' + licenses))
@@ -81,14 +81,16 @@ studio = studio.replace('@@SEED@@', encode(data)) + licenses
 print('studio.html', (OUT / 'studio.html').stat().st_size)
 
 # ---------------------------------------------------------------- newsletter
-newsletter = read('newsletter.html').replace('@@MARK@@', logo)
-newsletter = newsletter.replace('</title>', '</title>\n' + favicons, 1)
-(OUT / 'newsletter.html').write_text(newsletter, encoding='utf8')
+newsletter = (read('newsletter.html')
+              .replace('@@FONTS@@', style_block(fonts))
+              .replace('@@MARK@@', logo)
+              .replace('</title>', '</title>\n' + favicons, 1))
+(OUT / 'newsletter.html').write_text(newsletter + licenses, encoding='utf8')
 print('newsletter.html', (OUT / 'newsletter.html').stat().st_size)
 
 # ---------------------------------------------------------------- booking (free-scroll standalone)
 booking = read('booking.html').replace('@@STYLE@@', css).replace('@@DATA@@', encode({'copy': data['copy']})).replace('@@SCRIPT@@', read('booking-script.js'))
 booking = booking.replace('@@MARK@@', logo)
-booking = booking.replace('</title>', '</title>' + chr(10) + favicons, 1)
-(OUT / 'booking.html').write_text(booking, encoding='utf8')
+booking = booking.replace('</title>', '</title>\n' + favicons, 1)
+(OUT / 'booking.html').write_text(booking + licenses, encoding='utf8')
 print('booking.html', (OUT / 'booking.html').stat().st_size)

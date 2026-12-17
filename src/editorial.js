@@ -1,18 +1,18 @@
 $('#location').textContent=content.copy.location
 const sets=content.sets
-function pageId(i){
- if(i===2)return sets[0].photos[0]
- if(tiles[i]==='letters'){
+function pageId(page){
+ if(page==='gallery')return sets[0].photos[0]
+ if(page==='letters'){
   const photos=(sets[1]||sets[0]).photos
   return photos[1]||photos[0]
  }
- return content.slots[i===7?'etiquette':tiles[i]]
+ return content.slots[page]
 }
 function imageTag(id,eager=false,cl=''){
  const p=content.photos[id]
  return `<img src="${p.src}" alt="${esc(p.alt)}" style="object-position:${p.x}% ${p.y}%" loading="${eager?'eager':'lazy'}" class="${cl}" decoding="async">`
 }
-function picture(i,cl='',eager=false){return imageTag(pageId(i),eager,cl)}
+function picture(page,eager=false){return imageTag(pageId(page),eager)}
 const targets=new WeakMap()
 async function light(node,id,theme){
  const key=id+theme
@@ -25,7 +25,6 @@ async function light(node,id,theme){
  node.style.setProperty('--ink',`hsl(${opposite} 60% 81%)`)
  node.style.setProperty('--accent',`hsl(${opposite} 62% 31%)`)
  node.style.setProperty('--shine',`hsl(${stats.h??hue} 45% 57% / .23)`)
- node.style.setProperty('--paper',`hsl(${hue} 33% 93%)`)
  node.dataset.theme=theme
 }
 function setupScenes(){

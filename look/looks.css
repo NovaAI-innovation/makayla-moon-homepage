@@ -1,5 +1,5 @@
 /* Identity treatments. The original photograph and scene rules are shared. */
-body{--foil:#f1d6a8;--porcelain:#fff8ed;--etch:#eed6b05e;--tiny:clamp(10px,.75vw,13px)}
+body{--foil:#f1d6a8;--porcelain:#fff8ed;--etch:#eed6b05e;--tiny:clamp(12px,.85vw,14px)}
 [data-look=Maison]{--foil:#f2e1bf}
 [data-look=Signature]{--foil:#f2d18a;--etch:#efd49c54}
 .mast nav,.compositions,.baseline{color:var(--porcelain)}
@@ -16,9 +16,9 @@ body{--foil:#f1d6a8;--porcelain:#fff8ed;--etch:#eed6b05e;--tiny:clamp(10px,.75vw
 .chapters a:hover:after{transform:scaleX(1)}
 .baseline{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;position:absolute;inset:auto var(--edge) clamp(14px,3.6svh,56px)}
 .baseline .social{gap:11px}
-.baseline .social a{justify-content:center;width:34px;height:44px;transition:transform .3s}
+.baseline .social a{transition:transform .3s}
 .baseline .social a:hover{transform:translateY(-3px);color:white}
-.onward{flex-direction:column;gap:8px;color:var(--foil);font-size:max(9px,.85em)}
+.onward{display:inline-flex;grid-column:2;align-items:center;justify-content:center;justify-self:center;min-height:44px;flex-direction:column;gap:8px;color:var(--foil);font-size:var(--tiny)}
 .onward span{width:1px;height:clamp(24px,4svh,52px);background:linear-gradient(transparent,var(--foil));transition:transform .4s}
 .onward:hover span{transform:translateY(4px)}
 .compositions{position:relative;flex:none}
@@ -97,11 +97,13 @@ body{--foil:#f1d6a8;--porcelain:#fff8ed;--etch:#eed6b05e;--tiny:clamp(10px,.75vw
  .welcome .intro{font-size:19px}
  .mast .opener{justify-content:start}
  #home .compositions{width:100%;margin-inline:auto;text-align:center}
- .smallType{font-size:9px;letter-spacing:.19em}
+ .smallType{font-size:12px;letter-spacing:.15em}
  #home .compositions h1{font-size:clamp(72px,min(22vw,11svh),110px)}
  .descriptor{font-size:clamp(15px,4.45vw,21px)}
- .baseline{inset:auto var(--edge) 12px;display:flex;justify-content:center}
- .baseline .onward,.baseline .social{display:none}
+ #home{padding-bottom:18px}
+ .baseline{position:relative;inset:auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px;margin-top:auto;padding:12px 0 0}
+ .baseline .onward{flex-direction:row;gap:8px}
+ .baseline .social{display:inline-flex;gap:0}
  [data-look=Prive] .baseline{min-height:34px}
  [data-look=Prive] .compositions{margin-top:-40px}
  [data-look=Prive] .compositions h1{margin:.13em auto .28em}
