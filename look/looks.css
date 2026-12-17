@@ -120,21 +120,23 @@ body{--foil:#f1d6a8;--porcelain:#fff8ed;--etch:#eed6b05e;--tiny:clamp(12px,.85vw
 }
 .insignia{width:clamp(54px,4.95vw,84px);height:auto;object-fit:contain;transition:transform .45s}
 .mast .emblem{display:grid;place-items:center;min-width:52px;min-height:52px;background:radial-gradient(ellipse,#09140fbb 18%,transparent 72%)}
-.mastArtwork{display:none}
+.mastSilk{display:none}
 footer .brand .insignia,#lightbox .brand .insignia{width:44px}
 .emblem:hover .insignia{transform:scale(1.05)}
 .stamp .insignia{width:clamp(96px,10vw,172px);margin:auto}
-@media (min-width:980px) and (min-height:690px){
- [data-look=Lyra]{--mast-width:min(100%,1440px);--mast-height:clamp(194px,19.4vw,278px)}
+@media (min-width:980px){
+ [data-look=Lyra]{--mast-height:clamp(112px,10.15vw,152px);--mast-crest:clamp(76px,6.67vw,104px)}
  [data-look=Lyra] #home{padding-top:calc(var(--mast-height) + 18px)}
- [data-look=Lyra] .mast:not(.scrolled) nav{position:relative;width:var(--mast-width);height:var(--mast-height);margin-inline:auto;padding:0}
- [data-look=Lyra] .mast:not(.scrolled) .mastArtwork{display:block;position:absolute;top:50%;left:0;width:100%;height:auto;max-width:none;transform:translateY(-48.8%);pointer-events:none}
- /* The approved composition includes a clasp and a crest. Align the live controls with them. */
- [data-look=Lyra] .mast:not(.scrolled) :is(.opener,.emblem){position:absolute;top:50%;transform:translate(-50%,-50%);background:none}
- [data-look=Lyra] .mast:not(.scrolled) .opener{left:8.1%;width:max(7.8%,44px);height:44px;border-radius:6px}
- [data-look=Lyra] .mast:not(.scrolled) .emblem{left:50%;width:15%;height:88%;border-radius:14px}
- [data-look=Lyra] .mast:not(.scrolled) :is(.opener,.emblem):hover{box-shadow:inset 0 0 0 1px var(--etch)}
- [data-look=Lyra] .mast:not(.scrolled) .opener :is(span,b),[data-look=Lyra] .mast:not(.scrolled) .emblem .insignia{display:none}
+ [data-look=Lyra] .mast:not(.scrolled) nav{position:relative;height:var(--mast-height);isolation:isolate}
+ [data-look=Lyra] .mast:not(.scrolled) .mastSilk{
+  display:block;position:absolute;top:50%;z-index:-1;transform:translateY(-50%);
+  width:calc(50% - var(--mast-crest)*.56);height:clamp(108px,9.72vw,156px);opacity:.44;pointer-events:none;
+ }
+ .mastSilkLeft{left:0}
+ .mastSilkRight{right:0}
+ [data-look=Lyra] .mast:not(.scrolled) .emblem{grid-column:2}
+ [data-look=Lyra] .mast:not(.scrolled) .insignia{width:var(--mast-crest);filter:drop-shadow(0 3px 4px #0009)}
+ [data-look=Lyra] .mast:not(.scrolled) .opener{position:absolute;top:50%;left:max(58px,8.15%);transform:translate(-50%,-50%)}
 }
 [data-look=Prive] .address{display:flex;justify-content:center;align-items:center;gap:18px;margin-bottom:clamp(25px,3svh,36px)}
 [data-look=Prive] .address:before,[data-look=Prive] .address:after{content:"";height:1px;width:3.2vw;background:var(--etch)}
