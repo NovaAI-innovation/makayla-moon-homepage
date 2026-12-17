@@ -12,9 +12,10 @@
 :root{color-scheme:dark;--ink:#fff9ee;--gold:#f2d18a;--muted:#d0d2c8;--line:#efd49c54;--display:"Cormorant Garamond",Georgia,serif}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 18% 30%,#193629,transparent 53%),#09140f;font:16px/1.55 Inter,Arial,sans-serif;min-height:100svh;display:grid;align-items:center}
-main{width:min(1100px,91%);margin:0 auto;padding:42px 0;display:grid;grid-template-columns:1fr 1.2fr;align-items:center;gap:clamp(25px,6vw,92px)}
+body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 18% 30%,#193629,transparent 53%),#09140f;font:16px/1.55 Inter,Arial,sans-serif;min-height:100svh;display:grid;align-items:start}
+main{width:min(1100px,91%);margin:0 auto;padding:42px 0;display:grid;grid-template-columns:1fr 1.2fr;align-items:start;gap:clamp(25px,6vw,92px)}
 header{text-align:center;padding:8px 0}
+@media(min-width:811px){main{padding-top:clamp(42px,10svh,120px)}header{padding-top:48px}}
 .mark{width:clamp(92px,15vw,160px);height:auto;display:block;margin:0 auto 12px}
 .cap{font:500 12px/1.5 Inter,Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
 h1,h2,p{margin:0}
@@ -25,7 +26,7 @@ em{color:var(--gold)}
 section{background:linear-gradient(130deg,#16302a99,#0b1b17d9);border:1px solid var(--line);padding:clamp(22px,3vw,45px);min-width:0}
 h2{font-size:clamp(31px,3vw,42px);margin:0 0 10px}
 p,.description,details{color:var(--muted)}
-.lead{font-size:15px;margin-bottom:20px}
+.lead{font-size:15px;margin-bottom:20px;min-height:3.1em}
 .lead[data-unavailable]{margin:0;padding:12px 15px;border-inline-start:2px solid var(--gold);background:#f0ce8a12;color:var(--ink)}
 .choice{border-block-start:1px solid var(--line);padding:17px 0}
 label{cursor:pointer}
@@ -41,6 +42,7 @@ strong{font-size:18px;font-weight:500;display:block}
 .age{border-top:1px solid var(--line);padding:18px 0;font-size:14px}
 button{font-family:inherit;font-weight:500;font-size:13px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;background:var(--gold);color:#09140f;min-height:50px;padding:10px 20px;border:0;width:100%}
 button:hover{background:#8b6229;color:var(--ink)}
+#retry{margin-top:16px}
 button:disabled{opacity:.6;cursor:wait}
 :focus-visible{outline:3px solid #fff;outline-offset:4px}
 #notice:not(:empty){margin:14px 0;color:#ffdbac;font-size:15px}
@@ -49,6 +51,7 @@ details{margin-top:16px}
 summary{cursor:pointer;color:var(--gold)}
 details p{margin-top:8px}
 #sender{margin-top:13px}
+#privacy,#discretion{margin-bottom:14px}
 #preview{margin-bottom:16px;padding-left:12px;border-left:2px solid var(--gold);color:var(--gold)}
 a{color:var(--gold);text-underline-offset:4px}
 #again{display:inline-block;margin-top:12px}
@@ -78,10 +81,21 @@ a{color:var(--gold);text-underline-offset:4px}
 <a id="home" href="index.html">Return to the site</a>
 </header>
 <section aria-labelledby="title">
-<p id="preview" class="small" hidden>Local preview · Use sample details only. Nothing is stored or sent.</p>
+<p id="preview" class="small" hidden>Local preview · Use sample details only. Nothing is sent or saved.</p>
 <h2 id="title">Stay in touch</h2>
 <p class="lead" id="lead">Checking subscription options…</p>
 <noscript>Enable JavaScript to manage your subscription.</noscript>
+<button id="retry" type="button" hidden>Try again</button>
+<p id="sender" class="small"></p>
+<details id="privacy" hidden>
+<summary>Privacy &amp; unsubscribing</summary>
+<p id="localPrivacy" hidden>Use sample details only. Nothing is sent or saved. No subscription is created. Reload this file to clear the form.</p>
+<div id="livePrivacy" hidden>
+<p>Signing up is optional and separate from bookings and purchases. Your selected details and consent history are stored to send updates and honour opt-outs. The delivery provider for each channel receives its address or number and messages.</p>
+<p>Use the link in any email to unsubscribe from email or reply STOP to end texts. Each channel is managed separately. <span id="senderHelp">Contact the sender above about your information.</span></p>
+</div>
+</details>
+<p id="discretion" class="small" hidden>Text messages may show Makayla Moon’s name on your screen.</p>
 <form id="join" hidden autocomplete="off">
 <div class="choice" id="emailBox" hidden>
 <label class="check"><input id="email" type="checkbox" aria-controls="emailField"><span><strong>Email newsletter</strong><span id="emailText" class="description"></span></span></label>
@@ -99,12 +113,6 @@ a{color:var(--gold);text-underline-offset:4px}
 <button type="button" id="action" hidden></button>
 <p id="notice" role="status" tabindex="-1"></p>
 <a id="again" href="newsletter.html" hidden>Return to signup</a>
-<p id="sender" class="small"></p>
-<details id="privacy" hidden>
-<summary>Privacy &amp; unsubscribing</summary>
-<p>Signing up is optional and separate from bookings and purchases. Your selected details and consent history are stored to send updates and honour opt-outs. The delivery provider for each channel receives its address or number and messages.</p>
-<p>Messages may show Makayla Moon’s name on your screen. Use the link in any email to unsubscribe from email or reply STOP to end texts. Each channel is managed separately. Contact the sender above about your information.</p>
-</details>
 </section>
 </main>
 <script>
@@ -124,21 +132,31 @@ function notice(message){
 }
 function finish(title, message){
  $('join').reset();
- $('join').hidden=$('action').hidden=$('privacy').hidden=true;
+ $('join').hidden=$('action').hidden=$('privacy').hidden=$('discretion').hidden=true;
  $('title').textContent=title;
  $('lead').textContent=message;
  $('notice').textContent='';
  $('again').hidden=false;
  $('again').focus();
 }
+async function request(path,options){
+ const controller=new AbortController();
+ const timeout=setTimeout(()=>controller.abort(),15000);
+ try{
+  const res=await fetch(base+path,{...options,redirect:'error',signal:controller.signal});
+  const info=await res.json().catch(()=>null);
+  return {res,info};
+ }catch{
+  throw Error('We couldn’t verify your request. Check your connection and any messages that arrived, then try again.');
+ }finally{clearTimeout(timeout)}
+}
 async function post(path, data){
- const res=await fetch(base+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),redirect:'error'});
- const info=await res.json().catch(()=>({}));
+ const {res,info}=await request(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
  if(res.status===429) throw Error('Too many requests. Please try again in an hour.');
- if(res.status===422) throw Error(({email:'Check your email address.',sms:'Enter a valid mobile number with its country code.',region:'Text updates are unavailable for that region.'})[info.error] || 'Check your contact details.');
- if(res.status===502 && info.failed) throw Error('We couldn’t verify sending your '+info.failed.map(c=>names[c]).join(' and ')+' confirmation. Check for any links that arrived. Wait five minutes before retrying a missing one.');
+ if(res.status===422) throw Error(({email:'Check your email address.',sms:'Enter a valid mobile number with its country code.',region:'Text updates are unavailable for that region.'})[info?.error] || 'Check your contact details.');
+ if(path==='subscribe'&&res.status===502&&info?.failed?.length)return info;
  if(res.status===410) throw Error('This link has expired, is invalid or has already been used. Use the newest link or sign up again.');
- if(!res.ok) throw Error('This request could not be completed. Please reload the page and try again.');
+ if(!res.ok||!info) throw Error('We couldn’t verify this request. Check for any messages that arrived and try again later.');
  return info;
 }
 function showAction(match){
@@ -154,20 +172,29 @@ function showAction(match){
   button.disabled=true;
   try{
    const info=await post(mode,{token});
-   if(!names[info.channel]) throw Error('Could not verify this link.');
+   if(typeof info.channel!=='string'||!Object.hasOwn(names,info.channel)) throw Error('Could not verify this link.');
    finish(stop?'Unsubscribed':'You’re on the list', (stop?'You will no longer receive ':'You’ve confirmed ')+names[info.channel]+' updates from Makayla Moon.');
   }catch(e){notice(e.message)}
   finally{button.disabled=false}
  };
 }
 function signup(config){
+ if(!Array.isArray(config?.channels))throw Error();
  if(!config.channels.length){
   $('lead').textContent='Signups are currently closed. Please check back later.';
   $('lead').setAttribute('data-unavailable','');
   return;
  }
- $('lead').textContent=(config.channels.length===2?'Choose one or both. ':'')+'Confirm each subscription using the link we send. Links expire in 24 hours.';
- $('sender').textContent=config.sender||'Makayla Moon · Sample form';
+ const text=value=>typeof value==='string'&&value.trim();
+ if(new Set(config.channels).size!==config.channels.length||
+    !text(config.consent?.adult)||config.channels.some(c=>typeof c!=='string'||!Object.hasOwn(names,c)||!text(config.consent[c]))||
+    (!preview&&!text(config.version)&&!Number.isFinite(config.version)))throw Error();
+ $('localPrivacy').hidden=!preview;
+ $('livePrivacy').hidden=preview;
+ $('discretion').hidden=!config.channels.includes('sms');
+ $('lead').textContent=preview?'Try one or both channels. Live signups would require confirmation within 24 hours.':(config.channels.length===2?'Choose one or both. ':'')+'Confirm each subscription using the link we send. Links expire in 24 hours.';
+ $('sender').textContent=preview?'Makayla Moon · Sample form':text(config.sender)||'';
+ $('senderHelp').hidden=!text(config.sender);
  $('adultText').textContent=config.consent.adult;
  $('join').reset();
  for(const c of config.channels){
@@ -175,29 +202,56 @@ function signup(config){
   $(c+'Text').textContent=config.consent[c];
   const control=$(c), input=$(c+'Address');
   control.checked=false;
+  if(c==='sms')input.oninput=()=>{
+   const number=input.value.replace(/[ ().-]/g,'');
+   input.setCustomValidity(!input.value||/^\+[1-9]\d{6,14}$/.test(number)?'':'Include +, your country code and 7–15 digits in total.');
+  };
   control.onchange=()=>{
    $(c+'Field').hidden=input.disabled=!control.checked;
-   if(!control.checked) input.value='';
+   if(!control.checked){input.value='';input.setCustomValidity('')}
+   if(!preview) $('send').textContent='Send confirmation';
    $('notice').textContent='';
   };
  }
  $('join').hidden=$('privacy').hidden=false;
  if(preview) $('send').textContent='Preview signup';
+ const accepted=new Set();
  $('join').onsubmit=async e=>{
   e.preventDefault();
-  const selected=config.channels.filter(c=>$(c).checked);
+  if($('send').disabled)return;
+  const selected=config.channels.filter(c=>$(c).checked&&!accepted.has(c));
   if(!selected.length) return notice('Select at least one way to receive updates.');
-  if(preview) return notice('Preview complete. Each selected contact would receive its own confirmation link. No details were submitted.');
+  if(preview) return notice('Preview complete. Nothing was sent or saved. No subscription was created.');
   const payload={adult:$('adult').checked,version:config.version};
   for(const c of selected)payload[c]={consent:true,address:$(c+'Address').value.trim()};
-  $('send').disabled=true;
+  const controls=Array.from($('join').elements).filter(el=>!el.disabled);
+  for(const el of controls)el.disabled=true;
   $('notice').textContent='Requesting confirmation…';
   try{
    const result=await post('subscribe',payload);
-   if(!Array.isArray(result.failed)) throw Error('Unable to verify signup. Please try again.');
-   finish('Check your messages','For each new subscription, open the confirmation link within 24 hours. Already subscribed? No further action is needed.'+(payload.sms?' If you previously replied STOP, text START before signing up again.':''));
+   if(!Array.isArray(result.failed)||result.failed.some(c=>!selected.includes(c))){
+    throw Error('We couldn’t verify signup. Check for confirmation links before trying again.');
+   }
+   if(result.failed.length){
+    for(const c of selected){
+     if(result.failed.includes(c))continue;
+     accepted.add(c);
+     $(c).checked=false;
+     $(c+'Address').value='';
+     $(c+'Box').hidden=true;
+    }
+    const missing=selected.filter(c=>result.failed.includes(c)).map(c=>names[c]).join(' and ');
+    if(accepted.size){
+     $('lead').textContent='Check your '+[...accepted].map(c=>names[c]).join(' and ')+' for a confirmation link. Open it within 24 hours. Only the remaining option will be retried.';
+    }
+    $('send').textContent='Retry '+missing+' confirmation';
+    return notice('We couldn’t verify your '+missing+' confirmation. Check for links that arrived. Wait five minutes before retrying a missing one.');
+   }
+   finish('Check your messages','Confirmation requested by '+[...accepted,...selected].map(c=>names[c]).join(' and ')+'. For each new subscription, open the confirmation link within 24 hours. Already subscribed? No further action is needed.'+(payload.sms||accepted.has('sms')?' If you previously replied STOP, text START before signing up again.':''));
   }catch(err){notice(err.message)}
-  finally{$('send').disabled=false}
+  finally{
+   for(const el of controls)el.disabled=!!el.closest('.choice[hidden]');
+  }
  };
 }
 async function start(){
@@ -208,12 +262,17 @@ async function start(){
   if(match) return showAction(match);
   return finish('Invalid link','Open the full link from your latest message.');
  }
+ $('retry').hidden=true;
+ $('lead').removeAttribute('data-unavailable');
+ $('lead').textContent='Checking subscription options…';
  try{
-  const result=await fetch(base+'config',{cache:'no-store'});
-  if(!result.ok) throw Error();
-  signup(await result.json());
+  const {res,info}=await request('config',{cache:'no-store'});
+  if(!res.ok)throw Error();
+  signup(info);
  }catch{
-  $('lead').textContent='Signups are temporarily unavailable. Please try again later.';
+  $('lead').textContent='Signups are temporarily unavailable. Check your connection or try again later.';
+  $('retry').hidden=false;
+  $('retry').onclick=start;
   $('lead').setAttribute('data-unavailable','');
  }
 }

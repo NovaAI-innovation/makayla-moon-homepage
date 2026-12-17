@@ -8,7 +8,7 @@ const themes={
 // Sample a small grid. Weight colourful pixels, and let neutral photographs fall back to pine.
 const measurements=new WeakMap()
 async function mini(photo,size=52){
- const [prefix,base64]=photo.src.split(',')
+ const [prefix,base64]=(photo.thumb||photo.src).split(',')
  const bytes=Uint8Array.from(atob(base64),c=>c.charCodeAt(0))
  const blob=new Blob([bytes],{type:prefix.slice(5,-7)})
  return createImageBitmap(blob,{resizeWidth:size,resizeHeight:size,resizeQuality:'low'})

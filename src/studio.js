@@ -1,6 +1,6 @@
 const $=s=>document.querySelector(s)
-const titles={home:'Home',platforms:'Platforms',services:'Services',etiquette:'Etiquette',booking:'Booking'}
-const labels={location:'Entry and home location',bio:'Home introduction',gallery:'Gallery subtitle',services:'Services introduction',etiquette:'Etiquette introduction',booking:'Booking introduction'}
+const titles={home:'Home',platforms:'Platforms',services:'Services',etiquette:'Etiquette',booking:'Support (when enabled)'}
+const labels={location:'Entry and home location',bio:'Home introduction',gallery:'Gallery subtitle',services:'Services introduction',etiquette:'Etiquette introduction'}
 // Metrics readings are a weekly snapshot, kept in this browser only.
 const metricFields=[['email','Email subscribers'],['sms','Text subscribers'],['instagram','Instagram'],['tiktok','TikTok'],['x','X'],['twitch','Twitch'],['visits','Site visits'],['inquiries','Booking inquiries']]
 const SERIES={email:['Email list',r=>r.email],sms:['Text list',r=>r.sms],following:['Social following',r=>socialTotal(r)],visits:['Site visits',r=>r.visits],inquiries:['Booking inquiries',r=>r.inquiries]}
@@ -64,7 +64,7 @@ function openDraft(){
    const done=()=>{if(--pending===0)ready()}
    try{
     const read=db.transaction('drafts').objectStore('drafts').get('draft')
-    read.onsuccess=()=>{if(read.result)draft=read.result;done()}
+    read.onsuccess=()=>{if(read.result)draft=read.result;draft.links.Support??='';done()}
     read.onerror=()=>{db=null;done()}
    }catch{db=null;done()}
    try{
@@ -102,7 +102,7 @@ function validate(d,publishing=false){
   out.copy[k]=d.copy[k]
  }
  for(const k of Object.keys(content.links)){
-  const v=d.links[k]
+  const v=k==='Support'&&!Object.hasOwn(d.links,k)?'':d.links[k]
   check(textValue(v))
   if(publishing)check(validLink(v),'Check the '+k+' link under Pages & links. Use https:// or leave it blank.')
   out.links[k]=v
@@ -193,7 +193,7 @@ function library(){
 }
 function pages(){
  return `<aside><h2>Page images</h2><p>Used on the page and in Explore. Choose a colour pair for each page. Gallery follows the featured collection.</p>${Object.entries(titles).map(([k,v])=>`<div class="pageSlot"><button class="setTab" data-act="slot" data-id="${k}">${pic(draft.slots[k])}<span><b>${v}</b><small>Change photo ↗</small></span></button><select aria-label="${v} colour direction" data-key="palettes.${k}">${optionsFor(draft.palettes[k])}</select></div>`).join('')}</aside>
- <article><h2>Page text</h2><div class="fields">${Object.entries(labels).map(([k,v],i)=>field(v,'copy.'+k,draft.copy[k],[38,90,42][i]||320,i>=3)).join('')}</div>
+ <article><h2>Page text</h2><p>Booking text belongs to the separate booking.html page. Edit it in src/content.json and rebuild.</p><div class="fields">${Object.entries(labels).map(([k,v],i)=>field(v,'copy.'+k,draft.copy[k],[38,90,42][i]||320,i>=3)).join('')}</div>
  <h2>Platforms & links</h2><p>Use a full https:// address. Clear a field to hide that link.</p><div class="fields">${Object.entries(draft.links).map(([k,v])=>field(k,'links.'+k,v,1000)).join('')}</div></article>`
 }
 function isReading(r){
@@ -306,7 +306,7 @@ function backups(){
  return `<aside><h2>Backups</h2><p>Keep Studio and your backups private. Both contain unpublished material.</p></aside>
  <article><h2>Your local draft</h2><p>Keep one Studio tab open at a time. Automatic saves belong to this browser and can disappear if its data is cleared or the file moves. Save a backup before switching browsers or devices.</p>
  <div class="row">${btn('Download backup','save','','solid')}${btn('Restore backup','restore')}</div>
- <h2>Visitor website</h2><p>Preview checks your public collections, page images, alternative text and links. Export website downloads one HTML file with photos, fonts and styles embedded. The newsletter signup is included in the page itself. Signups need the newsletter server. Exporting leaves the live site unchanged.</p>
+ <h2>Visitor website</h2><p>Preview checks your public collections, page images, alternative text and links. Export homepage downloads index.html with its photos, fonts and styles. Keep booking.html and newsletter.html from the same build beside it. Edit booking text in the project source and rebuild. The sample signup is included in the page itself. Hosted signup needs the newsletter server. Keep Studio and backups private. Exporting leaves the live site unchanged.</p>
  <p>Use sample details only. Booking, scheduling and email are demonstrations. The supplied pictures, captions and stories are placeholders for review.</p>
  <h2>Photography</h2><p>Use JPEG, PNG or WebP. Studio saves a compressed copy up to 1920 pixels on its longest side. Keep the originals separately. Every image increases the download size, so keep each release curated.</p></article>`
 }
@@ -457,7 +457,7 @@ $('#close').onclick=()=>$('#live').close()
 $('#live').onclose=()=>$('iframe').removeAttribute('srcdoc')
 $('#size').onclick=()=>{$('#size').textContent=$('iframe').classList.toggle('phone')?'Full width':'Phone view'}
 $('#export').onclick=()=>{
- try{download('Makayla-Moon-Editorial.html','text/html;charset=utf-8',website());notify('Website file prepared. Your live site is unchanged.')}catch(e){notify(e.message)}
+ try{download('index.html','text/html;charset=utf-8',website());notify('Homepage prepared. Keep booking.html and newsletter.html beside index.html. Your live site is unchanged.')}catch(e){notify(e.message)}
 }
 window.addEventListener('beforeunload',e=>{
  if(adding||$('#state').textContent==='Saving…'){e.preventDefault();e.returnValue=true}

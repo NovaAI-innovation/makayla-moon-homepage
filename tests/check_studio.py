@@ -2,7 +2,7 @@
 import sys
 from pathlib import Path
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 
 page_path = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent / 'dist/studio.html'
 export_path = page_path.parent / 'studio-export-test.html'
@@ -21,7 +21,7 @@ with sync_playwright() as p:
     pg.on('pageerror', lambda e: errors.append('pageerror: %s' % e))
     pg.on('console', lambda m: errors.append('console.%s: %s' % (m.type, m.text)) if m.type == 'error' else None)
     pg.goto(page_path.as_uri())
-    pg.wait_for_function("document.querySelector('#state') && !/Opening/.test(document.querySelector('#state').textContent)")
+    expect(pg.locator('#state')).not_to_contain_text('Opening')
 
     check('studio loads, draft open', 'draft' in pg.text_content('#state').lower() or 'memory' in pg.text_content('#state').lower())
     tabs = pg.eval_on_selector_all('nav [data-tab]', 'els=>els.map(e=>e.dataset.tab)')
@@ -46,7 +46,7 @@ with sync_playwright() as p:
     pg.wait_for_timeout(300)
     check('first real reading replaces samples', pg.locator('.readings tbody tr').count() == 1 and pg.locator('.sampleTag').count() == 0)
     pg.reload()
-    pg.wait_for_function("document.querySelector('#state') && !/Opening/.test(document.querySelector('#state').textContent)")
+    expect(pg.locator('#state')).not_to_contain_text('Opening')
     pg.wait_for_timeout(250)
     check('readings survive reload', pg.locator('.readings tbody tr').count() == 1 and '460' in pg.text_content('.card b'))
     with pg.expect_download() as csv:
@@ -74,14 +74,14 @@ with sync_playwright() as p:
     ex.evaluate('document.fonts.ready')
     ex.click('#enter')
     ex.wait_for_selector('#letters')
-    check('export: 7 sections', ex.eval_on_selector_all('main>section', 'els=>els.length') == 7)
-    check('export: marker 07', '07' in ex.text_content('.marker .meter'))
+    check('export: 6 sections without Support', ex.eval_on_selector_all('main>section', 'els=>els.length') == 6)
+    check('export: marker 06', '06' in ex.text_content('.marker .meter'))
     ex.fill('#letterEmail', 'export-check@example.com')
     ex.check('#letterConsent')
     ex.click('#lettersForm button.primary')
     ex.wait_for_selector('#lettersResult:not([hidden])')
     check('export: letters form works', 'export-check@example.com' in ex.text_content('#lettersResult'))
-    check('export: footer studio link', ex.locator('footer a[href="studio.html"]').count() == 1)
+    check('export: Studio stays private', ex.locator('a[href="studio.html"]').count() == 0 and dl.value.suggested_filename == 'index.html')
     ex.close()
 
     check('no studio errors', not errors)

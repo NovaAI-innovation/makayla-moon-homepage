@@ -1,10 +1,9 @@
 const house=document.body.dataset.look
 const slimArrow=`<svg width="36" height="14" viewBox="0 0 36 14" fill="none" stroke="currentColor" aria-hidden="true"><path d="M1 7H34M27 1Q30 6 35 7Q30 8 27 13"/></svg>`
-const insignia='<img class="insignia" width="72" height="72" alt="" src="@@MARK@@">'
+const insignia=$('#entry .insignia').outerHTML
 function homeMark(){
  return '<a class="emblem" href="#home" aria-label="Makayla Moon home">'+insignia+'</a>'
 }
-$('#entry .crescent').outerHTML='<div class="stamp">'+insignia+'</div>'
 function masthead(){
  const menu=`<button class="opener" data-menu aria-label="Open site menu" aria-haspopup="dialog" aria-controls="overview"><span></span><b>Menu</b></button>`
  const home=homeMark()
@@ -26,5 +25,12 @@ function identity(){
  }
  const socials=`<div class="social">${external('Instagram',icon('ig',17))}${external('Twitch',icon('twitch',16))}${external('X',icon('x',16))}</div>`
  const scroll=`<a href="#platforms" class="onward smallType" aria-label="Scroll to online platforms"><span></span>Scroll</a>`
- return `<div class="heroText compositions">${hero}</div><div class="baseline">${scroll}${socials}</div>`
+ // Opt-in comparison only. No tracking or assignment on the default page.
+ const routes=new URLSearchParams(location.search).get('rates')==='1'
+   ?'<div class="routes"><a href="#platforms">Online platforms</a><a href="#services">Services &amp; rates</a></div>'
+   :scroll
+ return `<div class="heroText compositions">${hero}</div><div class="baseline">${routes}${socials}</div>`
 }
+
+openSite=revealSite
+if(waitingForSite){dismissGate(false);openSite()}

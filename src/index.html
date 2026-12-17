@@ -10,15 +10,46 @@
 </head>
 <body>
 <div id="entry" class="forest">
+<button class="button" id="return" onclick="dismissGate(false)" hidden>Return to age check</button>
+<p class="preview">Makayla Moon &nbsp; / &nbsp; 18+</p>
 <div class="welcome">
-<div class="crescent" aria-hidden="true"></div>
+<div class="stamp"><img class="insignia" width="72" height="72" alt="" src="@@MARK@@"></div>
 <p class="kicker center"><span id="location"></span></p>
 <h1>Makayla <em>Moon</em></h1>
 <p class="intro">This site contains adult material. Please confirm you’re 18 or older and can legally view it where you live.</p>
-<div class="actions"><button id="enter" class="button primary" type="button">I’m 18+ · Enter</button><button class="button" id="exit" type="button">Exit</button></div>
+<script>
+// The buttons can be used while the rest of the document is still arriving.
+let openSite, waitingForSite
+function enterSite(){
+ const button=document.getElementById('enter')
+ if(openSite){openSite();return}
+ if(document.readyState!=='loading'){location.reload();return}
+ waitingForSite=true
+ button.textContent='Loading…'
+ button.disabled=true
+}
+function dismissGate(exit){
+ waitingForSite=false
+ const gate=document.getElementById('entry')
+ const button=document.getElementById('enter')
+ button.disabled=false
+ button.textContent=openSite||document.readyState==='loading'?'I’m 18+ · Enter':'Reload page'
+ gate.querySelector('.welcome').hidden=gate.querySelector('.preview').hidden=exit
+ gate.classList.toggle('forest',!exit)
+ const back=document.getElementById('return')
+ back.hidden=!exit
+ ;(exit?back:button).focus()
+}
+document.addEventListener('DOMContentLoaded',()=>{
+ if(!openSite){
+  document.querySelector('#entry .intro').textContent='The site couldn’t load. Reload this page to try again or choose Exit.'
+  if(!document.querySelector('.welcome').hidden)dismissGate(false)
+ }
+})
+</script>
+<div class="actions"><button id="enter" onclick="enterSite()" class="button primary" type="button">I’m 18+ · Enter</button><button class="button" id="exit" onclick="dismissGate(true)" aria-label="Exit and hide this page" type="button">Exit</button></div>
 <noscript>This local preview needs JavaScript. Close this tab to exit.</noscript>
 </div>
-<p class="preview">Makayla Moon &nbsp; / &nbsp; 18+</p>
 </div>
 <div id="site" hidden></div>
 <dialog id="overview" aria-labelledby="exploreTitle" class="forest"></dialog>

@@ -8,11 +8,13 @@ function pageId(page){
  }
  return content.slots[page]
 }
-function imageTag(id,eager=false,cl=''){
+function imageTag(id,eager=false,variant='src'){
  const p=content.photos[id]
- return `<img src="${p.src}" alt="${esc(p.alt)}" style="object-position:${p.x}% ${p.y}%" loading="${eager?'eager':'lazy'}" class="${cl}" decoding="async">`
+ const defer=variant==='portrait'&&p.thumb
+ const src=esc(defer?p.thumb:p[variant]||p.src)
+ return `<img src="${src}"${defer?` data-original="${esc(p.src)}"`:''} alt="${esc(p.alt)}" style="object-position:${p.x}% ${p.y}%" loading="${eager?'eager':'lazy'}" decoding="async">`
 }
-function picture(page,eager=false){return imageTag(pageId(page),eager)}
+function picture(page,eager=false,variant=eager?'src':'portrait'){return imageTag(pageId(page),eager,variant)}
 const targets=new WeakMap()
 async function light(node,id,theme){
  const key=id+theme
@@ -31,12 +33,24 @@ function setupScenes(){
  const observer=new IntersectionObserver(entries=>{
   for(const e of entries)if(e.isIntersecting){
    const node=e.target
+   if(node.dataset.original){
+    node.src=node.dataset.original
+    delete node.dataset.original
+    observer.unobserve(node)
+    continue
+   }
+   if(node.id==='gallery'){
+    if(!$('#cover').hasAttribute('data-current'))feature(0)
+    observer.unobserve(node)
+    continue
+   }
    const slot=node.id==='payments'?'booking':node.id
    const theme=content.palettes[slot]
    light(node,content.slots[slot],theme)
    observer.unobserve(node)
   }
  },{rootMargin:'240px'})
+ all('img[data-original]').forEach(img=>observer.observe(img))
  for(const slot of Object.keys(content.slots)){
   const node=document.getElementById(slot==='booking'?'payments':slot)
   if(node)observer.observe(node)
@@ -45,22 +59,27 @@ function setupScenes(){
   btn.onfocus=()=>feature(i)
   btn.onpointerenter=e=>{if(e.pointerType==='mouse')feature(i)}
  })
- feature(0)
+ observer.observe($('#gallery'))
 }
 function galleryMarkup(){
  return `<section id="gallery" class="stage forest" tabindex="-1">
  <div class="spread"><div class="catalogue">
  <p class="kicker">${esc(content.copy.gallery)}</p><h2>The <em>Gallery</em></h2>
  <div class="issues">${sets.map((s,i)=>`<button class="issue" data-group="${i}" aria-label="View ${esc(s.title)}">
- <span class="small">${pad(i+1)}</span>${imageTag(s.photos[0])}<span>${esc(s.title)}</span><span class="small">${pad(s.photos.length)} ${s.photos.length===1?'frame':'frames'}</span>${icon('up',20)}</button>`).join('')}</div></div>
- <button id="cover" data-group="0"></button></div>${marker(2)}</section>`
+ <span class="small">${pad(i+1)}</span>${imageTag(s.photos[0],false,'thumb')}<span>${esc(s.title)}</span><span class="small">${pad(s.photos.length)} ${s.photos.length===1?'frame':'frames'}</span>${icon('up',20)}</button>`).join('')}</div></div>
+ <button id="cover" aria-label="View featured collection" data-group="0"></button></div>${marker(2)}</section>`
 }
 function feature(i){
  const cover=$('#cover'),s=sets[i]
  if(cover.dataset.current===String(i))return
  cover.dataset.current=cover.dataset.group=i
- cover.innerHTML=`${imageTag(s.photos[0])}<span class="coverFoot"><span><span class="small">${i===0?'Featured':'Collection '+pad(i+1)}</span><strong>${esc(s.title)}</strong></span><span class="round">${icon('up')}</span></span>`
- all('.issue').forEach((b,j)=>b.classList.toggle('chosen',i===j))
+ const count=s.photos.length+(s.photos.length===1?' photograph':' photographs')
+ cover.setAttribute('aria-label','View '+s.title+' · '+count)
+ cover.innerHTML=`${imageTag(s.photos[0])}<span class="coverFoot"><span><span class="small">${i===0?'Featured':'Collection '+pad(i+1)} · ${count}</span><strong>${esc(s.title)}</strong><span class="excerpt">${esc(s.story.split(/(?<=[.!?])\s/)[0])}</span></span><span class="round">${icon('up')}</span></span>`
+ all('.issue').forEach((b,j)=>{
+   b.classList.toggle('chosen',i===j)
+   b.setAttribute('aria-current',String(i===j))
+ })
  light($('#gallery'),s.photos[0],s.theme)
 }
 function showGallery(index){
@@ -71,8 +90,9 @@ function showGallery(index){
  <div class="story"><div class="fullFrame"></div><div class="byline">
  <p class="kicker">Collection ${pad(index+1)}</p>
  <h2>${esc(s.title)}</h2><p class="synopsis">${esc(s.story)}</p>
- <div class="thumbs">${s.photos.map((id,i)=>`<button data-index="${i}" aria-label="Show photograph ${i+1}">${imageTag(id)}</button>`).join('')}</div>
- ${sets.length>1?`<button class="nextStory small">Next collection ${arrow}</button>`:''}</div></div>
+ <p class="photoCount small" aria-live="polite"></p>
+ <div class="thumbs">${s.photos.map((id,i)=>`<button data-index="${i}" aria-label="Show photograph ${i+1}">${imageTag(id,false,'thumb')}</button>`).join('')}</div>
+ ${sets.length>1?`<button class="nextStory small">Next collection · ${esc(sets[(index+1)%sets.length].title)} ${arrow}</button>`:''}</div></div>
  <div class="foot"><div class="legend" aria-live="polite"></div><div class="controls">${controls('slide')}</div></div>`
  if(!lightbox.open)lightbox.showModal()
  else $('[data-close]',lightbox).focus()
@@ -88,7 +108,7 @@ function moveSlide(delta){
  $('.fullFrame').innerHTML=imageTag(id,true)
  $('.fullFrame img').style.objectPosition='center'
  $('.legend').textContent=photo.caption
- $('.controls span',lightbox).textContent=pad(slide+1)+' / '+pad(ids.length)
+ $('.photoCount',lightbox).textContent='Photo '+(slide+1)+' of '+ids.length
  all('.controls button',lightbox).forEach(b=>b.hidden=ids.length<2)
  all('.thumbs button').forEach((el,i)=>{
   el.setAttribute('aria-pressed',String(i===slide))
