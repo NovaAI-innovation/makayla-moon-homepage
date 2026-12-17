@@ -1,6 +1,13 @@
 $('#location').textContent=content.copy.location
 const sets=content.sets
-const pageId=i=>i===2?sets[0].photos[0]:content.slots[i===7?'etiquette':tiles[i]]
+function pageId(i){
+ if(i===2)return sets[0].photos[0]
+ if(tiles[i]==='letters'){
+  const photos=(sets[1]||sets[0]).photos
+  return photos[1]||photos[0]
+ }
+ return content.slots[i===7?'etiquette':tiles[i]]
+}
 function imageTag(id,eager=false,cl=''){
  const p=content.photos[id]
  return `<img src="${p.src}" alt="${esc(p.alt)}" style="object-position:${p.x}% ${p.y}%" loading="${eager?'eager':'lazy'}" class="${cl}" decoding="async">`
@@ -61,7 +68,7 @@ function showGallery(index){
  collection=index;slide=0
  const s=sets[index]
  feature(index)
- lightbox.innerHTML=`<div class="topline"><span class="small">${icon('moon',20)} &nbsp; Makayla Moon</span>${closeBtn}</div>
+ lightbox.innerHTML=`<div class="topline"><span class="brand">${insignia}Makayla Moon</span>${closeBtn}</div>
  <div class="story"><div class="fullFrame"></div><div class="byline">
  <p class="kicker">Collection ${pad(index+1)}</p>
  <h2>${esc(s.title)}</h2><p class="synopsis">${esc(s.story)}</p>

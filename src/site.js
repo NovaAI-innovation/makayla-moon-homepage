@@ -100,7 +100,7 @@ function layout(){
  <div class="result" id="lettersResult" hidden tabindex="-1"><p class="kicker lettersFrom">Moon Letters</p><h3>You’re on the list</h3><p>A confirmation note would arrive at <b data-mail></b>. Open its link within 24 hours to confirm. Nothing was sent in this preview.</p><div class="actions"><button type="button" class="inline" id="lettersReset">Use a different email</button></div></div>
  </div></div>${marker(6)}</section>
  </main>
- <footer>${brand}<div>${external('Shop')}<a href="#letters">Newsletter</a><a href="studio.html">Studio</a><button data-info="contact">Contact</button><button data-info="privacy">Privacy</button><button data-info="terms">Terms</button></div><div><button id="leave">Exit</button></div></footer>`
+ <footer><a class="brand" href="#home">${insignia}Makayla Moon</a><div>${external('Shop')}<a href="#letters">Newsletter</a><a href="studio.html">Studio</a><button data-info="contact">Contact</button><button data-info="privacy">Privacy</button><button data-info="terms">Terms</button></div><div><button id="leave">Exit</button></div></footer>`
 }
 function formMarkup(){
  return `<div class="testnote">Preview only. Use sample details. Nothing is sent or saved. <button type="button" id="example">Fill example</button></div>
@@ -254,7 +254,7 @@ function navigate(id,expand,origin){
 function openMenu(){
  selected=active==='home'?2:Math.max(0,tiles.indexOf(active))
  overview.innerHTML=`<div class="topline">${brand}${closeBtn}</div>
- <div class="menuInner"><div class="crescent"></div><h2 id="exploreTitle">Explore <em>my world</em></h2>
+ <div class="menuInner"><div class="stamp">${insignia}</div><h2 id="exploreTitle">Explore <em>my world</em></h2>
  <div class="tiles">${tiles.map((id,i)=>`<a href="#${id}" class="tile">${picture(i,'',true)}<span class="tileTitle"><span class="small">${pad(i+1)}</span>${id}</span><span class="round">${icon('up')}</span></a>`).join('')}</div>
  <div class="controls">${controls('move')}</div>
  <div class="extras"><a href="#letters">Newsletter</a><a href="#etiquette">Etiquette</a>${external('Shop')}</div></div>`

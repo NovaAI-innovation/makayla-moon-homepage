@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; form-action 'none'; base-uri 'none'">
 <title>Moon Letters · Makayla Moon</title>
 <style>
 :root{color-scheme:dark;--ink:#fcf6eb;--gold:#f2d18a;--muted:#c2cbc4;--line:#efd49c54;--panel:#112723}
@@ -14,7 +14,7 @@
 body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 18% 30%,#23443a,transparent 53%),linear-gradient(115deg,#0e211d,#081411 76%);font:16px/1.55 "Segoe UI",Arial,sans-serif;min-height:100svh;display:grid;align-items:center}
 main{width:min(1100px,91%);margin:0 auto;padding:42px 0;display:grid;grid-template-columns:1fr 1.2fr;align-items:center;gap:clamp(25px,6vw,92px)}
 header{text-align:center;padding:8px 0}
-.mark{width:min(68%,285px);height:auto;display:block;margin:0 auto;color:var(--gold)}
+.mark{width:clamp(92px,15vw,160px);height:auto;display:block;margin:0 auto 12px}
 .cap{font:600 11px/1.5 Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
 h1,h2,p{margin:0}
 h1,h2{font:normal clamp(43px,5.6vw,80px)/1.05 Georgia,serif;letter-spacing:-.05em}
@@ -69,28 +69,7 @@ a{color:var(--gold);text-underline-offset:4px}
 <body>
 <main>
 <header>
-<svg class="mark" viewBox="0 0 280 198" fill="none" stroke="currentColor" aria-hidden="true">
- <defs>
- <path id="star" d="M0 -10Q1 -1 7 0Q1 1 0 10Q-1 1 -7 0Q-1 -1 0 -10Z" fill="currentColor" stroke="none"/>
- <g id="leaf"><path d="M0 0Q-13 -12 1 -32Q11 -11 0 0Z" fill="currentColor" fill-opacity=".08"/><path d="M0 0L1 -24" stroke-width=".7"/></g>
- <g id="branch" stroke-width=".9">
- <path d="M149 182Q62 163 39 90"/>
- <use href="#leaf" transform="translate(48 111) rotate(-25)"/>
- <use href="#leaf" transform="translate(60 129) rotate(8)"/>
- <use href="#leaf" transform="translate(67 137) rotate(-71)"/>
- <use href="#leaf" transform="translate(82 149) rotate(-10)"/>
- <use href="#leaf" transform="translate(92 156) rotate(-86)"/>
- <use href="#leaf" transform="translate(111 166) rotate(-28) scale(.85)"/>
- <use href="#leaf" transform="translate(122 173) rotate(-100) scale(.86)"/>
- </g></defs>
- <circle cx="140" cy="91" r="77" stroke-dasharray="1 5" stroke-linecap="round" opacity=".7"/>
- <path d="M155 36A55 55 0 1 0 194 113A53 53 0 0 1 155 36Z" fill="currentColor" fill-opacity=".17" stroke-width="1.4"/>
- <path d="M124 47Q84 94 133 140" opacity=".55"/>
- <use href="#star" transform="translate(164 76) scale(1.6)"/><use href="#star" transform="translate(189 54) scale(.65)"/>
- <use href="#star" transform="translate(145 96) scale(.48)"/><use href="#star" transform="translate(59 56) scale(.65)"/>
- <use href="#star" transform="translate(225 88) scale(.8)"/>
- <use href="#branch"/><use href="#branch" transform="translate(280) scale(-1 1)"/>
-</svg>
+<img class="mark" width="160" height="160" src="@@MARK@@" alt="">
 <p class="cap">Makayla Moon</p>
 <h1>Moon <em>Letters</em></h1>
 <p class="intro">A note from me when a new collection lands, with occasional news and offers.</p>

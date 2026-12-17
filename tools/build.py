@@ -14,7 +14,7 @@ LOOK = HERE / 'look'
 OUT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else HERE / 'dist'
 OUT.mkdir(parents=True, exist_ok=True)
 
-NAME, MARK, MARKFILE = 'Lyra', 'Moonrise', 'Lyra.png'   # look / title word / crest file
+NAME, MARK = 'Lyra', 'Moonrise'
 TITLES = {'index.html': 'index.html', 'studio.html': 'studio.html', 'newsletter.html': 'newsletter.html'}
 
 def read(f):
@@ -49,11 +49,16 @@ template = (read('index.html')
             .replace('<link rel="stylesheet" href="site.css">', '<style>' + css + '</style>')
             .replace('<script src="site.js"></script>', '<script>' + scripts + '</script>' + licenses))
 
-index = template.replace('<body>', f'<body data-look="{NAME}">').replace('· Selected collections</title>', f'· {MARK}</title>')
-index = index.replace('@@MARK@@', embed(LOOK / MARKFILE)).replace('Makayla Moon &nbsp; / &nbsp; 18+', '18+')
-index = index.replace('@@DATA@@', encode(data))
+logo = embed(LOOK / 'Makayla-Moon-Canonical.png')
+header_art = embed(LOOK / 'Makayla-Moon-Header.png')
 favicons = ''.join('<link rel="icon" type="image/png" sizes="%dx%d" href="%s">' % (s, s, embed(LOOK / f'favicon-{s}.png')) for s in (64, 32, 16))
-index = index.replace('</title>', '</title>\n' + favicons, 1)
+template = (template.replace('<body>', f'<body data-look="{NAME}">')
+            .replace('· Selected collections</title>', f'· {MARK}</title>')
+            .replace('@@MARK@@', logo)
+            .replace('@@HEADER@@', header_art)
+            .replace('Makayla Moon &nbsp; / &nbsp; 18+', '18+')
+            .replace('</title>', '</title>\n' + favicons, 1))
+index = template.replace('@@DATA@@', encode(data))
 (OUT / 'index.html').write_text(index, encoding='utf8')
 print('index.html', (OUT / 'index.html').stat().st_size)
 
@@ -67,18 +72,23 @@ def style_block(text):
             text = text.replace('media/' + f.name, embed(f))
     return '<style>\n' + text + '\n</style>'
 
-studio = read('studio.html').replace('@@STYLE@@', style_block(studio_css))
+studio = (read('studio.html').replace('@@STYLE@@', style_block(studio_css))
+          .replace('@@MARK@@', logo)
+          .replace('</title>', '</title>\n' + favicons, 1))
 studio = studio.replace('@@SCRIPT@@', read('shared.js') + '\nconst template=' + encode(template) + '\n' + read('studio.js'))
 studio = studio.replace('@@SEED@@', encode(data)) + licenses
 (OUT / 'studio.html').write_text(studio, encoding='utf8')
 print('studio.html', (OUT / 'studio.html').stat().st_size)
 
 # ---------------------------------------------------------------- newsletter
-(OUT / 'newsletter.html').write_bytes((SRC / 'newsletter.html').read_bytes())
+newsletter = read('newsletter.html').replace('@@MARK@@', logo)
+newsletter = newsletter.replace('</title>', '</title>\n' + favicons, 1)
+(OUT / 'newsletter.html').write_text(newsletter, encoding='utf8')
 print('newsletter.html', (OUT / 'newsletter.html').stat().st_size)
 
 # ---------------------------------------------------------------- booking (free-scroll standalone)
 booking = read('booking.html').replace('@@STYLE@@', css).replace('@@DATA@@', encode({'copy': data['copy']})).replace('@@SCRIPT@@', read('booking-script.js'))
+booking = booking.replace('@@MARK@@', logo)
 booking = booking.replace('</title>', '</title>' + chr(10) + favicons, 1)
 (OUT / 'booking.html').write_text(booking, encoding='utf8')
 print('booking.html', (OUT / 'booking.html').stat().st_size)

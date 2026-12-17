@@ -7,10 +7,10 @@ body{--foil:#f1d6a8;--porcelain:#fff8ed;--etch:#eed6b05e;--tiny:clamp(10px,.75vw
 .mast nav{height:var(--bar);text-shadow:0 1px 12px #050a08}
 .mast nav svg,.mast .emblem,.mast .emblem[aria-current],.baseline .social a,.address{color:var(--foil)}
 .emblem{justify-self:center}
-.mast .opener{justify-self:start;gap:15px;letter-spacing:inherit;text-transform:inherit}
+.mast .opener{display:inline-flex;align-items:center;justify-self:start;gap:15px;min-height:44px;letter-spacing:inherit;text-transform:inherit}
 [data-look=Prive] .mast .opener{font:400 clamp(19px,1.5vw,32px)/1 var(--display);letter-spacing:.015em;text-transform:none}
 .mast b{font-weight:400}
-.opener span{position:relative;width:30px;height:9px;border-top:1px solid var(--foil)}
+.opener span{position:relative;flex:none;width:30px;height:9px;border-top:1px solid var(--foil)}
 .opener span:after{content:"";display:block;position:absolute;bottom:0;width:69%;border-bottom:1px solid var(--foil);transition:width .35s}
 .opener:hover span:after{width:100%}
 .chapters a:hover:after{transform:scaleX(1)}
@@ -90,7 +90,7 @@ body{--foil:#f1d6a8;--porcelain:#fff8ed;--etch:#eed6b05e;--tiny:clamp(10px,.75vw
 }
 @media(max-width:760px){
  .mast .opener{gap:8px}
- .mast nav{font-size:9px;letter-spacing:.14em}
+ .mast nav{font-size:13px;letter-spacing:.12em}
  .opener span{width:23px}
  [data-look=Maison] .welcome h1{max-width:9em;font-size:12vw;margin-inline:auto}
  [data-look=Signature] .welcome h1{font-size:14vw}
@@ -116,9 +116,24 @@ body{--foil:#f1d6a8;--porcelain:#fff8ed;--etch:#eed6b05e;--tiny:clamp(10px,.75vw
 @media(max-width:370px){
  .browse svg{display:none}
 }
-.insignia{width:clamp(54px,4.95vw,84px);height:auto;object-fit:contain;filter:drop-shadow(0 2px 5px #0008);transition:transform .45s}
+.insignia{width:clamp(54px,4.95vw,84px);height:auto;object-fit:contain;transition:transform .45s}
+.mast .emblem{display:grid;place-items:center;min-width:52px;min-height:52px;background:radial-gradient(ellipse,#09140fbb 18%,transparent 72%)}
+.mastArtwork{display:none}
+footer .brand .insignia,#lightbox .brand .insignia{width:44px}
 .emblem:hover .insignia{transform:scale(1.05)}
 .stamp .insignia{width:clamp(96px,10vw,172px);margin:auto}
+@media (min-width:980px) and (min-height:690px){
+ [data-look=Lyra]{--mast-width:min(100%,1440px);--mast-height:clamp(194px,19.4vw,278px)}
+ [data-look=Lyra] #home{padding-top:calc(var(--mast-height) + 18px)}
+ [data-look=Lyra] .mast:not(.scrolled) nav{position:relative;width:var(--mast-width);height:var(--mast-height);margin-inline:auto;padding:0}
+ [data-look=Lyra] .mast:not(.scrolled) .mastArtwork{display:block;position:absolute;top:50%;left:0;width:100%;height:auto;max-width:none;transform:translateY(-48.8%);pointer-events:none}
+ /* The approved composition includes a clasp and a crest. Align the live controls with them. */
+ [data-look=Lyra] .mast:not(.scrolled) :is(.opener,.emblem){position:absolute;top:50%;transform:translate(-50%,-50%);background:none}
+ [data-look=Lyra] .mast:not(.scrolled) .opener{left:8.1%;width:max(7.8%,44px);height:44px;border-radius:6px}
+ [data-look=Lyra] .mast:not(.scrolled) .emblem{left:50%;width:15%;height:88%;border-radius:14px}
+ [data-look=Lyra] .mast:not(.scrolled) :is(.opener,.emblem):hover{box-shadow:inset 0 0 0 1px var(--etch)}
+ [data-look=Lyra] .mast:not(.scrolled) .opener :is(span,b),[data-look=Lyra] .mast:not(.scrolled) .emblem .insignia{display:none}
+}
 [data-look=Prive] .address{display:flex;justify-content:center;align-items:center;gap:18px;margin-bottom:clamp(25px,3svh,36px)}
 [data-look=Prive] .address:before,[data-look=Prive] .address:after{content:"";height:1px;width:3.2vw;background:var(--etch)}
 [data-look=Prive] .compositions h1 em{font-style:normal;letter-spacing:-.06em}
@@ -126,8 +141,7 @@ body{--foil:#f1d6a8;--porcelain:#fff8ed;--etch:#eed6b05e;--tiny:clamp(10px,.75vw
 [data-look=Signature] .compositions h1 em:after{content:"";display:inline-block;vertical-align:middle;width:.91em;height:1px;background:var(--etch)}
 [data-look=Signature] .welcome em,[data-look=Prive] .welcome em{font-style:normal}
 @media(max-width:760px){
- .insignia{width:40px}
- .mast .emblem{position:relative;bottom:4px}
+ .insignia{width:50px}
  [data-look=Prive] .baseline .onward{display:flex;flex-direction:row;gap:10px}
  .stamp .insignia{width:90px}
  [data-look=Prive] .address{margin-bottom:22px}

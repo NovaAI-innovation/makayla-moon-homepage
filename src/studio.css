@@ -12,7 +12,8 @@ header,nav{padding:0 5vw}
 header{justify-content:space-between;background:#102820;color:#fffaf0;min-height:86px;padding-block:12px}
 header button,#live button{border-color:#ffeda766}
 h1,h2,h3,b{font:500 36px/1.05 var(--serif);margin:0;letter-spacing:-.035em}
-h1{font-size:34px}
+h1{display:flex;align-items:center;gap:.3em;font-size:34px}
+h1 .studioMark{width:1.4em;height:auto;flex:none;object-fit:contain}
 h1 i{color:var(--gold)}
 small,#state{font:500 11px/1.45 Inter,Arial,sans-serif;letter-spacing:.08em}
 small{text-transform:uppercase}
