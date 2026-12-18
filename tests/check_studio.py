@@ -133,7 +133,7 @@ with sync_playwright() as p:
     ex.click('#lettersForm button.primary')
     ex.wait_for_selector('#lettersResult:not([hidden])')
     check('export: letters form works', 'export-check@example.com' in ex.text_content('#lettersResult'))
-    check('export: Studio stays private', ex.locator('a[href="studio.html"]').count() == 0 and dl.value.suggested_filename == 'index.html')
+    check('export: standalone homepage has no Studio link', ex.locator('a[href="studio.html"]').count() == 0 and dl.value.suggested_filename == 'index.html')
     ex.close()
 
     check('no studio errors', not errors)

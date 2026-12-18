@@ -282,12 +282,14 @@ def visitor_files(browser,base):
         }
         return [...paths]
     }""")
-    expected={'index.html','newsletter.html','booking.html',*images}
+    expected={'index.html','newsletter.html','booking.html','studio.html',*images}
     actual={p.relative_to(DIST).as_posix() for p in DIST.rglob('*') if p.is_file()}
     assert actual==expected,actual^expected
-    for path in ('studio.html','src/content.json'):
+    assert p.goto(base+'studio.html').status==200
+    expect(p.locator('#workspace')).to_contain_text('Audience overview')
+    for path in ('src/studio.html','src/content.json'):
         assert p.request.get(base+path).status==404
-    print('PASS',len(actual),'visitor files, all menu and gallery images, private paths excluded')
+    print('PASS',len(actual),'published files, menu and gallery images, Studio loads, source files excluded')
     p.close()
 
 

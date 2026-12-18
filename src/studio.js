@@ -312,10 +312,10 @@ function csv(){
  notify('CSV prepared for your spreadsheet.')
 }
 function backups(){
- return `<aside><h2>Backups</h2><p>Keep Studio and your backups private. Both contain unpublished material.</p></aside>
+ return `<aside><h2>Backups</h2><p>Anyone can open Studio. Your draft and metrics stay in this browser. Keep your backups and metrics exports private.</p></aside>
  <article><h2>Your local draft</h2><p>Keep one Studio tab open at a time. Automatic saves belong to this browser and can disappear if its data is cleared or the file moves. Save a backup before switching browsers or devices.</p>
  <div class="row">${btn('Download backup','save','','solid')}${btn('Restore backup','restore')}</div>
- <h2>Visitor website</h2><p>Preview checks your public collections, page images, alternative text and links. Export homepage downloads index.html with its photos, fonts and styles. Keep booking.html and newsletter.html from the same build beside it. Edit booking text in the project source and rebuild. The sample signup is included in the page itself. Hosted signup needs the newsletter server. Keep Studio and backups private. Exporting leaves the live site unchanged.</p>
+ <h2>Visitor website</h2><p>Preview checks your public collections, page images, alternative text and links. Export homepage downloads index.html with its photos, fonts and styles. Keep booking.html and newsletter.html from the same build beside it. Edit booking text in the project source and rebuild. The sample signup is included in the page itself. Hosted signup needs the newsletter server. Exporting leaves the live site unchanged.</p>
  <p>Use sample details only. Booking, scheduling and email are demonstrations. The supplied pictures, captions and stories are placeholders for review.</p>
  <h2>Photography</h2><p>Use JPEG, PNG or WebP. Studio saves a compressed copy up to 1920 pixels on its longest side. Keep the originals separately. Every image increases the download size, so keep each release curated.</p></article>`
 }

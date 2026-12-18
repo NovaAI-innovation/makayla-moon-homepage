@@ -99,19 +99,19 @@ booking = page('booking.html', STYLE=site_css + '\n' + look_css, DATA=encode({'c
                SCRIPT="'use strict'\n" + read('services.js') + '\n' + read('booking-script.js'))
 
 if visitors:
-    expected = {'index.html', 'booking.html', 'newsletter.html'} | {'src/' + f for f in assets}
+    expected = {'index.html', 'booking.html', 'newsletter.html', 'studio.html'} | {'src/' + f for f in assets}
     extra = {p.relative_to(OUT).as_posix() for p in OUT.rglob('*') if p.is_file()} - expected
     if extra:
         sys.exit(f'Use a fresh visitor directory. Unexpected files: {sorted(extra)}')
-else:
-    # Studio embeds this same homepage, with portable media and a slot for its draft.
-    template = page('index.html', STYLE=css.replace(fern, embed(SRC / fern)),
-                    SCRIPT=scripts, DATA='@@DATA@@') + licenses
-    data['photos'] = {k: {**v, 'src': embed(SRC / v['src'])} for k, v in photos.items()}
-    studio = page('studio.html', STYLE=fonts + '<style>' + read('studio.css') + '</style>',
-                  SCRIPT=read('shared.js') + '\nconst template=' + encode(template) + '\n' + read('studio.js'),
-                  SEED=encode(data))
-    write_page('studio.html', studio)
+
+# Studio starts with the public collections and photos. Drafts stay in the browser.
+template = page('index.html', STYLE=css.replace(fern, embed(SRC / fern)),
+                SCRIPT=scripts, DATA='@@DATA@@') + licenses
+data['photos'] = {k: {**v, 'src': embed(SRC / v['src'])} for k, v in photos.items()}
+studio = page('studio.html', STYLE=fonts + '<style>' + read('studio.css') + '</style>',
+              SCRIPT=read('shared.js') + '\nconst template=' + encode(template) + '\n' + read('studio.js'),
+              SEED=encode(data))
+write_page('studio.html', studio)
 
 for f in sorted(assets):
     dest = OUT / 'src' / f

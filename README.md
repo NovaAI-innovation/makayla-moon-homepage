@@ -1,6 +1,6 @@
 # Makayla Moon · Lyra
 
-The Makayla Moon editorial site, with a booking request preview, Moon Letters and a local Creator Studio. See [PLAN.md](PLAN.md) for release priorities and [AGENTS.md](AGENTS.md) for canonical paths and project conventions.
+The Makayla Moon editorial site, with a booking request preview, Moon Letters and [Creator Studio](https://novaai-innovation.github.io/makayla-moon-homepage/studio.html). See [PLAN.md](PLAN.md) for release priorities and [AGENTS.md](AGENTS.md) for canonical paths and project conventions.
 
 The current visitor site is on [GitHub Pages](https://novaai-innovation.github.io/makayla-moon-homepage/).
 
@@ -49,7 +49,7 @@ Each site page has one versioned template in `src/`. To generate all four pages 
 python -I tools/build.py
 ```
 
-For a visitor-only release artifact, run `python -I tools/build.py dist/visitors --visitors` with a fresh output folder. The build rejects extra files. The three pages and their `src/media/` subtree ship together. The exact layout and Pages cutover are in [PLAN.md](PLAN.md). If you replace a source WebP, run `python -m pip install Pillow`, then `python tools/thumbs.py` before rebuilding. Keep the originals and both sets of derivatives together in source control. The build copies only the tiles used by the current menu.
+For a Pages release, run `python -I tools/build.py dist/visitors --visitors` with a fresh output folder. The build rejects extra files. All four pages and their `src/media/` subtree ship together. See [PLAN.md](PLAN.md) for the layout. If you replace a source WebP, run `python -m pip install Pillow`, then `python tools/thumbs.py` before rebuilding. Keep the originals and both sets of derivatives together in source control. The build copies only the tiles used by the current menu.
 
 Design references stay outside the visitor bundle. These include [the early crescent](src/media/crescent.png), the [gate](look/Lyra-gate.png), [mast](look/Lyra-mast.png), [Moonrise](look/Lyra-moonrise.png) and [header](look/Makayla-Moon-Header.png) studies, and the [concept](look/concepts/) and [Moonrise](look/moonrise/) renderers and proofs. The masthead uses the canonical crest and `look/silk-left.png` and `look/silk-right.png`.
 
@@ -68,7 +68,7 @@ The site uses relative page links and six homepage fragments in order, `#home`, 
 | `index.html` | Home, Platforms, Gallery, Services, Etiquette and Moon Letters. Photos load from relative paths. The inline signup is a preview. |
 | `booking.html` | Three-step preview and sample receipt. Links use stable `?service=0` through `?service=18` IDs. Keep existing IDs when reordering rows. |
 | `newsletter.html` | Email and SMS signup, confirmation and unsubscribe. File preview uses sample data. HTTP requires the service described below. |
-| `studio.html` | Local Creator Studio. Edit and preview the homepage or enter weekly audience readings and export a CSV. Browser IndexedDB stores drafts and metrics separately. Open `dist/studio.html` from a developer build. |
+| `studio.html` | Anyone with the URL can open Creator Studio. Edits and metrics stay in that browser profile. Exporting a homepage does not change the live site. The local build is at `dist/studio.html`. |
 
 ### Studio exports
 
