@@ -1,0 +1,45 @@
+index image/png 6409 e29965976c89 (64, 64)
+index image/png 2022 3613aa7a464d (32, 32)
+index image/png 769 df3cc0131299 (16, 16)
+index font/woff2 65204 56fcbe59dc2f 
+index font/woff2 63636 45ac46cd7474 
+index font/woff2 64356 97442a4b3afa 
+index font/woff2 108244 1d79c3597a4a 
+index font/woff2 111736 4342d39fe574 
+index image/png 941817 6ccd9e3e0e6e (1086, 1448)
+index image/png 1796426 041faf6da9ea (1672, 941)
+index image/webp 180768 15af5a168ab5 (2313, 2993)
+index image/webp 243892 753f114928cf (2688, 4032)
+index image/webp 174890 1fb4e3409aee (2688, 4032)
+index image/webp 670884 d1890406d0ac (4000, 6000)
+index image/webp 257654 7d004a6fd914 (2688, 4032)
+index image/webp 235326 eadb123c3312 (2496, 3744)
+index image/webp 182926 fcafc3bbb3c1 (2688, 4032)
+index image/webp 219110 e44379e5394c (3744, 2496)
+index image/webp 176656 cf60b618c7c2 (3744, 2496)
+index image/webp 119346 08053d61a8a7 (4032, 2688)
+index image/png 160219 becbdc33c9e7 (368, 368)
+index image/png 207635 2c2464e6db24 (1020, 164)
+index image/png 199119 13e101405363 (932, 164)
+booking image/png 6409 e29965976c89 (64, 64)
+booking image/png 2022 3613aa7a464d (32, 32)
+booking image/png 769 df3cc0131299 (16, 16)
+booking font/woff2 65204 56fcbe59dc2f 
+booking font/woff2 63636 45ac46cd7474 
+booking font/woff2 64356 97442a4b3afa 
+booking font/woff2 108244 1d79c3597a4a 
+booking font/woff2 111736 4342d39fe574 
+booking image/png 941817 6ccd9e3e0e6e (1086, 1448)
+booking image/png 1796426 041faf6da9ea (1672, 941)
+booking image/png 160219 becbdc33c9e7 (368, 368)
+newsletter image/png 6409 e29965976c89 (64, 64)
+newsletter image/png 2022 3613aa7a464d (32, 32)
+newsletter image/png 769 df3cc0131299 (16, 16)
+newsletter font/woff2 65204 56fcbe59dc2f 
+newsletter font/woff2 63636 45ac46cd7474 
+newsletter font/woff2 64356 97442a4b3afa 
+newsletter font/woff2 108244 1d79c3597a4a 
+newsletter font/woff2 111736 4342d39fe574 
+newsletter image/png 160219 becbdc33c9e7 (368, 368)
+390 [[[0.09999999962747097, 375.8999999994412, 375.8999999994412, 627, 628.5]], [['layout-shift', '', 591, 0, None, 0.06456499892876828, False, None], ['largest-contentful-paint', '', 532, 0, 'H1', None, None, None], ['layout-shift', '', 626.5999999996275, 0, None, 0.04648772327406427, False, None], ['longtask', 'self', 1888.199999999255, 58, None, None, None, None], ['event', 'pointerover', 1887.7999999998137, 72, None, None, None, 0], ['event', 'pointerenter', 1887.7999999998137, 72, None, None, None, 0], ['event', 'pointerenter', 1887.7999999998137, 72, None, None, None, 0], ['event', 'pointerenter', 1887.7999999998137, 72, None, None, None, 0], ['event', 'pointerenter', 1887.7999999998137, 72, None, None, None, 0], ['event', 'pointerenter', 1887.7999999998137, 72, None, None, None, 0], ['event', 'pointerenter', 1887.7999999998137, 72, None, None, None, 0], ['event', 'pointerenter', 1887.7999999998137, 72, None, None, None, 0], ['event', 'mouseover', 1887.7999999998137, 72, None, None, None, 0], ['event', 'pointerdown', 1887.7999999998137, 72, None, None, None, 4063], ['event', 'mousedown', 1887.7999999998137, 72, None, None, None, 0], ['event', 'pointerup', 1887.8999999994412, 72, None, None, None, 4063], ['event', 'mouseup', 1887.8999999994412, 72, None, None, None, 0], ['event', 'click', 1887.8999999994412, 72, None, None, None, 4063]]]
+1440 [[[0, 354.79999999981374, 354.79999999981374, 538.9000000003725, 558.2000000001863]], [['layout-shift', '', 563, 0, None, 0.029390008009085117, False, None], ['largest-contentful-paint', '', 572, 0, 'H1', None, None, None], ['longtask', 'self', 1814.0999999996275, 56, None, None, None, None], ['event', 'pointerover', 1813.7000000001863, 80, None, None, None, 0], ['event', 'pointerenter', 1813.7000000001863, 80, None, None, None, 0], ['event', 'pointerenter', 1813.7000000001863, 80, None, None, None, 0], ['event', 'pointerenter', 1813.7000000001863, 80, None, None, None, 0], ['event', 'pointerenter', 1813.7000000001863, 80, None, None, None, 0], ['event', 'pointerenter', 1813.7000000001863, 80, None, None, None, 0], ['event', 'pointerenter', 1813.7000000001863, 80, None, None, None, 0], ['event', 'pointerenter', 1813.7000000001863, 80, None, None, None, 0], ['event', 'mouseover', 1813.7000000001863, 80, None, None, None, 0], ['event', 'pointerdown', 1813.7000000001863, 80, None, None, None, 3550], ['event', 'mousedown', 1813.7000000001863, 80, None, None, None, 0], ['event', 'pointerup', 1813.7000000001863, 80, None, None, None, 3550], ['event', 'mouseup', 1813.7000000001863, 80, None, None, None, 0], ['event', 'click', 1813.7000000001863, 80, None, None, None, 3550], ['event', 'pointerout', 1874.2000000001863, 16, None, None, None, 0], ['event', 'pointerleave', 1874.2000000001863, 16, None, None, None, 0], ['event', 'pointerleave', 1874.2000000001863, 16, None, None, None, 0], ['event', 'pointerleave', 1874.2000000001863, 16, None, None, None, 0], ['event', 'pointerleave', 1874.2000000001863, 16, None, None, None, 0], ['event', 'pointerover', 1874.2000000001863, 16, None, None, None, 0], ['event', 'pointerenter', 1874.2000000001863, 16, None, None, None, 0], ['event', 'pointerenter', 1874.2000000001863, 16, None, None, None, 0], ['event', 'pointerenter', 1874.2000000001863, 16, None, None, None, 0], ['event', 'pointerenter', 1874.2000000001863, 16, None, None, None, 0], ['event', 'mouseout', 1874.2000000001863, 16, None, None, None, 0], ['event', 'mouseover', 1874.2000000001863, 16, None, None, None, 0]]]

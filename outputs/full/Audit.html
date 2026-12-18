@@ -1,0 +1,235 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Makayla Moon | Overview</title><style>*{box-sizing:border-box}body{margin:auto;max-width:1080px;padding:0 4% 7%;background:#fcfaf5;color:#183831;font:16px/1.57 Segoe UI,sans-serif}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:22px 0;border-bottom:1px solid #9d9276;font-weight:600}nav a[aria-current]{color:#163b31;text-decoration-thickness:3px}a{color:#77501c;text-underline-offset:3px}h1,h2{font:normal clamp(2.2rem,5vw,3.7rem)/1.12 Georgia;margin:1em 0 .45em;letter-spacing:-.028em}h2{font-size:2rem;margin-top:1.45em}h3{border-top:1px solid #c1bca9;margin-top:2em;padding-top:18px}table{border-collapse:collapse;font-size:15px;width:100%}td,th{padding:12px 10px;border-bottom:1px solid #d6d8ce;text-align:left;vertical-align:top}th{background:#153b32;color:white}tr:nth-child(even){background:#f1f2ea}td:first-child{font-weight:600}td img{filter:blur(1.6px)}.scroll{overflow-x:auto}p,li{overflow-wrap:anywhere}figure{margin:0}figure img{width:100%;display:block}figcaption{font-size:14px;margin-top:8px}.comparison{display:grid;grid-template-columns:22.4% 76%;gap:1.6%}h2,h3{break-after:avoid}tr,figure{break-inside:avoid}@media(max-width:700px){table{min-width:610px}.comparison{display:block}figure:first-child{width:65%;margin:0 auto 15px}}@media print{nav{display:none}.scroll{overflow:visible}table{font-size:10pt}body{padding:0}}</style><nav><a href="Audit.html" aria-current="page">Overview</a><a href="Content.html">Content</a><a href="Technical.html">Technical</a><a href="Methods.html">Methods</a><a href="Evidence.html">Evidence</a></nav><main><h1>Makayla Moon · Website audit</h1>
+<p><strong>December 16–17, 2026 · Local visitor preview · 52 modules · 24 distinct findings</strong></p>
+<p><strong>Fix the mobile Contact transition, preserve the selected price and correct signup status first.</strong> All 19 sample routes reached a receipt. At phone width, all three engines placed the first field under the header. A priced request loses its quote and checking rates triggers another age gate. The inline email preview announces membership without sending anything.</p>
+<p>The clearest technical saving is <strong>81.4% of booking HTML</strong>. Removing two unused image payloads from a browser-only test response reduced it from 4,486,326 to 835,290 bytes. <a href="evidence/compare.txt">Eight full-page screenshot hashes matched</a> across four states and two widths. This is a tested candidate. The website remains unchanged.</p>
+<h2>Coverage</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Report</th>
+<th style="text-align: right;">Complete for scope</th>
+<th style="text-align: right;">Partial</th>
+<th style="text-align: right;">Blocked</th>
+<th>Material gap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../design/Audit.html">01 · Design</a></td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td>Local sample and inferred brand intent</td>
+</tr>
+<tr>
+<td><a href="../ux/Audit.html">02 · UX</a></td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+<td>Real devices, assistive technology and provider outcomes</td>
+</tr>
+<tr>
+<td><a href="../conversion/Audit.html">03 · Conversion</a></td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td>Funnel data unavailable. Benchmarking left pending by request</td>
+</tr>
+<tr>
+<td><a href="Content.html">04 · Content</a></td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td>Owner verification of business terms still needed</td>
+</tr>
+<tr>
+<td><a href="Technical.html">05 · Technical</a></td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0</td>
+<td>Field performance, hosting, backend and analytics verification</td>
+</tr>
+<tr>
+<td><a href="Methods.html">06 · Additional methods</a></td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">1</td>
+<td>Participants, analytics, component library and approved frames</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>36</strong></td>
+<td style="text-align: right;"><strong>14</strong></td>
+<td style="text-align: right;"><strong>2</strong></td>
+<td><strong>Overall partial</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Each report records its three checks per module. <a href="evidence/stats.txt">Kit reconciliation</a> confirms identical module contents in all six packs and the master kit. <a href="Evidence.html">Evidence index</a> includes the new logs, traces and repeat scripts. <a href="Queue.csv">Revision queue CSV</a> carries the same IDs and checks below.</p>
+<h2>Evidence that changes the priority</h2>
+<div class="comparison"><figure><a href="evidence/chromium390contact.png"><img src="evidence/chromium390contact.png" alt="Mobile Contact with the first label covered"></a><figcaption>390 × 844 · Label covered</figcaption></figure><figure><a href="evidence/chromium1440contact.png"><img src="evidence/chromium1440contact.png" alt="Wide Contact with heading and full name label visible"></a><figcaption>1440 × 900 · Heading and label visible</figcaption></figure></div>
+
+<p><a href="evidence/firefox390contact.png">Firefox</a> and <a href="evidence/webkit390contact.png">WebKit</a> confirm the same narrow overlap. The top of the input sits at 62.6–63.2 px under a 64 px bar. The heading and label are above it. The form remains usable after scrolling.</p>
+<h2>Prioritized revision queue</h2>
+<p>Order reflects reach, decision risk and dependencies. Impact is inferred. The rows reference the canonical finding in the linked report. Conditional items require the stated environment or policy before implementation. No confirmed critical blocker for the preview.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Rank</th>
+<th>ID</th>
+<th>Priority and action</th>
+<th>Observable acceptance check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a style="white-space:nowrap" href="../design/Audit.html">VIS-05-01</a></td>
+<td>Medium · clear the sticky header on step changes</td>
+<td>Continue, Back and Edit show heading and first label at both widths in all three engines.</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a style="white-space:nowrap" href="../ux/Audit.html">UX-04-01</a></td>
+<td>Medium · repeat duration, price and confirmed currency</td>
+<td>Rate row, accessible name, Plans and Review agree after a service change. Inquiries show quote status.</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a style="white-space:nowrap" href="../ux/Audit.html">UX-05-01</a></td>
+<td>Medium · correct preview and confirmation copy</td>
+<td>Both previews say nothing was sent. Only confirmed membership uses success wording.</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a style="white-space:nowrap" href="../conversion/Audit.html">MKT-04-01</a></td>
+<td>Medium · separate sample and live privacy notices</td>
+<td>Both local notices agree. Verify sender, providers, retention and deletion before collecting data.</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a style="white-space:nowrap" href="../conversion/Audit.html">MKT-02-01</a></td>
+<td>High if hosted signup is required · verify service configuration</td>
+<td>Open config enables signup. Missing and closed configurations explain next steps. Verify delivery and opt-out in staging.</td>
+</tr>
+<tr>
+<td>6</td>
+<td><a style="white-space:nowrap" href="Technical.html">TECH-04-02</a></td>
+<td>Conditional medium · account for partial sends</td>
+<td>Confirm API contract. SMS failure is named and retry avoids resending successful email.</td>
+</tr>
+<tr>
+<td>7</td>
+<td><a style="white-space:nowrap" href="../ux/Audit.html">UX-09-01</a></td>
+<td>Medium · trim required text</td>
+<td>Spaces in City or Full name stop progression and focus the field.</td>
+</tr>
+<tr>
+<td>8</td>
+<td><a style="white-space:nowrap" href="../ux/Audit.html">UX-09-02</a></td>
+<td>Medium · validate phone preference</td>
+<td>Reject abc, accept supported test numbers, drop stale phone when switching to email.</td>
+</tr>
+<tr>
+<td>9</td>
+<td><a style="white-space:nowrap" href="Content.html">CNT-06-01</a></td>
+<td>Medium · display texting eligibility</td>
+<td>Direct service 15 shows the restriction before Contact and on Review.</td>
+</tr>
+<tr>
+<td>10</td>
+<td><a style="white-space:nowrap" href="../conversion/Audit.html">MKT-04-02</a></td>
+<td>Medium · explain payment exceptions</td>
+<td>Owner-approved examples resolve local, coffee, flight and international costs and cancellation routes.</td>
+</tr>
+<tr>
+<td>11</td>
+<td><a style="white-space:nowrap" href="Content.html">CNT-01-01</a></td>
+<td>Medium · reconcile quarterly VIP and 30-day use</td>
+<td>Reader can derive the owner's example expiry dates.</td>
+</tr>
+<tr>
+<td>12</td>
+<td><a style="white-space:nowrap" href="Content.html">CNT-02-01</a></td>
+<td>Medium · define driving fee boundaries</td>
+<td>Owner and reader agree at 45, 90, 120 and 180 minutes.</td>
+</tr>
+<tr>
+<td>13</td>
+<td><a style="white-space:nowrap" href="Technical.html">TECH-07-01</a></td>
+<td>Medium · slim the booking build</td>
+<td>Below 900,000 bytes for the same content. Eight matching renders and all routes pass.</td>
+</tr>
+<tr>
+<td>14</td>
+<td><a style="white-space:nowrap" href="Technical.html">TECH-06-01</a></td>
+<td>Medium · share service definitions with stable IDs</td>
+<td>Existing IDs 0–18 retain labels, requirements and Review mappings. Coordinate with rank 2.</td>
+</tr>
+<tr>
+<td>15</td>
+<td><a style="white-space:nowrap" href="Technical.html">TECH-04-01</a></td>
+<td>Medium · point receipt return to the home file</td>
+<td>Both file and HTTP return to the gate.</td>
+</tr>
+<tr>
+<td>16</td>
+<td><a style="white-space:nowrap" href="../ux/Audit.html">UX-09-03</a></td>
+<td>Medium · replace technical network errors</td>
+<td>Offline recovery preserves selections, offers retry and avoids false success.</td>
+</tr>
+<tr>
+<td>17</td>
+<td><a style="white-space:nowrap" href="../design/Audit.html">VIS-03-01</a></td>
+<td>Medium · wrap long selections</td>
+<td>Duration and price visible at 320–390 px with no horizontal scroll. Combine with rank 2.</td>
+</tr>
+<tr>
+<td>18</td>
+<td><a style="white-space:nowrap" href="../design/Audit.html">VIS-08-01</a></td>
+<td>Medium · skip unavailable Support</td>
+<td>One action from Etiquette to Letters while empty. Restore when enabled.</td>
+</tr>
+<tr>
+<td>19</td>
+<td><a style="white-space:nowrap" href="Technical.html">TECH-01-02</a></td>
+<td>Medium · stabilize newsletter loading</td>
+<td>Five cold runs per state stay within the proposed 0.10 shift budget.</td>
+</tr>
+<tr>
+<td>20</td>
+<td><a style="white-space:nowrap" href="Technical.html">TECH-01-01</a></td>
+<td>Medium · stabilize the gate</td>
+<td>Lower median shift and no run above 0.10 in five cold trials per width.</td>
+</tr>
+<tr>
+<td>21</td>
+<td><a style="white-space:nowrap" href="Technical.html">TECH-07-02</a></td>
+<td>Medium · defer gallery originals on hosted pages</td>
+<td>Fewer entry bytes and unchanged approved crops. Verify return caching.</td>
+</tr>
+<tr>
+<td>22</td>
+<td><a style="white-space:nowrap" href="../ux/Audit.html">UX-08-01</a></td>
+<td>Low · declare personal input purposes</td>
+<td>Name, email and phone work with a synthetic autofill profile where intended.</td>
+</tr>
+<tr>
+<td>23</td>
+<td><a style="white-space:nowrap" href="../design/Audit.html">VIS-07-01</a></td>
+<td>Low · protect the Letters photo credit</td>
+<td>Full credit, face and caption visible wherever the image appears.</td>
+</tr>
+<tr>
+<td>24</td>
+<td><a style="white-space:nowrap" href="../conversion/Audit.html">MKT-03-01</a></td>
+<td>Optional · test a direct rates shortcut</td>
+<td>Compare discovery and valid requests while preserving platform access and eligibility.</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Run and interpretation</h2>
+<p>MM-OH commit c691702358969786c6b57ed2fa600d51ef89d580. Anonymous adult visitor role, synthetic data, Windows, 1×. The December 16 reports cover file preview, standard and reduced motion, keyboard and emulated touch. December 17 adds local HTTP, intercepted responses, source review and Playwright browser engines at 390×844 and 1440×900. Primary task assumed to be reviewing a request, secondary signup, with platform discovery retained. The kit supplied no completed site brief.</p>
+<p><strong>Observed</strong> means rendered, measured, captured in source or returned by the named fixture. <strong>Inferred</strong> covers severity, priorities, comprehension and likely visitor effects. No measured conversion loss, live performance rating, participant response, legal certification or production readiness claim.</p>
+<p><strong>Resolution of differences.</strong> Local file signup is a preview. Static HTTP without an API shows unavailable despite the README local-preview wording. The API fixture demonstrates conditional behavior only. The earlier UX report requested mixed-channel and delayed checks. Those are now covered for a finite delay and simulated responses. Actual delivery and indefinite stalls remain unverified. The design review uses Lyra as the project reference. tools/build.py explicitly names Moonrise as the title mark. Neither proves approved frame parity.</p>
+<p>The public deployment, external accounts, Studio runtime and real messages were outside this local audit. No production traffic, account changes or real submissions were needed. Retest the ranked items on a revised build using the same conditions and the original ID. Preserve unresolved owner decisions and do not replace missing measurements with sample dashboard data.</p></main></html>

@@ -1,0 +1,332 @@
+{
+ "largest-contentful-paint": [
+  [
+   232,
+   0,
+   "H1",
+   "",
+   null,
+   null,
+   ""
+  ]
+ ],
+ "layout-shift": [
+  [
+   278,
+   0,
+   null,
+   null,
+   0.02849483683603127,
+   false,
+   ""
+  ],
+  [
+   317,
+   0,
+   null,
+   null,
+   0.017897045446325234,
+   false,
+   ""
+  ]
+ ],
+ "longtask": [
+  [
+   1014,
+   63,
+   null,
+   null,
+   null,
+   null,
+   "self"
+  ]
+ ],
+ "event": [
+  [
+   1014,
+   88,
+   null,
+   null,
+   null,
+   null,
+   "pointerover"
+  ],
+  [
+   1014,
+   88,
+   null,
+   null,
+   null,
+   null,
+   "pointerenter"
+  ],
+  [
+   1014,
+   88,
+   null,
+   null,
+   null,
+   null,
+   "pointerenter"
+  ],
+  [
+   1014,
+   88,
+   null,
+   null,
+   null,
+   null,
+   "pointerenter"
+  ],
+  [
+   1014,
+   88,
+   null,
+   null,
+   null,
+   null,
+   "pointerenter"
+  ],
+  [
+   1014,
+   88,
+   null,
+   null,
+   null,
+   null,
+   "pointerenter"
+  ],
+  [
+   1014,
+   88,
+   null,
+   null,
+   null,
+   null,
+   "pointerenter"
+  ],
+  [
+   1014,
+   88,
+   null,
+   null,
+   null,
+   null,
+   "pointerenter"
+  ],
+  [
+   1014,
+   88,
+   null,
+   null,
+   null,
+   null,
+   "mouseover"
+  ],
+  [
+   1014,
+   88,
+   null,
+   null,
+   null,
+   null,
+   "pointerdown"
+  ],
+  [
+   1014,
+   88,
+   null,
+   null,
+   null,
+   null,
+   "mousedown"
+  ],
+  [
+   1014,
+   88,
+   null,
+   null,
+   null,
+   null,
+   "pointerup"
+  ],
+  [
+   1014,
+   88,
+   null,
+   null,
+   null,
+   null,
+   "mouseup"
+  ],
+  [
+   1014,
+   88,
+   null,
+   null,
+   null,
+   null,
+   "click"
+  ],
+  [
+   1081,
+   24,
+   null,
+   null,
+   null,
+   null,
+   "pointerout"
+  ],
+  [
+   1081,
+   24,
+   null,
+   null,
+   null,
+   null,
+   "pointerleave"
+  ],
+  [
+   1081,
+   24,
+   null,
+   null,
+   null,
+   null,
+   "pointerleave"
+  ],
+  [
+   1081,
+   24,
+   null,
+   null,
+   null,
+   null,
+   "pointerleave"
+  ],
+  [
+   1081,
+   24,
+   null,
+   null,
+   null,
+   null,
+   "pointerleave"
+  ],
+  [
+   1081,
+   24,
+   null,
+   null,
+   null,
+   null,
+   "pointerover"
+  ],
+  [
+   1081,
+   24,
+   null,
+   null,
+   null,
+   null,
+   "pointerenter"
+  ],
+  [
+   1081,
+   24,
+   null,
+   null,
+   null,
+   null,
+   "pointerenter"
+  ],
+  [
+   1081,
+   24,
+   null,
+   null,
+   null,
+   null,
+   "pointerenter"
+  ],
+  [
+   1081,
+   24,
+   null,
+   null,
+   null,
+   null,
+   "pointerenter"
+  ],
+  [
+   1081,
+   24,
+   null,
+   null,
+   null,
+   null,
+   "mouseout"
+  ],
+  [
+   1081,
+   24,
+   null,
+   null,
+   null,
+   null,
+   "mouseover"
+  ]
+ ],
+ "nav": {
+  "name": "http://127.0.0.1:9760/index.html",
+  "entryType": "navigation",
+  "startTime": 0,
+  "duration": 320,
+  "initiatorType": "navigation",
+  "deliveryType": "",
+  "nextHopProtocol": "http/1.0",
+  "renderBlockingStatus": "non-blocking",
+  "contentEncoding": "",
+  "workerStart": 0,
+  "workerRouterEvaluationStart": 0,
+  "workerCacheLookupStart": 0,
+  "workerMatchedSourceType": "",
+  "workerFinalSourceType": "",
+  "redirectStart": 0,
+  "redirectEnd": 0,
+  "fetchStart": 0.09999999962747097,
+  "domainLookupStart": 0.7000000001862645,
+  "domainLookupEnd": 0.7000000001862645,
+  "connectStart": 0.7000000001862645,
+  "secureConnectionStart": 0,
+  "connectEnd": 1,
+  "requestStart": 1,
+  "responseStart": 1.7000000001862645,
+  "firstInterimResponseStart": 0,
+  "finalResponseHeadersStart": 1.7000000001862645,
+  "responseEnd": 142,
+  "transferSize": 8341541,
+  "encodedBodySize": 8341241,
+  "decodedBodySize": 8341241,
+  "responseStatus": 200,
+  "serverTiming": [],
+  "unloadEventStart": 0,
+  "unloadEventEnd": 0,
+  "domInteractive": 317.8999999994412,
+  "domContentLoadedEventStart": 317.8999999994412,
+  "domContentLoadedEventEnd": 318,
+  "domComplete": 318,
+  "loadEventStart": 320,
+  "loadEventEnd": 320,
+  "type": "navigate",
+  "redirectCount": 0,
+  "activationStart": 0,
+  "criticalCHRestart": 0,
+  "notRestoredReasons": null,
+  "confidence": {
+   "randomizedTriggerRate": 0.4994798,
+   "value": "high"
+  }
+ },
+ "resources": []
+}

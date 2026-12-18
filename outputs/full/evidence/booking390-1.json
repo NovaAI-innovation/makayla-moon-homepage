@@ -1,0 +1,430 @@
+{
+ "largest-contentful-paint": [
+  [
+   132,
+   0,
+   "P",
+   "intro",
+   null,
+   null,
+   ""
+  ]
+ ],
+ "layout-shift": [
+  [
+   856,
+   0,
+   null,
+   null,
+   0.04195820441927003,
+   true,
+   ""
+  ],
+  [
+   1336,
+   0,
+   null,
+   null,
+   0.03878148007544984,
+   true,
+   ""
+  ]
+ ],
+ "longtask": [],
+ "event": [
+  [
+   819,
+   16,
+   null,
+   null,
+   null,
+   null,
+   "pointerout"
+  ],
+  [
+   819,
+   16,
+   null,
+   null,
+   null,
+   null,
+   "pointerleave"
+  ],
+  [
+   819,
+   16,
+   null,
+   null,
+   null,
+   null,
+   "pointerleave"
+  ],
+  [
+   819,
+   16,
+   null,
+   null,
+   null,
+   null,
+   "pointerover"
+  ],
+  [
+   819,
+   16,
+   null,
+   null,
+   null,
+   null,
+   "pointerenter"
+  ],
+  [
+   819,
+   16,
+   null,
+   null,
+   null,
+   null,
+   "pointerenter"
+  ],
+  [
+   819,
+   16,
+   null,
+   null,
+   null,
+   null,
+   "mouseout"
+  ],
+  [
+   819,
+   16,
+   null,
+   null,
+   null,
+   null,
+   "mouseover"
+  ],
+  [
+   819,
+   16,
+   null,
+   null,
+   null,
+   null,
+   "pointerdown"
+  ],
+  [
+   819,
+   16,
+   null,
+   null,
+   null,
+   null,
+   "mousedown"
+  ],
+  [
+   819,
+   16,
+   null,
+   null,
+   null,
+   null,
+   "pointerup"
+  ],
+  [
+   819,
+   16,
+   null,
+   null,
+   null,
+   null,
+   "mouseup"
+  ],
+  [
+   819,
+   16,
+   null,
+   null,
+   null,
+   null,
+   "click"
+  ],
+  [
+   853,
+   16,
+   null,
+   null,
+   null,
+   null,
+   "pointerout"
+  ],
+  [
+   853,
+   16,
+   null,
+   null,
+   null,
+   null,
+   "pointerleave"
+  ],
+  [
+   853,
+   16,
+   null,
+   null,
+   null,
+   null,
+   "pointerleave"
+  ],
+  [
+   853,
+   16,
+   null,
+   null,
+   null,
+   null,
+   "pointerover"
+  ],
+  [
+   853,
+   16,
+   null,
+   null,
+   null,
+   null,
+   "pointerenter"
+  ],
+  [
+   853,
+   16,
+   null,
+   null,
+   null,
+   null,
+   "pointerenter"
+  ],
+  [
+   853,
+   16,
+   null,
+   null,
+   null,
+   null,
+   "pointerenter"
+  ],
+  [
+   853,
+   16,
+   null,
+   null,
+   null,
+   null,
+   "pointerenter"
+  ],
+  [
+   853,
+   16,
+   null,
+   null,
+   null,
+   null,
+   "mouseout"
+  ],
+  [
+   853,
+   16,
+   null,
+   null,
+   null,
+   null,
+   "mouseover"
+  ],
+  [
+   853,
+   16,
+   null,
+   null,
+   null,
+   null,
+   "pointerdown"
+  ],
+  [
+   853,
+   16,
+   null,
+   null,
+   null,
+   null,
+   "mousedown"
+  ],
+  [
+   853,
+   16,
+   null,
+   null,
+   null,
+   null,
+   "pointerup"
+  ],
+  [
+   853,
+   16,
+   null,
+   null,
+   null,
+   null,
+   "mouseup"
+  ],
+  [
+   853,
+   16,
+   null,
+   null,
+   null,
+   null,
+   "click"
+  ],
+  [
+   1334,
+   16,
+   null,
+   null,
+   null,
+   null,
+   "pointerdown"
+  ],
+  [
+   1334,
+   16,
+   null,
+   null,
+   null,
+   null,
+   "mousedown"
+  ],
+  [
+   1334,
+   16,
+   null,
+   null,
+   null,
+   null,
+   "pointerup"
+  ],
+  [
+   1334,
+   16,
+   null,
+   null,
+   null,
+   null,
+   "mouseup"
+  ],
+  [
+   1334,
+   16,
+   null,
+   null,
+   null,
+   null,
+   "click"
+  ],
+  [
+   1368,
+   16,
+   null,
+   null,
+   null,
+   null,
+   "pointerdown"
+  ],
+  [
+   1368,
+   16,
+   null,
+   null,
+   null,
+   null,
+   "mousedown"
+  ],
+  [
+   1368,
+   16,
+   null,
+   null,
+   null,
+   null,
+   "pointerup"
+  ],
+  [
+   1368,
+   16,
+   null,
+   null,
+   null,
+   null,
+   "mouseup"
+  ],
+  [
+   1368,
+   16,
+   null,
+   null,
+   null,
+   null,
+   "click"
+  ]
+ ],
+ "nav": {
+  "name": "http://127.0.0.1:9760/booking.html?service=3",
+  "entryType": "navigation",
+  "startTime": 0,
+  "duration": 126,
+  "initiatorType": "navigation",
+  "deliveryType": "",
+  "nextHopProtocol": "http/1.0",
+  "renderBlockingStatus": "non-blocking",
+  "contentEncoding": "",
+  "workerStart": 0,
+  "workerRouterEvaluationStart": 0,
+  "workerCacheLookupStart": 0,
+  "workerMatchedSourceType": "",
+  "workerFinalSourceType": "",
+  "redirectStart": 0,
+  "redirectEnd": 0,
+  "fetchStart": 0.09999999962747097,
+  "domainLookupStart": 0.599999999627471,
+  "domainLookupEnd": 0.599999999627471,
+  "connectStart": 0.599999999627471,
+  "secureConnectionStart": 0,
+  "connectEnd": 0.7999999998137355,
+  "requestStart": 0.7999999998137355,
+  "responseStart": 1.400000000372529,
+  "firstInterimResponseStart": 0,
+  "finalResponseHeadersStart": 1.400000000372529,
+  "responseEnd": 47.59999999962747,
+  "transferSize": 4486626,
+  "encodedBodySize": 4486326,
+  "decodedBodySize": 4486326,
+  "responseStatus": 200,
+  "serverTiming": [],
+  "unloadEventStart": 2.5,
+  "unloadEventEnd": 2.5,
+  "domInteractive": 113.59999999962747,
+  "domContentLoadedEventStart": 113.59999999962747,
+  "domContentLoadedEventEnd": 114.20000000018626,
+  "domComplete": 125.09999999962747,
+  "loadEventStart": 126,
+  "loadEventEnd": 126,
+  "type": "navigate",
+  "redirectCount": 0,
+  "activationStart": 0,
+  "criticalCHRestart": 0,
+  "notRestoredReasons": null,
+  "confidence": {
+   "randomizedTriggerRate": 0.4994798,
+   "value": "high"
+  }
+ },
+ "resources": []
+}

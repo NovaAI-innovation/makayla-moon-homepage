@@ -1,0 +1,16 @@
+settled 390 390
+stable 390 390
+[['onward smallType', '1', 'none'], ['baseline', '1', 'none'], ['forest stage', '1', 'none'], ['', '1', 'none'], ['', '1', 'none'], ['', '1', 'none'], ['', '1', 'none']]
+etiquette 390 390
+payments 390 390
+gallery 390 390
+bloom 390 390
+duty 390 390
+settled 1440 1440
+stable 1440 1440
+[['onward smallType', '1', 'none'], ['baseline', '1', 'none'], ['forest stage', '1', 'none'], ['', '1', 'none'], ['', '1', 'none'], ['', '1', 'none'], ['', '1', 'none']]
+etiquette 1440 1440
+payments 1440 1440
+gallery 1440 1440
+bloom 1440 1440
+duty 1440 1440

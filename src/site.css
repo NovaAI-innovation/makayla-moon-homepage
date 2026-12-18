@@ -65,7 +65,7 @@ em,.kicker,nav svg,.brand svg,.small,.round,.inline,footer a svg{color:var(--gol
 .kicker:before,.kicker.center:after{content:"";width:44px;height:10px;background:linear-gradient(90deg,transparent,currentColor);clip-path:polygon(0 45%,82% 45%,89% 0,94% 38%,100% 50%,94% 62%,89% 100%,82% 55%,0 55%)}
 .kicker.center:after{transform:rotate(180deg)}
 .center,.welcome .actions,.controls,.extras,.thumbs{justify-content:center}
-.button,.book,.explore,.actions,.round,.brand,.controls,.extras,.thumbs,.inline,.social,.social a,.meter,.scroll,.topline,.linkRow h3,.linkRow a,nav div,footer div{display:inline-flex;align-items:center;gap:10px}
+.button,.book,.actions,.round,.brand,.controls,.extras,.thumbs,.inline,.social,.social a,.meter,.scroll,.topline,.linkRow h3,.linkRow a,nav div,footer div{display:inline-flex;align-items:center;gap:10px}
 .actions{gap:14px;flex-wrap:wrap}
 .button,.book,.round{justify-content:center;min-height:clamp(46px,3.65vw,62px);padding:0 1.7vw;letter-spacing:.12em;border:1px solid #ebcc867d;color:var(--gold);transition:background .2s,border-color .2s,color .2s}
 .primary,.round:hover,.button:hover,.book:hover{background:var(--gold);color:var(--night);border-color:transparent}
@@ -73,9 +73,6 @@ em,.kicker,nav svg,.brand svg,.small,.round,.inline,footer a svg{color:var(--gol
 .round{padding:0;min-height:0;width:44px;height:44px;border-radius:50%}
 .round.prev svg{transform:rotate(180deg)}
 .forest{background-position:center;background-size:cover}
-.crescent{position:relative;height:clamp(75px,15svh,180px);aspect-ratio:.85;filter:drop-shadow(0 0 9px #ffda8880);margin:auto}
-.crescent:after,.crescent:before{content:"";position:absolute;left:61%;top:35%;width:25%;height:23%;background:#ffe6af;clip-path:polygon(50% 0,62% 37%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 37%)}
-.crescent:before{left:85%;top:25%;width:10%;height:9%}
 #entry{min-height:100svh;display:grid;place-items:center;text-align:center;padding:60px 6vw 95px;position:relative}
 .welcome h1{font-size:clamp(65px,9vw,170px);margin:15px 0}
 .welcome .kicker{margin-top:24px}
@@ -92,10 +89,15 @@ nav div,footer div{gap:clamp(15px,2.3vw,48px)}
 nav div:last-child,footer div:last-child,.social{justify-self:end}
 .brand{white-space:nowrap;letter-spacing:.012em;font:500 clamp(24px,2.2vw,44px)/1 var(--display);text-transform:none;color:#fff7e3}
 .brand svg{width:.88em;height:.88em}
-nav a:hover,nav a[aria-current]:not(.book),.explore:hover,.social a:hover,.scroll:hover,footer :is(a,button):hover,.extras :is(a,button):hover{color:var(--gold)}
-.explore,.scroll{color:var(--text)}
+nav a:hover,nav a[aria-current]:not(.book),.social a:hover,.scroll:hover,footer :is(a,button):hover,.extras :is(a,button):hover{color:var(--gold)}
+.scroll{color:var(--text)}
 .book{min-height:40px;padding:0 1.45vw}
 section{position:relative;isolation:isolate;min-height:100svh}
+@media(prefers-reduced-motion:no-preference) and (min-height:600px){
+ html:has(#site:not([hidden])){scroll-snap-type:y mandatory}
+ #site main>section{scroll-snap-align:start;scroll-snap-stop:always}
+ #site>footer{scroll-snap-align:end}
+}
 /* Soft chapter boundaries: each section fades its top and bottom edge into
    the page background so backgrounds cross-dissolve instead of cutting hard. */
 section:before,section:after{content:"";position:absolute;left:0;right:0;height:clamp(60px,9vh,120px);z-index:6;pointer-events:none}
@@ -118,9 +120,6 @@ section:after{bottom:0;background:linear-gradient(to top,var(--night),transparen
 #home{background-position:left center;padding-left:10vw}
 .heroText h1{font-size:clamp(92px,10.2vw,205px);line-height:.87;margin:.19em 0 .29em;letter-spacing:-.057em}
 .heroText h1 em{display:block;position:relative;margin-left:.74em;width:max-content;letter-spacing:-.079em}
-.heroText .crescent{position:absolute;height:.72em;left:-.74em;top:.11em}
-.orbit{position:absolute;inset:1% auto auto -15%;width:132%;height:101%;pointer-events:none}
-.bio{font-size:clamp(14px,1.18vw,21px);margin-left:.18em;margin-bottom:1.8em}
 #platforms{background-position:right 73%;justify-content:flex-end}
 .platformPic img{width:57%;object-position:50% 12%;mask-image:linear-gradient(90deg,black 54%,transparent 100%);filter:saturate(.72) brightness(.87)}
 .platformPic:after{background:linear-gradient(to bottom,#07100b70,transparent 30%,transparent 61%,#060f0ae8),linear-gradient(90deg,transparent 40%,#05100b88 70%,#05100b55)}
@@ -145,11 +144,6 @@ section:after{bottom:0;background:linear-gradient(to top,var(--night),transparen
 #services .scroll{color:inherit}
 #services .primary{color:var(--text)}
 #services .primary:hover{background:#614519}
-#payments{min-height:0}
-#payments .columns{grid-template-columns:minmax(0,1fr)}
-#payments .reading{max-width:46ch}
-#booking{background:linear-gradient(120deg,#13261d,#09140f 53%)}
-#booking .scroll svg{transform:rotate(180deg)}
 .columns{display:grid;grid-template-columns:43% 49%;justify-content:space-between;max-width:1660px;margin:auto}
 .reverse .columns{grid-template-columns:49% 43%}
 .reverse .reading{grid-area:1/1}
@@ -170,7 +164,7 @@ summary::-webkit-details-marker{display:none}
 details:not([open]) .plus:before{content:"";background:currentColor;display:block;height:1px;transform:rotate(90deg)}
 .prose{padding-bottom:12px}
 .prose p,.prose h4{margin-bottom:.9em}
-.prose a,#panel p a,.inline,.testnote button{text-decoration:underline;text-underline-offset:4px}
+.prose a:not(.rate),#panel p a,.inline,.testnote button{text-decoration:underline;text-underline-offset:4px}
 .rate{display:grid;align-items:center;grid-template-columns:21% 1fr auto 18px;gap:10px;width:100%;padding:12px 0;border-top:1px solid var(--line);font-size:clamp(13px,1vw,20px)}
 .rate span:nth-child(2){font-weight:500}
 .rate:last-of-type{margin-bottom:18px}
@@ -204,7 +198,8 @@ dd{margin:0;overflow-wrap:anywhere;white-space:pre-line}
 .consent input{appearance:none;display:grid;place-content:center;flex:0 0 24px;width:24px;height:24px;min-height:0;margin:3px 0 0;padding:0;border:1px solid var(--field-border);border-radius:0;background:#0b1a14;cursor:pointer}
 .consent input:checked{background:var(--gold);border-color:transparent}
 .consent input:checked:before{content:"";width:9px;height:5px;border:solid #09140f;border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
-.consent a{color:var(--gold);text-decoration:underline;text-underline-offset:4px}
+.consent label{display:inline}
+.consent button{color:var(--gold);text-decoration:underline;text-underline-offset:4px}
 .lettersNote{margin:16px 0}
 .lettersNote a{text-decoration:underline;text-underline-offset:4px;color:var(--gold)}
 .lettersFrom{color:var(--gold)}
@@ -216,7 +211,6 @@ dialog::backdrop{background:#020a07c9;backdrop-filter:blur(8px)}
 .topline{justify-content:space-between;display:flex}
 #overview .topline{position:absolute;z-index:8;left:var(--edge);right:var(--edge);height:var(--bar)}
 .menuInner{text-align:center;display:flex;flex-direction:column;justify-content:center;min-height:100%;padding:var(--bar) 0 18px;overflow:clip}
-.menuInner .stamp .insignia{width:min(13svh,155px)}
 .menuInner h2{font-size:clamp(48px,4.85vw,104px);margin:.12em 0 .45em}
 .tiles{display:flex;justify-content:center;align-items:center;touch-action:pan-y pinch-zoom;position:relative}
 .tile{display:flex;align-items:end;justify-content:center;position:relative;flex:none;width:min(15.5vw,31svh);aspect-ratio:3/4;transform:scale(var(--s));transition:transform .38s ease,filter .3s;box-shadow:0 18px 30px #0005}
@@ -245,8 +239,6 @@ dialog::backdrop{background:#020a07c9;backdrop-filter:blur(8px)}
 #panel h2{font-size:clamp(36px,3vw,64px);margin:0;letter-spacing:-.035em}
 .topline .round{flex:none}
 #panel p{margin:16px 0}
-.slots button{width:100%;border-top:1px solid var(--line);padding:16px}
-.slots button[aria-pressed=true]{background:var(--gold);color:var(--night)}
 @keyframes appear{from{opacity:.3;transform:scale(.96)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:no-preference){
  dialog[open] .menuInner,dialog[open] .fullFrame,#panel[open],.heroText{animation:appear .44s ease-out}
@@ -278,9 +270,6 @@ dialog::backdrop{background:#020a07c9;backdrop-filter:blur(8px)}
  .menuInner{padding-top:var(--bar)}
  .tile .round{height:32px;width:32px}
  .heroText h1{font-size:10.75vw}
- .bio{font-size:14px}
- .heroText .actions{gap:8px}
- .heroText .button{padding:0 12px;letter-spacing:.08em}
  footer{display:flex;justify-content:center;flex-wrap:wrap;gap:24px}
  .linkRow div{margin-left:0}
 }
@@ -291,9 +280,6 @@ dialog::backdrop{background:#020a07c9;backdrop-filter:blur(8px)}
  .welcome .button{min-width:86px;padding:0 16px}
  .brand{font-size:clamp(20px,5.5vw,28px);gap:4px}
  .book{min-height:44px;font-size:12px;letter-spacing:.07em;gap:4px;padding:0 9px}
- .book svg{width:12px}
- .explore{gap:6px;min-height:44px}
- .explore svg{width:22px;height:22px}
  .meter{gap:8px}
  .social{display:none}
  .marker{display:flex;bottom:18px;justify-content:space-between}
@@ -307,12 +293,7 @@ dialog::backdrop{background:#020a07c9;backdrop-filter:blur(8px)}
  .heroPic{height:clamp(340px,59svh,126vw)}
  .heroText{margin:-52px 0 0;width:100%;text-shadow:0 1px 16px #000}
  .heroText h1{font-size:clamp(80px,min(23.5vw,12.5svh),126px);width:max-content;max-width:100%;margin:.14em auto .23em;text-align:left}
- .heroText .kicker{justify-content:center;gap:10px}
- .heroText .kicker:before{display:none}
- .bio{font-size:clamp(12px,3.4vw,15px);margin:0 auto 19px}
  .button{padding-inline:17px}
- .heroText .actions{justify-content:center}
- .heroText .button{padding:0 15px}
  #platforms{padding-top:0}
  .platformPic{height:clamp(220px,34svh,420px)}
  .platformPic img{object-position:50% 20%}
@@ -324,7 +305,7 @@ dialog::backdrop{background:#020a07c9;backdrop-filter:blur(8px)}
  .columns,.reverse .columns{display:flex;flex-direction:column;gap:28px}
  .editorial{padding-top:calc(var(--bar) + 8px);padding-bottom:86px}
  .pin{display:none}
- #services .pin img,#booking .pin img{object-position:50% 6%}
+ #services .pin img{object-position:50% 6%}
  .rate{font-size:13px;gap:6px;grid-template-columns:20% 1fr auto 15px}
  .steps{gap:8px}
  .steps li{font-size:13px}
@@ -335,7 +316,6 @@ dialog::backdrop{background:#020a07c9;backdrop-filter:blur(8px)}
  footer div{flex-wrap:wrap;justify-content:center}
  .menuInner{padding:var(--bar) 0 26px}
  .menuInner h2{font-size:min(10.8vw,62px);margin:.18em 0 .6em}
- .menuInner .stamp .insignia{width:min(11svh,114px)}
  .tiles{height:min(83vw,46svh);--card:min(62.25vw,34.5svh);overflow:clip;overflow-clip-margin:9px}
  .tile{width:var(--card);transform:translateX(calc(var(--d) * 102%)) scale(var(--s));position:absolute}
  .tileTitle{font-size:min(10vw,5.4svh)}
@@ -343,18 +323,14 @@ dialog::backdrop{background:#020a07c9;backdrop-filter:blur(8px)}
  .controls{margin:3.6svh 0}
 }
 @media(max-width:510px){
- .explore span{position:absolute;clip-path:inset(50%)}
  .pair{grid-template-columns:minmax(0,1fr);gap:0}
 }
 @media(max-width:370px){
- .book svg,.heroText .button svg{display:none}
- .heroText .button{padding:0 10px}
  .extras{gap:14px}
  .heroText h1{font-size:23vw}
 }
 @media(max-height:525px) and (orientation:landscape){
  .heroPic{height:360px}
- .menuInner .stamp{display:none}
  .menuInner{padding-top:48px}
  .menuInner h2{font-size:34px}
  .tile{width:min(19vw,34svh)}

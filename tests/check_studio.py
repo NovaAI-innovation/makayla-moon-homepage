@@ -28,6 +28,24 @@ with sync_playwright() as p:
     check('five tabs', tabs == ['metrics', 'sets', 'library', 'pages', 'backup'])
     check('metrics opens first', 'Audience overview' in pg.text_content('#workspace'))
 
+    # The sandbox keeps the draft open while Studio opens sibling pages.
+    pg.click('#preview')
+    frame = pg.frame_locator('#live iframe')
+    frame.locator('#enter').click()
+    frame.locator('.onward').click()
+    expect(frame.locator('#platforms')).to_be_focused()
+    frame.locator('#service3 summary').click()
+    for selector, destination in [('[data-choice="15"]', 'booking.html?service=15'),
+                                  ('#letters a[href="newsletter.html"]', 'newsletter.html')]:
+        with pg.context.expect_page(timeout=5000) as popup:
+            frame.locator(selector).click()
+        child = popup.value
+        child.wait_for_load_state()
+        check('preview opens ' + destination, child.url == page_path.parent.as_uri() + '/' + destination)
+        child.close()
+    check('preview leaves Studio in place', pg.url == page_path.as_uri() and pg.is_visible('#live'))
+    pg.click('#close')
+
     # metrics dashboard: sample data, chart, add reading, persistence in IndexedDB
     check('five KPI cards', pg.locator('.card').count() == 5)
     check('chart plots every sample reading', pg.locator('.chart circle').count() == 12)
@@ -61,6 +79,40 @@ with sync_playwright() as p:
     pg.click('nav [data-tab="backup"]')
     check('backup copy mentions in-page newsletter', 'included in the page itself' in pg.text_content('#workspace'))
 
+    # Simulate the schema of an existing browser draft and its equivalent backup.
+    pg.evaluate("""async () => {
+        const legacy=structuredClone(draft)
+        legacy.links.Support='https://example.invalid/retired'
+        legacy.slots.booking='pff'
+        legacy.palettes.booking='rose'
+        legacy.photos.pff={...legacy.photos.p0,alt:'Previously assigned photo'}
+        await new Promise((resolve,reject)=>{
+            const tx=db.transaction('drafts','readwrite')
+            tx.objectStore('drafts').put(legacy,'draft')
+            tx.oncomplete=resolve
+            tx.onerror=reject
+        })
+    }""")
+    pg.reload()
+    expect(pg.locator('#state')).not_to_contain_text('Opening')
+    pg.click('nav [data-tab="pages"]')
+    check('old draft hides the retired link and slot', pg.locator('[data-key="links.Support"],[data-key="slots.booking"]').count() == 0)
+    check('old draft keeps its unassigned photo', pg.evaluate('Object.hasOwn(draft.photos,"pff")'))
+    pg.once('dialog', lambda dialog: dialog.accept())
+    pg.evaluate("""() => {
+        const legacy=structuredClone(draft)
+        legacy.links.Support='https://example.invalid/retired'
+        legacy.slots.booking='pff'
+        legacy.palettes.booking='rose'
+        const transfer=new DataTransfer()
+        transfer.items.add(new File([JSON.stringify(legacy)],'legacy.json',{type:'application/json'}))
+        const input=document.querySelector('#restore')
+        input.files=transfer.files
+        input.dispatchEvent(new Event('change'))
+    }""")
+    expect(pg.locator('#notice')).to_have_text('Backup restored.')
+    check('old backup keeps its photo and drops retired fields', pg.evaluate('Object.hasOwn(draft.photos,"pff") && !Object.hasOwn(draft.links,"Support") && !Object.hasOwn(draft.slots,"booking") && !Object.hasOwn(draft.palettes,"booking")'))
+
     # Export via the download
     with pg.expect_download() as dl:
         pg.click('#export')
@@ -74,7 +126,7 @@ with sync_playwright() as p:
     ex.evaluate('document.fonts.ready')
     ex.click('#enter')
     ex.wait_for_selector('#letters')
-    check('export: 6 sections without Support', ex.eval_on_selector_all('main>section', 'els=>els.length') == 6)
+    check('export: six chapters and no retired link', ex.eval_on_selector_all('main>section', 'els=>els.length') == 6 and ex.locator('a[href="https://example.invalid/retired"]').count() == 0)
     check('export: marker 06', '06' in ex.text_content('.marker .meter'))
     ex.fill('#letterEmail', 'export-check@example.com')
     ex.check('#letterConsent')

@@ -1,5 +1,5 @@
 const $=s=>document.querySelector(s)
-const titles={home:'Home',platforms:'Platforms',services:'Services',etiquette:'Etiquette',booking:'Support (when enabled)'}
+const titles={home:'Home',platforms:'Platforms',services:'Services',etiquette:'Etiquette'}
 const labels={location:'Entry and home location',bio:'Home introduction',gallery:'Gallery subtitle',services:'Services introduction',etiquette:'Etiquette introduction'}
 // Metrics readings are a weekly snapshot, kept in this browser only.
 const metricFields=[['email','Email subscribers'],['sms','Text subscribers'],['instagram','Instagram'],['tiktok','TikTok'],['x','X'],['twitch','Twitch'],['visits','Site visits'],['inquiries','Booking inquiries']]
@@ -64,7 +64,16 @@ function openDraft(){
    const done=()=>{if(--pending===0)ready()}
    try{
     const read=db.transaction('drafts').objectStore('drafts').get('draft')
-    read.onsuccess=()=>{if(read.result)draft=read.result;draft.links.Support??='';done()}
+    read.onsuccess=()=>{
+     if(read.result){
+      draft=read.result
+      // Remove the retired page and link while preserving the photo library.
+      delete draft.links.Support
+      delete draft.slots.booking
+      delete draft.palettes.booking
+     }
+     done()
+    }
     read.onerror=()=>{db=null;done()}
    }catch{db=null;done()}
    try{
@@ -102,7 +111,7 @@ function validate(d,publishing=false){
   out.copy[k]=d.copy[k]
  }
  for(const k of Object.keys(content.links)){
-  const v=k==='Support'&&!Object.hasOwn(d.links,k)?'':d.links[k]
+  const v=d.links[k]
   check(textValue(v))
   if(publishing)check(validLink(v),'Check the '+k+' link under Pages & links. Use https:// or leave it blank.')
   out.links[k]=v
@@ -453,6 +462,13 @@ document.addEventListener('click',e=>{
 $('#preview').onclick=()=>{
  try{$('iframe').srcdoc=website();$('#live').showModal()}catch(e){notify(e.message)}
 }
+window.addEventListener('message',e=>{
+ if(!$('#live').open||e.source!==$('iframe').contentWindow)return
+ const href=e.data?.previewPage
+ if(typeof href==='string'&&/^(booking\.html(?:\?service=\d+)?|newsletter\.html)$/.test(href)){
+  window.open(href,'_blank','noopener,noreferrer')
+ }
+})
 $('#close').onclick=()=>$('#live').close()
 $('#live').onclose=()=>$('iframe').removeAttribute('srcdoc')
 $('#size').onclick=()=>{$('#size').textContent=$('iframe').classList.toggle('phone')?'Full width':'Phone view'}

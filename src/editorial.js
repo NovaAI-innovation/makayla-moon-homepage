@@ -1,4 +1,3 @@
-$('#location').textContent=content.copy.location
 const sets=content.sets
 function pageId(page){
  if(page==='gallery')return sets[0].photos[0]
@@ -44,15 +43,13 @@ function setupScenes(){
     observer.unobserve(node)
     continue
    }
-   const slot=node.id==='payments'?'booking':node.id
-   const theme=content.palettes[slot]
-   light(node,content.slots[slot],theme)
+   light(node,content.slots[node.id],content.palettes[node.id])
    observer.unobserve(node)
   }
  },{rootMargin:'240px'})
  all('img[data-original]').forEach(img=>observer.observe(img))
  for(const slot of Object.keys(content.slots)){
-  const node=document.getElementById(slot==='booking'?'payments':slot)
+  const node=document.getElementById(slot)
   if(node)observer.observe(node)
  }
  all('.issue').forEach((btn,i)=>{
@@ -67,7 +64,7 @@ function galleryMarkup(){
  <p class="kicker">${esc(content.copy.gallery)}</p><h2>The <em>Gallery</em></h2>
  <div class="issues">${sets.map((s,i)=>`<button class="issue" data-group="${i}" aria-label="View ${esc(s.title)}">
  <span class="small">${pad(i+1)}</span>${imageTag(s.photos[0],false,'thumb')}<span>${esc(s.title)}</span><span class="small">${pad(s.photos.length)} ${s.photos.length===1?'frame':'frames'}</span>${icon('up',20)}</button>`).join('')}</div></div>
- <button id="cover" aria-label="View featured collection" data-group="0"></button></div>${marker(2)}</section>`
+ <button id="cover" aria-label="View featured collection" data-group="0"></button></div>${marker('gallery')}</section>`
 }
 function feature(i){
  const cover=$('#cover'),s=sets[i]

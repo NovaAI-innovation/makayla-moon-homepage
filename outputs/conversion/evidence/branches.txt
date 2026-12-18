@@ -1,0 +1,22 @@
+1440 Ask about travel
+booking.html?service=16 Travel inquiry ['Service\nChoose a service\nCoffee or cocktail · 30 min\nMeet & Greet · 1 hour\nStay Awhile · 90 min\nThe Ideal Rendezvous · 2 hours\nCall Me Baby · 3 hours\nThe Sweet Spot · 4 hours\nThe Real Deal · 6 hours\nDay Soirée · 8 hours\nDay to Remember · 14 hours\nOvernight · 14 hours\nFull Night & Day · 24 hours\nWeekend · 48 hours\nThree Days · 3 days\nFour Days · 4 days\nPhone or video call · 1 hour\nTexting subscription · 30 days\nTravel inquiry\nVIP inquiry\nCustom request', 'City', 'Location\nChoose a location\nIncall · My location\nOutcall · Your location\nTo be arranged', 'Preferred date', 'Time in Edmonton', 'Additional details Optional']
+View rates index.html#services False
+after enter services
+390 Ask about VIP
+booking.html?service=17 VIP inquiry ['Service\nChoose a service\nCoffee or cocktail · 30 min\nMeet & Greet · 1 hour\nStay Awhile · 90 min\nThe Ideal Rendezvous · 2 hours\nCall Me Baby · 3 hours\nThe Sweet Spot · 4 hours\nThe Real Deal · 6 hours\nDay Soirée · 8 hours\nDay to Remember · 14 hours\nOvernight · 14 hours\nFull Night & Day · 24 hours\nWeekend · 48 hours\nThree Days · 3 days\nFour Days · 4 days\nPhone or video call · 1 hour\nTexting subscription · 30 days\nTravel inquiry\nVIP inquiry\nCustom request', 'City', 'LocationChoose a locationIncall · My locationOutcall · Your locationTo be arranged', 'Preferred date', 'Time in Edmonton', 'Additional details Optional']
+390 Plan something different
+booking.html?service=18 Custom request ['Service\nChoose a service\nCoffee or cocktail · 30 min\nMeet & Greet · 1 hour\nStay Awhile · 90 min\nThe Ideal Rendezvous · 2 hours\nCall Me Baby · 3 hours\nThe Sweet Spot · 4 hours\nThe Real Deal · 6 hours\nDay Soirée · 8 hours\nDay to Remember · 14 hours\nOvernight · 14 hours\nFull Night & Day · 24 hours\nWeekend · 48 hours\nThree Days · 3 days\nFour Days · 4 days\nPhone or video call · 1 hour\nTexting subscription · 30 days\nTravel inquiry\nVIP inquiry\nCustom request', 'City', 'Location\nChoose a location\nIncall · My location\nOutcall · Your location\nTo be arranged', 'Preferred date', 'Time in Edmonton', 'Additional details Optional']
+390 30 days Texting subscription $350
+booking.html?service=15 Texting subscription · 30 days ['Service\nChoose a service\nCoffee or cocktail · 30 min\nMeet & Greet · 1 hour\nStay Awhile · 90 min\nThe Ideal Rendezvous · 2 hours\nCall Me Baby · 3 hours\nThe Sweet Spot · 4 hours\nThe Real Deal · 6 hours\nDay Soirée · 8 hours\nDay to Remember · 14 hours\nOvernight · 14 hours\nFull Night & Day · 24 hours\nWeekend · 48 hours\nThree Days · 3 days\nFour Days · 4 days\nPhone or video call · 1 hour\nTexting subscription · 30 days\nTravel inquiry\nVIP inquiry\nCustom request', 'City', 'LocationChoose a locationIncall · My locationOutcall · Your locationTo be arranged', 'Preferred date', 'Time in Edmonton', 'Additional details Optional']
+GET https://static.invalid/newsletter.html
+GET https://static.invalid/api/newsletter/config
+MAKAYLA MOON
+
+Moon Letters
+
+A note from me when a new collection lands, with occasional news and offers.
+
+Return to the site
+Stay in touch
+
+Signups are temporarily unavailable. Please try again later.

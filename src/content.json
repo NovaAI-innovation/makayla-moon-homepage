@@ -1,7 +1,6 @@
 {
   "version": 1,
   "links": {
-    "Support": "",
     "Instagram": "https://www.instagram.com/lilfangedgiri/",
     "Fansly": "https://fansly.com/makaylamoon/posts",
     "OnlyFans": "https://onlyfans.com/makaylamoon",
@@ -26,15 +25,13 @@
     "home": "pine",
     "platforms": "tide",
     "services": "night",
-    "etiquette": "pine",
-    "booking": "rose"
+    "etiquette": "pine"
   },
   "slots": {
     "home": "p0",
     "platforms": "p1",
     "services": "p3",
-    "etiquette": "p7",
-    "booking": "p4"
+    "etiquette": "p7"
   },
   "photos": {
     "p0": {

@@ -9,7 +9,7 @@
  background-image:linear-gradient(#040c0966,#03090795),url(media/fern.png)}
 #entry{--field:#172746}
 #platforms{--pos:81%}
-#booking,#etiquette,#lightbox{background:linear-gradient(115deg,#02070935,#0308089c),var(--field)}
+#etiquette,#lightbox{background:linear-gradient(115deg,#02070935,#0308089c),var(--field)}
 #services{background:var(--paper)}
 #overview,#lightbox{isolation:isolate}
 .forest:before,.editorial:before,#lightbox:before{content:"";z-index:-2;position:absolute;inset:0;pointer-events:none;

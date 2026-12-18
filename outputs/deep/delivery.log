@@ -1,0 +1,43 @@
+sizes 4486326 835290 {"index.html": 6144895, "booking.html": 3239847, "newsletter.html": 596060, "studio.html": 6751348, "diagnostic.html": 606504}
+#enter "visible" [3392, "loading", "object", true, false]
+#enter "clicked" [3445, "loading", "object", true, false]
+#enter "loaded" [6478, "complete", "function", true, false]
+#enter "second click" [7085, "complete", "function", false, false]
+#exit "visible" [3370, "loading", "object", true, false]
+#exit "clicked" [3384, "loading", "object", true, false]
+#exit "loaded" [6449, "complete", "function", true, false]
+#exit "second click" [6919, "complete", "function", true, true]
+return unmocked "http://127.0.0.1:21698/booking.html?service=3" false ""
+diagnostic 390 ["5aa045c80c757379fe12367f778379eb120998c9830e37489534cff1583e2df1", "5aa045c80c757379fe12367f778379eb120998c9830e37489534cff1583e2df1"]
+diagnostic 1440 ["064a459f76f243c14893092344bdb4978d0c55484f1c01b3e1ef13e9ecaad34b", "064a459f76f243c14893092344bdb4978d0c55484f1c01b3e1ef13e9ecaad34b"]
+intro original "For dates, please be 21 or older. I usually reply by email within 24 hours. Your time is reserved once I confirm it with you."
+export marker "Makayla-Moon-Editorial.html" 1
+linked intro "http://127.0.0.1:21698/booking.html?service=3" "For dates, please be 21 or older. I usually reply by email within 24 hours. Your time is reserved once I confirm it with you."
+preselected 0 "0" "Coffee or cocktail · 30 min"
+preselected 1 "1" "Meet & Greet · 1 hour"
+preselected 2 "2" "Stay Awhile · 90 min"
+preselected 3 "3" "The Ideal Rendezvous · 2 hours"
+preselected 4 "4" "Call Me Baby · 3 hours"
+preselected 5 "5" "The Sweet Spot · 4 hours"
+preselected 6 "6" "The Real Deal · 6 hours"
+preselected 7 "7" "Day Soirée · 8 hours"
+preselected 8 "8" "Day to Remember · 14 hours"
+preselected 9 "9" "Overnight · 14 hours"
+preselected 10 "10" "Full Night & Day · 24 hours"
+preselected 11 "11" "Weekend · 48 hours"
+preselected 12 "12" "Three Days · 3 days"
+preselected 13 "13" "Four Days · 4 days"
+preselected 14 "14" "Phone or video call · 1 hour"
+preselected 15 "15" "Texting subscription · 30 days"
+preselected 16 "16" "Travel inquiry"
+preselected 17 "17" "VIP inquiry"
+preselected 18 "18" "Custom request"
+email width 320 1060
+email width 390 1064
+email width 768 1087
+email width 1024 1102
+email width 1440 1440
+phone valid true
+outbound mock "{\"adult\":true,\"version\":\"test\",\"sms\":{\"consent\":true,\"address\":\"+.......\"}}"
+pending "" "alex@example.invalid" true
+after pending "Check your messages" ""

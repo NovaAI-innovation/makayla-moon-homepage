@@ -1,0 +1,125 @@
+Windows-10-10.0.26300-SP0 http://127.0.0.1:9760/
+chromium 145.0.7632.6 390
+index 200 ['Makayla Moon · Moonrise', 390, 'EDMONTON, ALBERTA\n\nMakayla Moon\n\nTh']
+entered True 390
+bad fragments []
+0 index 344 [[288, 0, 'H1', '', None, None, '']] 1
+booking 200 ['Makayla Moon · Booking', 390, 'BACK TO SITE\nLETTERS\n\nBOOKING\n\nMake']
+selection 3
+invalid city
+contact [64, 62.609375]
+receipt True
+reset  
+0 booking 142 [[148, 0, 'P', 'intro', None, None, '']] 0
+newsletter 200 ['Moon Letters · Makayla Moon', 390, 'MAKAYLA MOON\n\nMoon Letters\n\nA note ']
+signup ers.
+
+Return to the site
+Stay in touch
+
+Signups are temporarily unavailable. Please try again later.
+0 newsletter 36 [[44, 0, 'P', 'intro', None, None, '']] 0
+requests [['GET', 'http://127.0.0.1:9760/index.html'], ['GET', 'http://127.0.0.1:9760/booking.html?service=3'], ['GET', 'http://127.0.0.1:9760/newsletter.html'], ['GET', 'http://127.0.0.1:9760/api/newsletter/config']] cookies 0
+1 index 248 [[160, 0, 'H1', '', None, None, '']] 1
+receipt True
+1 booking 126 [[132, 0, 'P', 'intro', None, None, '']] 0
+2 index 238 [[144, 0, 'H1', '', None, None, '']] 1
+receipt True
+2 booking 120 [[124, 0, 'P', 'intro', None, None, '']] 0
+chromium 145.0.7632.6 1440
+index 200 ['Makayla Moon · Moonrise', 1440, 'EDMONTON, ALBERTA\n\nMakayla Moon\n\nTh']
+entered True 1440
+bad fragments []
+0 index 272 [[196, 0, 'H1', '', None, None, '']] 1
+booking 200 ['Makayla Moon · Booking', 1440, 'BACK TO SITE\nSERVICES\nETIQUETTE\nLET']
+selection 3
+invalid city
+contact [100.796875, 209.484375]
+receipt True
+reset  
+0 booking 107 [[120, 0, 'H1', '', None, None, '']] 0
+newsletter 200 ['Moon Letters · Makayla Moon', 1440, 'MAKAYLA MOON\n\nMoon Letters\n\nA note ']
+signup ers.
+
+Return to the site
+Stay in touch
+
+Signups are temporarily unavailable. Please try again later.
+0 newsletter 34 [[40, 0, 'H1', '', None, None, '']] 0
+requests [['GET', 'http://127.0.0.1:9760/index.html'], ['GET', 'http://127.0.0.1:9760/booking.html?service=3'], ['GET', 'http://127.0.0.1:9760/newsletter.html'], ['GET', 'http://127.0.0.1:9760/api/newsletter/config']] cookies 0
+1 index 258 [[160, 0, 'H1', '', None, None, '']] 1
+receipt True
+1 booking 132 [[128, 0, 'H1', '', None, None, '']] 0
+2 index 320 [[232, 0, 'H1', '', None, None, '']] 1
+receipt True
+2 booking 145 [[160, 0, 'H1', '', None, None, '']] 0
+firefox 146.0.1 390
+index 200 ['Makayla Moon · Moonrise', 390, 'EDMONTON, ALBERTA\n\nMakayla Moon\n\nTh']
+entered True 390
+bad fragments []
+booking 200 ['Makayla Moon · Booking', 390, 'BACK TO SITE\nLETTERS\n\nBOOKING\n\nMake']
+selection 3
+invalid city
+contact [64, 62.649993896484375]
+receipt True
+reset  
+newsletter 200 ['Moon Letters · Makayla Moon', 390, 'MAKAYLA MOON\n\nMoon Letters\n\nA note ']
+signup ers.
+
+Return to the site
+Stay in touch
+
+Signups are temporarily unavailable. Please try again later.
+requests [['GET', 'http://127.0.0.1:9760/index.html'], ['GET', 'http://127.0.0.1:9760/booking.html?service=3'], ['GET', 'http://127.0.0.1:9760/newsletter.html'], ['GET', 'http://127.0.0.1:9760/api/newsletter/config']] cookies 0
+firefox 146.0.1 1440
+index 200 ['Makayla Moon · Moonrise', 1440, 'EDMONTON, ALBERTA\n\nMakayla Moon\n\nTh']
+entered True 1440
+bad fragments []
+booking 200 ['Makayla Moon · Booking', 1440, 'BACK TO SITE\nSERVICES\nETIQUETTE\nLET']
+selection 3
+invalid city
+contact [100.80000305175781, 210.51666259765625]
+receipt True
+reset  
+newsletter 200 ['Moon Letters · Makayla Moon', 1440, 'MAKAYLA MOON\n\nMoon Letters\n\nA note ']
+signup ers.
+
+Return to the site
+Stay in touch
+
+Signups are temporarily unavailable. Please try again later.
+requests [['GET', 'http://127.0.0.1:9760/index.html'], ['GET', 'http://127.0.0.1:9760/booking.html?service=3'], ['GET', 'http://127.0.0.1:9760/newsletter.html'], ['GET', 'http://127.0.0.1:9760/api/newsletter/config']] cookies 0
+webkit 26.0 390
+index 200 ['Makayla Moon · Moonrise', 390, '\nEDMONTON, ALBERTA\nMakayla Moon\nThi']
+entered True 390
+bad fragments []
+booking 200 ['Makayla Moon · Booking', 390, 'BACK TO SITE\n\nLETTERS\nBOOKING\n\nMake']
+selection 3
+invalid city
+contact [64, 63.1875]
+receipt True
+reset  
+newsletter 200 ['Moon Letters · Makayla Moon', 390, '\nMAKAYLA MOON\nMoon Letters\nA note f']
+signup fers.
+Return to the site
+Stay in touch
+Signups are temporarily unavailable. Please try again later.
+
+requests [['GET', 'http://127.0.0.1:9760/index.html'], ['GET', 'http://127.0.0.1:9760/booking.html?service=3'], ['GET', 'http://127.0.0.1:9760/newsletter.html'], ['GET', 'http://127.0.0.1:9760/api/newsletter/config']] cookies 0
+webkit 26.0 1440
+index 200 ['Makayla Moon · Moonrise', 1440, '\nEDMONTON, ALBERTA\nMakayla Moon\nThi']
+entered True 1440
+bad fragments []
+booking 200 ['Makayla Moon · Booking', 1440, 'BACK TO SITE\n\nSERVICES\nETIQUETTE\nLE']
+selection 3
+invalid city
+contact [100.796875, 202.90625]
+receipt True
+reset  
+newsletter 200 ['Moon Letters · Makayla Moon', 1440, '\nMAKAYLA MOON\nMoon Letters\nA note f']
+signup fers.
+Return to the site
+Stay in touch
+Signups are temporarily unavailable. Please try again later.
+
+requests [['GET', 'http://127.0.0.1:9760/index.html'], ['GET', 'http://127.0.0.1:9760/booking.html?service=3'], ['GET', 'http://127.0.0.1:9760/newsletter.html'], ['GET', 'http://127.0.0.1:9760/api/newsletter/config']] cookies 0

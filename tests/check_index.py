@@ -30,12 +30,12 @@ with sync_playwright() as p:
     pg.wait_for_selector('#letters')
     check('site revealed', pg.is_visible('#home'))
 
-    check('6 sections without Support in DOM', pg.eval_on_selector_all('main>section', 'els=>els.length') == 6)
+    check('6 homepage chapters', pg.eval_on_selector_all('main>section', 'els=>els.length') == 6)
     check('marker reads 06', '06' in pg.text_content('.marker .meter'))
     check('masthead carries only menu + emblem', pg.locator('header .request').count() == 0 and pg.locator('header .opener').count() == 1)
     check('footer #letters link', pg.locator('footer a[href="#letters"]').count() == 1)
     check('no visitor link to Studio', pg.locator('a[href="studio.html"]').count() == 0)
-    pg.click('.mast .opener, .baseline .directoryLink[data-menu], header [data-menu] >> nth=0')
+    pg.click('header.mast .opener')
     pg.wait_for_selector('#overview[open]')
     check('one Moon Letters destination', pg.locator('#overview a[href="#letters"][aria-label="Moon Letters"]').count() == 1)
     check('menu shows six tiles', pg.locator('#overview .tile').count() == 6 and pg.text_content('#overview .controls span').strip().endswith('/ 06'))
@@ -57,7 +57,7 @@ with sync_playwright() as p:
     check('invalid email blocked', pg.is_hidden('#lettersResult') or pg.is_visible('#lettersForm'))
 
     # hashing/routing to letters
-    pg.click('a[href="#letters"]:visible >> nth=0')
+    pg.click('footer a[href="#letters"]')
     pg.wait_for_timeout(400)
     check('hash routed to letters', pg.url.endswith('#letters'))
     top = pg.evaluate("document.getElementById('letters').getBoundingClientRect().top")

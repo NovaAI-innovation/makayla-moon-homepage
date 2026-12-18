@@ -1,0 +1,180 @@
+- link "Skip to content":
+  - /url: "#home"
+- banner:
+  - navigation "Primary":
+    - button "Open site menu": Menu
+    - link "Makayla Moon home":
+      - /url: "#home"
+- main:
+  - img "Portrait in the woods"
+  - paragraph: Edmonton, Alberta
+  - heading "Makayla Moon" [level=1]:
+    - text: Makayla
+    - emphasis: Moon
+  - paragraph: Content creator, digital artist & companion
+  - link "Scroll to online platforms":
+    - /url: "#platforms"
+    - text: Scroll
+  - link "Instagram, opens in a new tab":
+    - /url: https://www.instagram.com/lilfangedgiri/
+  - link "Twitch, opens in a new tab":
+    - /url: https://www.twitch.tv/makaylamoonofficial
+  - link "X, opens in a new tab":
+    - /url: https://x.com/MakaylaMoonnn
+  - img "Candid portrait by the cooler"
+  - paragraph: Platforms
+  - heading "Find me online" [level=2]:
+    - text: Find me
+    - emphasis: online
+  - heading "Follow" [level=3]
+  - link "Instagram, opens in a new tab":
+    - /url: https://www.instagram.com/lilfangedgiri/
+    - text: Instagram
+  - link "TikTok, opens in a new tab":
+    - /url: https://www.tiktok.com/@makaylamoonofficial
+    - text: TikTok
+  - link "X, opens in a new tab":
+    - /url: https://x.com/MakaylaMoonnn
+    - text: X
+  - heading "Watch live" [level=3]
+  - link "Twitch, opens in a new tab":
+    - /url: https://www.twitch.tv/makaylamoonofficial
+    - text: Twitch
+  - link "Kick, opens in a new tab":
+    - /url: https://kick.com/makaylamoon
+    - text: Kick
+  - link "Chaturbate, opens in a new tab":
+    - /url: https://chaturbate.com/makaylamoonn
+    - text: Chaturbate
+  - heading "Subscribe" [level=3]
+  - link "Fansly, opens in a new tab":
+    - /url: https://fansly.com/makaylamoon/posts
+    - text: Fansly
+  - link "OnlyFans, opens in a new tab":
+    - /url: https://onlyfans.com/makaylamoon
+    - text: OnlyFans
+  - heading "Videos" [level=3]
+  - link "Pornhub, opens in a new tab":
+    - /url: https://www.pornhub.com/model/makayla-moon
+    - text: Pornhub
+  - heading "Gifts & merch" [level=3]
+  - link "Wishlist, opens in a new tab":
+    - /url: https://www.amazon.ca/hz/wishlist/ls/2CAN2ZQVWZT4S?ref_=wl_share
+    - text: Wishlist
+  - link "Shop, opens in a new tab":
+    - /url: https://pgcbgy-5r.myshopify.com/
+    - text: Shop
+  - text: 02 07
+  - link "Next · gallery":
+    - /url: "#gallery"
+  - paragraph: Selected collections
+  - heading "The Gallery" [level=2]:
+    - text: The
+    - emphasis: Gallery
+  - button "View Evergreen":
+    - text: "01"
+    - img "Wide portrait among ferns"
+    - text: Evergreen
+  - button "View In Bloom":
+    - text: "02"
+    - img "Portrait under white blossoms"
+    - text: In Bloom
+  - button "View Off Duty":
+    - text: "03"
+    - img "Candid portrait by a drinks counter"
+    - text: Off Duty
+  - button "Wide portrait among ferns Featured Evergreen":
+    - img "Wide portrait among ferns"
+    - text: Featured
+    - strong: Evergreen
+  - text: 03 07
+  - link "Next · services":
+    - /url: "#services"
+  - paragraph: Services & rates
+  - heading "Time together" [level=2]:
+    - text: Time
+    - emphasis: together
+  - paragraph: A quick coffee, a long dinner or a weekend away. I’m based in Edmonton and welcome travel inquiries. Dates are for ages 21 and over.
+  - group:
+    - text: 01 In person
+    - paragraph: For a first meeting, I love a two-hour date. For three hours or longer, please plan to include a meal. Choose a duration to start your request.
+    - button "Request Coffee or cocktail · 30 min": 30 min Coffee or cocktail $250
+    - button "Request Meet & Greet · 1 hour": 1 hour Meet & Greet $500
+    - button "Request Stay Awhile · 90 min": 90 min Stay Awhile $800
+    - button "Request The Ideal Rendezvous · 2 hours": 2 hours The Ideal Rendezvous $900
+    - button "Request Call Me Baby · 3 hours": 3 hours Call Me Baby $1,400
+    - button "Request The Sweet Spot · 4 hours": 4 hours The Sweet Spot $1,800
+    - button "Request The Real Deal · 6 hours": 6 hours The Real Deal $2,700
+    - button "Request Day Soirée · 8 hours": 8 hours Day Soirée $3,600
+    - button "Request Day to Remember · 14 hours": 14 hours Day to Remember $4,400
+    - paragraph: Coffee and cocktail consultations are prepaid. The eight and fourteen-hour daytime options cover waking hours.
+  - group: 02 Extended stays
+  - group: 03 Travel
+  - group: 04 Remote
+  - group: 05 Deposits & cancellations
+  - group: 06 Details & options
+  - group: 07 VIP arrangements
+  - link "Request a date":
+    - /url: booking.html
+  - text: 04 07
+  - link "Next · etiquette":
+    - /url: "#etiquette"
+  - paragraph: Etiquette
+  - heading "Before we meet" [level=2]:
+    - text: Before
+    - emphasis: we meet
+  - paragraph: A few things I’d like you to know, from our first email to our time together.
+  - group: 01 Making a first request
+  - group: 02 Before we meet
+  - group: 03 Overnights & travel
+  - link "Start a request":
+    - /url: booking.html
+  - text: 05 07
+  - link "Next · support":
+    - /url: "#payments"
+  - paragraph: Support
+  - heading "Show support" [level=2]:
+    - text: Show
+    - emphasis: support
+  - paragraph: Support options are currently unavailable.
+  - text: 06 07
+  - link "Next · letters":
+    - /url: "#letters"
+  - paragraph: Newsletter
+  - heading "Moon Letters" [level=2]:
+    - text: Moon
+    - emphasis: Letters
+  - paragraph: A note from me when a new collection lands, with occasional news and offers. No noise, and you can leave whenever you like.
+  - text: Email address
+  - textbox "Email address":
+    - /placeholder: you@example.com
+  - checkbox "I agree to receive the Makayla Moon newsletter with new collections, announcements and offers. I can unsubscribe at any time. Privacy."
+  - text: I agree to receive the Makayla Moon newsletter with new collections, announcements and offers. I can unsubscribe at any time.
+  - link "Privacy":
+    - /url: "#letters"
+  - text: .
+  - button "Join the list"
+  - link "See the collections":
+    - /url: "#gallery"
+  - paragraph:
+    - text: Preview only. Nothing is sent or saved. Each subscription would be confirmed by email, and links would expire in 24 hours. Text messages and the full opt-in flow are on the
+    - link "signup page":
+      - /url: newsletter.html
+    - text: .
+  - text: 07 07
+  - link "Back to top":
+    - /url: "#home"
+- contentinfo:
+  - link "Makayla Moon":
+    - /url: "#home"
+  - link "Shop, opens in a new tab":
+    - /url: https://pgcbgy-5r.myshopify.com/
+    - text: Shop
+  - link "Newsletter":
+    - /url: "#letters"
+  - link "Studio":
+    - /url: studio.html
+  - button "Contact"
+  - button "Privacy"
+  - button "Terms"
+  - button "Exit"

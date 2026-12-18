@@ -1,0 +1,77 @@
+index 8341241 gzip6 6144895 ['<html lang="en">', '<meta charset="utf-8">', '<meta name="viewport" content="width=device-width,initial-scale=1">', '<meta name="robots" content="noindex,nofollow">', '<meta http-equiv="Content-Security-Policy" content="default-src \'self\' data:; style-src \'self\' \'unsafe-inline\'; script-src \'self\' \'unsafe-inline\'; connect-src \'none\'; form-action \'none\'; object-src \'none\'; base-uri \'none\'">', '<title>Makayla Moon · Moonrise</title>'] canonical 0 schema 0
+2395236 fern.png (1672, 941) x 1
+1255756 crescent.png (1086, 1448) x 1
+894512 03.webp (4000, 6000) x 1
+343540 04.webp (2688, 4032) x 1
+325192 01.webp (2688, 4032) x 1
+313768 05.webp (2496, 3744) x 1
+292148 07.webp (3744, 2496) x 1
+276848 silk-left.png (1020, 164) x 1
+265492 silk-right.png (932, 164) x 1
+243904 06.webp (2688, 4032) x 1
+241024 00.webp (2313, 2993) x 1
+235544 08.webp (3744, 2496) x 1
+233188 02.webp (2688, 4032) x 1
+213628 Makayla-Moon-Canonical.png (368, 368) x 1
+159128 09.webp (4032, 2688) x 1
+148984 font-6.woff2  x 1
+144328 font-5.woff2  x 1
+86940 font-1.woff2  x 1
+85808 font-4.woff2  x 1
+84848 font-3.woff2  x 1
+8548 favicon-64.png (64, 64) x 1
+2696 favicon-32.png (32, 32) x 1
+1028 favicon-16.png (16, 16) x 1
+booking 4486326 gzip6 3239847 ['<html lang="en">', '<meta charset="utf-8">', '<meta name="viewport" content="width=device-width,initial-scale=1">', '<meta name="referrer" content="no-referrer">', '<meta name="robots" content="noindex,nofollow">', '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; font-src data:; img-src data:; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'; connect-src \'self\'; form-action \'none\'; base-uri \'none\'">', '<title>Makayla Moon · Booking</title>'] canonical 0 schema 0
+2395236 fern.png (1672, 941) x 1
+1255756 crescent.png (1086, 1448) x 1
+213628 Makayla-Moon-Canonical.png (368, 368) x 1
+148984 font-6.woff2  x 1
+144328 font-5.woff2  x 1
+86940 font-1.woff2  x 1
+85808 font-4.woff2  x 1
+84848 font-3.woff2  x 1
+8548 favicon-64.png (64, 64) x 1
+2696 favicon-32.png (32, 32) x 1
+1028 favicon-16.png (16, 16) x 1
+newsletter 799502 gzip6 596060 ['<html lang="en">', '<meta charset="utf-8">', '<meta name="viewport" content="width=device-width, initial-scale=1">', '<meta name="referrer" content="no-referrer">', '<meta name="robots" content="noindex,nofollow">', '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; font-src data:; img-src data:; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'; connect-src \'self\'; form-action \'none\'; base-uri \'none\'">', '<title>Moon Letters · Makayla Moon</title>'] canonical 0 schema 0
+213628 Makayla-Moon-Canonical.png (368, 368) x 1
+148984 font-6.woff2  x 1
+144328 font-5.woff2  x 1
+86940 font-1.woff2  x 1
+85808 font-4.woff2  x 1
+84848 font-3.woff2  x 1
+8548 favicon-64.png (64, 64) x 1
+2696 favicon-32.png (32, 32) x 1
+1028 favicon-16.png (16, 16) x 1
+studio 9174705 gzip6 6751348 ['<html lang="en">', '<meta charset="utf-8">', '<meta name="viewport" content="width=device-width,initial-scale=1">', '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data: blob:; font-src data:; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'; frame-src \'self\' about: blob:; form-action \'none\'; base-uri \'none\'">', '<title>Makayla Moon · Studio</title>', '<title>${readingDate(data[i].date)}: ${fmt(values[i])}</title>'] canonical 0 schema 0
+booking1440-0 load 107 LCP [120, 0, 'H1', ''] shift [] long [] maxEvent 24
+booking1440-1 load 132 LCP [128, 0, 'H1', ''] shift [] long [] maxEvent 24
+booking1440-2 load 145 LCP [160, 0, 'H1', ''] shift [] long [] maxEvent 24
+booking390-0 load 142 LCP [148, 0, 'P', 'intro'] shift [] long [] maxEvent 16
+booking390-1 load 126 LCP [132, 0, 'P', 'intro'] shift [] long [] maxEvent 16
+booking390-2 load 120 LCP [124, 0, 'P', 'intro'] shift [] long [] maxEvent 16
+index1440-0 load 272 LCP [196, 0, 'H1', ''] shift [(240, 0.0285), (270, 0.0179)] long [(978, 65)] maxEvent 96
+index1440-1 load 258 LCP [160, 0, 'H1', ''] shift [(183, 0.0285), (255, 0.0179)] long [(963, 62)] maxEvent 88
+index1440-2 load 320 LCP [232, 0, 'H1', ''] shift [(278, 0.0285), (317, 0.0179)] long [(1014, 63)] maxEvent 88
+index390-0 load 344 LCP [288, 0, 'H1', ''] shift [(340, 0.0646)] long [(1053, 63)] maxEvent 80
+index390-1 load 248 LCP [160, 0, 'H1', ''] shift [(205, 0.0646), (245, 0.0465)] long [(941, 57)] maxEvent 72
+index390-2 load 238 LCP [144, 0, 'H1', ''] shift [(175, 0.0646), (236, 0.0465)] long [(943, 61)] maxEvent 80
+newsletter1440-0 load 34 LCP [40, 0, 'H1', ''] shift [(36, 0.0671), (51, 0.0005)] long [] maxEvent 0
+newsletter390-0 load 36 LCP [44, 0, 'P', 'intro'] shift [(38, 0.1492), (49, 0.0146)] long [] maxEvent 0
+trace1440.json.gz {'cumulative_score': 0.02849483683603127, 'frame_max_distance': 132.671875, 'had_recent_input': False, 'impacted_nodes': [{'new_rect': [399, 175, 647, 515], 'node_id': 11, 'old_rect': [328, 191, 787, 483]}, {'new_rect': [661, 334, 44, 10], 'node_id': 14, 'old_rect': [0, 0, 0, 0]}, {'new_rect': [735, 334, 44, 10], 'node_id': 15, 'old_rect': [0, 0, 0, 0]}, {'new_rect': [760, 209, 12, 12], 'node_id': 12, 'old_rect': [0, 0, 0, 0]}], 'is_main_frame': True, 'last_input_timestamp': 
+trace1440.json.gz {'cumulative_score': 0.04639188228235651, 'frame_max_distance': 97.21875, 'had_recent_input': False, 'impacted_nodes': [{'new_rect': [399, 167, 647, 531], 'node_id': 11, 'old_rect': [399, 175, 647, 515]}, {'new_rect': [564, 339, 44, 10], 'node_id': 14, 'old_rect': [0, 0, 0, 0]}, {'new_rect': [832, 339, 44, 10], 'node_id': 15, 'old_rect': [0, 0, 0, 0]}], 'is_main_frame': True, 'last_input_timestamp': 0.0, 'overall_max_distance': 132.671875, 'region_rects': [[399, 167, 647, 531
+trace1440.json.gz {'cumulative_score': 0.06710100422507287, 'frame_max_distance': 214.796875, 'had_recent_input': False, 'impacted_nodes': [{'new_rect': [170, 185, 1100, 530], 'node_id': 265, 'old_rect': [170, 400, 1100, 100]}], 'is_main_frame': True, 'last_input_timestamp': 0.0, 'overall_max_distance': 214.796875, 'region_rects': [[170, 185, 1100, 530]], 'score': 0.06710100422507287, 'weighted_score_delta': 0.06710100422507287}
+trace1440.json.gz {'cumulative_score': 0.06760978176708247, 'frame_max_distance': 8.5, 'had_recent_input': False, 'impacted_nodes': [{'new_rect': [717, 349, 553, 202], 'node_id': 274, 'old_rect': [717, 357, 553, 186]}], 'is_main_frame': True, 'last_input_timestamp': 0.0, 'overall_max_distance': 214.796875, 'region_rects': [[717, 349, 553, 202]], 'score': 0.0005087775420096021, 'weighted_score_delta': 0.0005087775420096021}
+trace1440.json.gz top tasks [(64.59, 'EventDispatch'), (56.8, 'FunctionCall'), (50.05, 'ParseHTML'), (45.33, 'ParseHTML'), (38.09, 'FunctionCall'), (28.68, 'ParseHTML'), (28.52, 'UpdateLayoutTree'), (21.14, 'EvaluateScript'), (16.16, 'ParseHTML'), (14.28, 'Layout'), (10.41, 'ParseHTML')]
+trace390.json.gz {'cumulative_score': 0.06456499892876828, 'frame_max_distance': 109.3125, 'had_recent_input': False, 'impacted_nodes': [{'new_rect': [23, 210, 344, 389], 'node_id': 11, 'old_rect': [23, 166, 344, 477]}, {'new_rect': [46, 328, 44, 10], 'node_id': 13, 'old_rect': [0, 0, 0, 0]}, {'new_rect': [300, 328, 44, 10], 'node_id': 14, 'old_rect': [0, 0, 0, 0]}], 'is_main_frame': True, 'last_input_timestamp': 0.0, 'overall_max_distance': 109.3125, 'region_rects': [[23, 166, 344, 477]], 's
+trace390.json.gz {'cumulative_score': 0.1492036277607974, 'frame_max_distance': 222.5, 'had_recent_input': False, 'impacted_nodes': [{'new_rect': [12, 168, 366, 509], 'node_id': 262, 'old_rect': [12, 390, 366, 64]}], 'is_main_frame': True, 'last_input_timestamp': 0.0, 'overall_max_distance': 222.5, 'region_rects': [[12, 168, 366, 509]], 'score': 0.1492036277607974, 'weighted_score_delta': 0.1492036277607974}
+trace390.json.gz {'cumulative_score': 0.1637860666012409, 'frame_max_distance': 20.125, 'had_recent_input': False, 'impacted_nodes': [{'new_rect': [12, 147, 366, 550], 'node_id': 262, 'old_rect': [12, 168, 366, 509]}], 'is_main_frame': True, 'last_input_timestamp': 0.0, 'overall_max_distance': 222.5, 'region_rects': [[12, 147, 366, 550]], 'score': 0.014582438840443489, 'weighted_score_delta': 0.014582438840443489}
+trace390.json.gz top tasks [(61.23, 'EventDispatch'), (50.7, 'FunctionCall'), (49.16, 'ParseHTML'), (45.47, 'ParseHTML'), (34.49, 'UpdateLayoutTree'), (29.65, 'ParseHTML'), (24.24, 'EvaluateScript'), (22.55, 'FunctionCall'), (15.36, 'ParseHTML'), (12.59, 'ParseHTML'), (10.5, 'Layout')]
+Web-Audit-01-Design.zip 8
+Web-Audit-02-UX.zip 9
+Web-Audit-03-Conversion.zip 8
+Web-Audit-04-Content.zip 7
+Web-Audit-05-Technical.zip 9
+Web-Audit-06-Additional-Methods.zip 11
+kit 52 identical modules True

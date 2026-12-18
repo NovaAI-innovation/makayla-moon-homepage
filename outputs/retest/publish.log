@@ -1,0 +1,7 @@
+index.html 1487707
+newsletter.html 802706
+booking.html 846007
+PASS fresh visitor build, 3 pages and 21 assets, no Studio
+PASS visitor files sections, rate to receipt to home, signup to home
+PASS edited offline export, five copy changes sections, rate to receipt to home, signup to home
+PASS invalid SMS rejected without requests, pending choices locked, accepted channel named

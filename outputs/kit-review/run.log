@@ -1,0 +1,201 @@
+index 8341241 6144813 8d5abd61aaebba53ceeec4628bb022425c96132bf3afc7d9c40b4c7aaa0083b1 Counter({b'image/png': 4419232, b'image/webp': 3281948, b'font/woff2': 550908}) 0
+booking 4486326 3239827 e009022cd4ebd4ff6bd6265d56cdf2d29009ab07f1ae292bacbc2e66cd2fb18f Counter({b'image/png': 3876892, b'font/woff2': 550908}) 0
+newsletter 799502 596059 640a0523e15a000e259132a5e57c3b737c7fb633e00ef404723d3ad9f217478f Counter({b'font/woff2': 550908, b'image/png': 225900}) 0
+chromium 145.0.7632.6 390
+gate [390, 934, 'Makayla Moon � Moonrise', None, None]
+home [390, 934, 'Makayla Moon � Moonrise', None, None]
+MOON LETTERS
+
+You�re on the list
+
+A confirmation note would arrive at guest@example.invalid. Open its link within 24 hours to confirm. Nothing was sent in this preview.
+
+Use a different email
+contact [390, 383, 'Makayla Moon � Booking', None, None]
+name top 62.609375
+Service
+Meet & Greet � 1 hour
+Location
+Edmonton � To be arranged
+Preference
+2026-12-31 � 17:30 Edmonton time
+Name
+Alex Example
+Email
+alex@example.invalid
+Contact
+First meeting � Email
+SAMPLE RECEIPT � MM�024
+
+Awaiting review
+
+This is how a received request would appear. No email was 
+reset 
+blocked GET http://localhost/api/newsletter/config
+Signups are temporarily unavailable. Please try again later.
+newsletter [390, 92.40000000037253, 'Moon Letters � Makayla Moon', None, None]
+chromium 145.0.7632.6 1440
+gate [1440, 700.2999999998137, 'Makayla Moon � Moonrise', None, None]
+home [1440, 700.2999999998137, 'Makayla Moon � Moonrise', None, None]
+MOON LETTERS
+
+You�re on the list
+
+A confirmation note would arrive at guest@example.invalid. Open its link within 24 hours to confirm. Nothing was sent in this preview.
+
+Use a different email
+contact [1440, 349.6000000005588, 'Makayla Moon � Booking', None, None]
+name top 209.484375
+Service
+Meet & Greet � 1 hour
+Location
+Edmonton � To be arranged
+Preference
+2026-12-31 � 17:30 Edmonton time
+Name
+Alex Example
+Email
+alex@example.invalid
+Contact
+First meeting � Email
+SAMPLE RECEIPT � MM�024
+
+Awaiting review
+
+This is how a received request would appear. No email was 
+reset 
+blocked GET http://localhost/api/newsletter/config
+Signups are temporarily unavailable. Please try again later.
+newsletter [1440, 75.79999999981374, 'Moon Letters � Makayla Moon', None, None]
+firefox 146.0.1 390
+gate [390, 766, 'Makayla Moon � Moonrise', None, None]
+home [390, 766, 'Makayla Moon � Moonrise', None, None]
+MOON LETTERS
+
+You�re on the list
+
+A confirmation note would arrive at guest@example.invalid. Open its link within 24 hours to confirm. Nothing was sent in this preview.
+
+Use a different email
+contact [390, 283, 'Makayla Moon � Booking', None, None]
+name top 62.650001525878906
+Service
+Meet & Greet � 1 hour
+Location
+Edmonton � To be arranged
+Preference
+2026-12-31 � 17:30 Edmonton time
+Name
+Alex Example
+Email
+alex@example.invalid
+Contact
+First meeting � Email
+SAMPLE RECEIPT � MM�024
+
+Awaiting review
+
+This is how a received request would appear. No email was 
+reset 
+blocked GET http://localhost/api/newsletter/config
+Signups are temporarily unavailable. Please try again later.
+newsletter [390, 64, 'Moon Letters � Makayla Moon', None, None]
+firefox 146.0.1 1440
+gate [1440, 556, 'Makayla Moon � Moonrise', None, None]
+home [1440, 556, 'Makayla Moon � Moonrise', None, None]
+MOON LETTERS
+
+You�re on the list
+
+A confirmation note would arrive at guest@example.invalid. Open its link within 24 hours to confirm. Nothing was sent in this preview.
+
+Use a different email
+contact [1440, 253, 'Makayla Moon � Booking', None, None]
+name top 210.51666259765625
+Service
+Meet & Greet � 1 hour
+Location
+Edmonton � To be arranged
+Preference
+2026-12-31 � 17:30 Edmonton time
+Name
+Alex Example
+Email
+alex@example.invalid
+Contact
+First meeting � Email
+SAMPLE RECEIPT � MM�024
+
+Awaiting review
+
+This is how a received request would appear. No email was 
+reset 
+blocked GET http://localhost/api/newsletter/config
+Signups are temporarily unavailable. Please try again later.
+newsletter [1440, 67, 'Moon Letters � Makayla Moon', None, None]
+webkit 26.0 390
+gate [390, 728, 'Makayla Moon � Moonrise', None, None]
+home [390, 728, 'Makayla Moon � Moonrise', None, None]
+MOON LETTERS
+You�re on the list
+
+A confirmation note would arrive at guest@example.invalid. Open its link within 24 hours to confirm. Nothing was sent in this preview.
+Use a different email
+
+contact [390, 412.00000000000006, 'Makayla Moon � Booking', None, None]
+name top 63.1875
+Service
+Meet & Greet � 1 hour
+Location
+Edmonton � To be arranged
+Preference
+2026-12-31 � 17:30 Edmonton time
+Name
+Alex Example
+Email
+alex@example.invalid
+Contact
+First meeting � Email
+
+SAMPLE RECEIPT � MM�024
+
+Awaiting review
+
+This is how a received request would appear. No email was 
+reset 
+blocked GET http://localhost/api/newsletter/config
+Signups are temporarily unavailable. Please try again later.
+newsletter [390, 74, 'Moon Letters � Makayla Moon', None, None]
+webkit 26.0 1440
+gate [1440, 666, 'Makayla Moon � Moonrise', None, None]
+home [1440, 666, 'Makayla Moon � Moonrise', None, None]
+MOON LETTERS
+You�re on the list
+
+A confirmation note would arrive at guest@example.invalid. Open its link within 24 hours to confirm. Nothing was sent in this preview.
+Use a different email
+
+contact [1440, 350.00000000000006, 'Makayla Moon � Booking', None, None]
+name top 202.90625
+Service
+Meet & Greet � 1 hour
+Location
+Edmonton � To be arranged
+Preference
+2026-12-31 � 17:30 Edmonton time
+Name
+Alex Example
+Email
+alex@example.invalid
+Contact
+First meeting � Email
+
+SAMPLE RECEIPT � MM�024
+
+Awaiting review
+
+This is how a received request would appear. No email was 
+reset 
+blocked GET http://localhost/api/newsletter/config
+Signups are temporarily unavailable. Please try again later.
+newsletter [1440, 68, 'Moon Letters � Makayla Moon', None, None]

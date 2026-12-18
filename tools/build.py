@@ -6,6 +6,7 @@ Standard library only. Run from anywhere: python tools/build.py [out_dir] [--vis
 from pathlib import Path
 import base64
 import json
+import re
 import shutil
 import sys
 
@@ -14,13 +15,13 @@ SRC = HERE / 'src'
 LOOK = HERE / 'look'
 visitors = '--visitors' in sys.argv
 paths = [arg for arg in sys.argv[1:] if arg != '--visitors']
-OUT = Path(paths[0]).resolve() if paths else HERE / ('visitors' if visitors else 'dist')
-if visitors and (OUT / 'studio.html').exists():
-    sys.exit('Choose a separate visitor output folder without studio.html.')
+default_output = HERE / 'dist'
+if visitors:
+    default_output /= 'visitors'
+OUT = Path(paths[0]).resolve() if paths else default_output
+if OUT in (HERE, SRC):
+    sys.exit('The repository root and src/ cannot be used as build output. Use dist/.')
 OUT.mkdir(parents=True, exist_ok=True)
-
-NAME, MARK = 'Lyra', 'Moonrise'
-TITLES = {'index.html': 'index.html', 'studio.html': 'studio.html', 'newsletter.html': 'newsletter.html'}
 
 def read(f):
     return (SRC / f).read_text(encoding='utf8')
@@ -32,93 +33,90 @@ def embed(f):
 def encode(obj):
     return json.dumps(obj, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
 
-# ---------------------------------------------------------------- shared template
-data = json.loads(read('content.json'))
-data['sets'] = [s for s in data['sets'] if s['visible']]
-refs = set(data['slots'].values()).union(*(s['photos'] for s in data['sets']))
-photos = {k: v for k, v in data['photos'].items() if k in refs}
-data['photos'] = {k: {**v, 'src': embed(SRC / v['src'])} for k, v in photos.items()}
 
-# Keep the Studio seed and exported template portable. The hosted page uses
-# the same relative paths in dist and at the repository root.
+def fill(text, **values):
+    """Catch stale template hooks before publishing a partial page."""
+    tokens = re.findall(r'@@([A-Z_]+)@@', text)
+    if sorted(tokens) != sorted(values):
+        sys.exit(f'Expected template fields {sorted(values)}, found {tokens}')
+    return re.sub(r'@@([A-Z_]+)@@', lambda m: values[m[1]], text)
+
+def write_page(name, text):
+    path = OUT / name
+    path.write_text(text + licenses, encoding='utf8')
+    print(name, path.stat().st_size)
+
+# Resolve the public library and the six chapter images used by pageId().
+data = json.loads(read('content.json'))
+data['sets'] = sets = [s for s in data['sets'] if s['visible']]
+if not sets or any(not s['photos'] for s in sets):
+    sys.exit('Each public collection needs photos and at least one must be visible.')
+if set(data['slots']) != {'home', 'platforms', 'services', 'etiquette'}:
+    sys.exit('Expected image slots for home, platforms, services and etiquette.')
+letters = sets[min(1, len(sets) - 1)]['photos']
+tiles = set(data['slots'].values()) | {sets[0]['photos'][0], letters[min(1, len(letters) - 1)]}
+refs = tiles.union(*(s['photos'] for s in sets))
+missing = refs.difference(data['photos'])
+if missing:
+    sys.exit(f'Unknown public photo IDs: {sorted(missing)}')
+photos = {k: v for k, v in data['photos'].items() if k in refs}
+
+# Only referenced assets travel with the three visitor pages.
+assets = set()
 def asset(f):
-    dest = OUT / 'src' / f
-    dest.parent.mkdir(parents=True, exist_ok=True)
-    if dest != SRC / f:
-        shutil.copyfile(SRC / f, dest)
+    if not re.fullmatch(r'media/(?:tiles/)?[^/\\:]+[.](?:webp|png)', f):
+        sys.exit(f'Invalid visitor media path: {f}')
+    assets.add(f)
     return 'src/' + f
 
+fern = 'media/fern.png'
 hosted = {**data, 'photos': {}}
 for key, photo in photos.items():
     filename = Path(photo['src']).name
-    hosted['photos'][key] = {**photo, 'src': asset(photo['src']),
-                             'tile': asset('media/tiles/' + filename),
-                             'thumb': embed(SRC / 'media/thumbs' / filename)}
+    item = {**photo, 'src': asset(photo['src']), 'thumb': embed(SRC / 'media/thumbs' / filename)}
+    if key in tiles:
+        item['tile'] = asset('media/tiles/' + filename)
+    hosted['photos'][key] = item
 
-css = '\n'.join([read('site.css'), read('editorial.css'), (LOOK / 'looks.css').read_text(encoding='utf8')])
-fern = 'media/fern.png'
-for f in sorted((SRC / 'media').iterdir()):
-    if f.is_file() and 'media/' + f.name in css and f.name != 'fern.png':
-        css = css.replace('media/' + f.name, embed(f))
-
-site = read('site.js')
-# Preserve the scene, the image, and its responsive positioning.
-site = site[:site.index(' <header><nav')] + ' ' + chr(36) + '{masthead()}\n' + site[site.index(' <main>'):]
-site = site[:site.index(' <div class="heroText')] + ' ' + chr(36) + '{identity()}</section>\n' + site[site.index(' <section id="platforms"'):]
-site = site.replace('<div class="topline">${brand}', '<div class="topline">${homeMark()}')
-scripts = '\n'.join([read('shared.js'), read('services.js'), site, read('editorial.js'), (LOOK / 'looks.js').read_text(encoding='utf8')])
+site_css = re.sub(r'url\((media/[^)]+\.woff2)\)', lambda m: 'url(' + embed(SRC / m[1]) + ')', read('site.css'))
+fonts = '<style>' + site_css.split(':root', 1)[0] + '</style>'
+look_css = (LOOK / 'looks.css').read_text(encoding='utf8')
+css = '\n'.join([site_css, read('editorial.css'), look_css])
+identity = fill((LOOK / 'looks.js').read_text(encoding='utf8'),
+                SILK_LEFT=embed(LOOK / 'silk-left.png'), SILK_RIGHT=embed(LOOK / 'silk-right.png'))
+scripts = '\n'.join([read('shared.js'), read('services.js'), identity, read('editorial.js'), read('site.js')])
 licenses = '<!--\n' + '\n'.join(line.rstrip() for f in ['OFL-cormorantgaramond.txt', 'OFL-inter.txt'] for line in read(f).splitlines()) + '\n-->'
-template = (read('index.html')
-            .replace('<link rel="stylesheet" href="site.css">', '<style>' + css + '</style>')
-            .replace('<script src="site.js"></script>', '<script>' + scripts + '</script>' + licenses))
-
 logo = embed(LOOK / 'Makayla-Moon-Canonical.png')
 favicons = ''.join('<link rel="icon" type="image/png" sizes="%dx%d" href="%s">' % (s, s, embed(LOOK / f'favicon-{s}.png')) for s in (64, 32, 16))
-template = (template.replace('<body>', f'<body data-look="{NAME}">')
-            .replace('· Selected collections</title>', f'· {MARK}</title>')
-            .replace('@@MARK@@', logo)
-            .replace('@@SILK_LEFT@@', embed(LOOK / 'silk-left.png'))
-            .replace('@@SILK_RIGHT@@', embed(LOOK / 'silk-right.png'))
-            .replace('Makayla Moon &nbsp; / &nbsp; 18+', '18+')
-            .replace('</title>', '</title>\n' + favicons, 1))
-index = template.replace(fern, asset(fern)).replace('@@DATA@@', encode(hosted))
-template = template.replace(fern, embed(SRC / fern))
-(OUT / 'index.html').write_text(index, encoding='utf8')
-print('index.html', (OUT / 'index.html').stat().st_size)
 
-# ---------------------------------------------------------------- Studio
-fonts = read('site.css').split(':root')[0]
-studio_css = fonts + read('studio.css')
+def page(name, **fields):
+    source = read(name).replace('</title>', '</title>\n' + favicons, 1)
+    return fill(source, MARK=logo, **fields)
 
-def style_block(text):
-    for f in sorted((SRC / 'media').iterdir()):
-        if 'media/' + f.name in text:
-            text = text.replace('media/' + f.name, embed(f))
-    return '<style>\n' + text + '\n</style>'
+index = page('index.html', STYLE=css.replace(fern, asset(fern)), SCRIPT=scripts, DATA=encode(hosted))
+newsletter = page('newsletter.html', FONTS=fonts)
+booking = page('booking.html', STYLE=site_css + '\n' + look_css, DATA=encode({'copy': data['copy']}),
+               SCRIPT="'use strict'\n" + read('services.js') + '\n' + read('booking-script.js'))
 
-studio = (read('studio.html').replace('@@STYLE@@', style_block(studio_css))
-          .replace('@@MARK@@', logo)
-          .replace('</title>', '</title>\n' + favicons, 1))
-studio = studio.replace('@@SCRIPT@@', read('shared.js') + '\nconst template=' + encode(template) + '\n' + read('studio.js'))
-studio = studio.replace('@@SEED@@', encode(data)) + licenses
-if not visitors:
-    (OUT / 'studio.html').write_text(studio, encoding='utf8')
-    print('studio.html', (OUT / 'studio.html').stat().st_size)
+if visitors:
+    expected = {'index.html', 'booking.html', 'newsletter.html'} | {'src/' + f for f in assets}
+    extra = {p.relative_to(OUT).as_posix() for p in OUT.rglob('*') if p.is_file()} - expected
+    if extra:
+        sys.exit(f'Use a fresh visitor directory. Unexpected files: {sorted(extra)}')
+else:
+    # Studio embeds this same homepage, with portable media and a slot for its draft.
+    template = page('index.html', STYLE=css.replace(fern, embed(SRC / fern)),
+                    SCRIPT=scripts, DATA='@@DATA@@') + licenses
+    data['photos'] = {k: {**v, 'src': embed(SRC / v['src'])} for k, v in photos.items()}
+    studio = page('studio.html', STYLE=fonts + '<style>' + read('studio.css') + '</style>',
+                  SCRIPT=read('shared.js') + '\nconst template=' + encode(template) + '\n' + read('studio.js'),
+                  SEED=encode(data))
+    write_page('studio.html', studio)
 
-# ---------------------------------------------------------------- newsletter
-newsletter = (read('newsletter.html')
-              .replace('@@FONTS@@', style_block(fonts))
-              .replace('@@MARK@@', logo)
-              .replace('</title>', '</title>\n' + favicons, 1))
-(OUT / 'newsletter.html').write_text(newsletter + licenses, encoding='utf8')
-print('newsletter.html', (OUT / 'newsletter.html').stat().st_size)
-
-# ---------------------------------------------------------------- booking (free-scroll standalone)
-booking_css = css.replace('url(' + fern + ')', 'none')
-booking_js = "'use strict'\n" + read('services.js') + '\n' + read('booking-script.js')
-booking = (read('booking.html').replace('@@STYLE@@', booking_css)
-           .replace('@@DATA@@', encode({'copy': data['copy']})).replace('@@SCRIPT@@', booking_js))
-booking = booking.replace('@@MARK@@', logo)
-booking = booking.replace('</title>', '</title>\n' + favicons, 1)
-(OUT / 'booking.html').write_text(booking + licenses, encoding='utf8')
-print('booking.html', (OUT / 'booking.html').stat().st_size)
+for f in sorted(assets):
+    dest = OUT / 'src' / f
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(SRC / f, dest)
+write_page('index.html', index)
+write_page('newsletter.html', newsletter)
+write_page('booking.html', booking)

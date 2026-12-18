@@ -1,0 +1,33 @@
+{
+ "version": "4.14.1",
+ "passes": [
+  "aria-allowed-attr",
+  "aria-conditional-attr",
+  "aria-deprecated-role",
+  "aria-hidden-body",
+  "aria-prohibited-attr",
+  "aria-required-attr",
+  "aria-roles",
+  "aria-valid-attr-value",
+  "aria-valid-attr",
+  "button-name",
+  "bypass",
+  "color-contrast",
+  "document-title",
+  "duplicate-id-aria",
+  "form-field-multiple-labels",
+  "html-has-lang",
+  "html-lang-valid",
+  "image-alt",
+  "label",
+  "link-name",
+  "meta-viewport",
+  "nested-interactive",
+  "summary-name",
+  "target-size"
+ ],
+ "incomplete": [
+  "color-contrast"
+ ],
+ "issues": []
+}

@@ -1,0 +1,8 @@
+- paragraph: Edmonton, Alberta
+- heading "Makayla Moon" [level=1]:
+  - text: Makayla
+  - emphasis: Moon
+- paragraph: This site contains adult material. Please confirm you’re 18 or older and can legally view it where you live.
+- button "I’m 18+ · Enter"
+- button "Exit"
+- paragraph: 18+

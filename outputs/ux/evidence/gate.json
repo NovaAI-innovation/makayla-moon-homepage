@@ -1,0 +1,18 @@
+{
+ "version": "4.14.1",
+ "passes": [
+  "aria-hidden-body",
+  "button-name",
+  "document-title",
+  "html-has-lang",
+  "html-lang-valid",
+  "image-alt",
+  "meta-viewport",
+  "nested-interactive",
+  "target-size"
+ ],
+ "incomplete": [
+  "color-contrast"
+ ],
+ "issues": []
+}

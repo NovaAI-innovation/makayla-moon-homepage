@@ -1,0 +1,15 @@
+fff9ee 8b6229 5.17
+09140f f2d18a 12.75
+795823 f1ebdf 5.47
+444c46 f1ebdf 7.47
+929e92 12271f 5.64
+a5b7ad 12271f 7.47
+d0d2c8 09140f 12.28
+fff9ee 795823 6.2
+f2d18a 10221e 11.23
+390 p.address smallType f1d6a8 1f2b1f 10.48
+390 p.descriptor fff8ed 13221d 15.62
+390 a.onward smallType f1d6a8 091612 13.15
+1440 p.address smallType f1d6a8 16241f 11.43
+1440 p.descriptor fff8ed 172019 15.83
+1440 a.onward smallType f1d6a8 0f1911 12.78

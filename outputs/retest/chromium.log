@@ -1,0 +1,36 @@
+ENGINE chromium 145.0.7632.6
+PASS 390 844 reduced http header bottom / heading / first label [[64, 128, 163], [64, 128, 163], [64, 128, 163], [64, 128, 163], [64, 128, 163], [64, 128, 163], [64, 358, 290]]
+PASS 390 844 motion file header bottom / heading / first label [[64, 128, 163], [64, 128, 163], [64, 128, 163], [64, 128, 163], [64, 128, 163], [64, 128, 163], [64, 358, 290]]
+PASS 390 inline preview and privacy, Support on/off, opt-in shortcut, platform focus
+PASS 1440 900 reduced http header bottom / heading / first label [[101, 164, 202], [101, 164, 202], [101, 164, 202], [101, 164, 202], [101, 164, 202], [101, 164, 202], [101, 430, 386]]
+PASS 1440 900 motion file header bottom / heading / first label [[101, 164, 202], [101, 164, 202], [101, 164, 202], [101, 164, 202], [101, 164, 202], [101, 164, 202], [101, 430, 386]]
+PASS 1440 inline preview and privacy, Support on/off, opt-in shortcut, platform focus
+PASS widths 320–390 and 1440, spaces, phone format, synthetic values, autocomplete tokens, clearing
+PASS sample privacy, preview, closed, malformed, missing and retry config
+PASS mixed 200 sms double click suppressed, retry keys ['adult', 'version', 'sms']
+PASS mixed 502 sms double click suppressed, retry keys ['adult', 'version', 'sms']
+PASS mixed 200 email double click suppressed, retry keys ['adult', 'version', 'email']
+PASS mixed 502 email double click suppressed, retry keys ['adult', 'version', 'email']
+PASS email offline, limit, validation, malformed response, success, expired, confirm and stop
+PASS sms offline, limit, validation, malformed response, success, expired, confirm and stop
+PASS route 0 Coffee or cocktail · 30 min · $250 · Prepaid in full. review, receipt, reset
+PASS route 1 Meet & Greet · 1 hour · $500 · Edmonton dates require a 20% deposit. review, receipt, reset
+PASS route 2 Stay Awhile · 90 min · $800 · Edmonton dates require a 20% deposit. review, receipt, reset
+PASS route 3 The Ideal Rendezvous · 2 hours · $900 · Edmonton dates require a 20% deposit. review, receipt, reset
+PASS route 4 Call Me Baby · 3 hours · $1,400 · Edmonton dates require a 20% deposit. review, receipt, reset
+PASS route 5 The Sweet Spot · 4 hours · $1,800 · Edmonton dates require a 20% deposit. review, receipt, reset
+PASS route 6 The Real Deal · 6 hours · $2,700 · Edmonton dates require a 20% deposit. review, receipt, reset
+PASS route 7 Day Soirée · 8 hours · $3,600 · Edmonton dates require a 20% deposit. review, receipt, reset
+PASS route 8 Day to Remember · 14 hours · $4,400 · Edmonton dates require a 20% deposit. review, receipt, reset
+PASS route 9 Overnight · 14 hours · $4,400 · Edmonton dates require a 20% deposit. review, receipt, reset
+PASS route 10 Full Night & Day · 24 hours · $6,000 · Edmonton dates require a 20% deposit. review, receipt, reset
+PASS route 11 Weekend · 48 hours · $9,000 · Edmonton dates require a 20% deposit. review, receipt, reset
+PASS route 12 Three Days · 3 days · $11,000 · Edmonton dates require a 20% deposit. review, receipt, reset
+PASS route 13 Four Days · 4 days · $13,500 · Edmonton dates require a 20% deposit. review, receipt, reset
+PASS route 14 Phone or video call · 1 hour · $300 review, receipt, reset
+PASS route 15 Texting subscription · 30 days · $350 · For established clients only. review, receipt, reset
+PASS route 16 Travel inquiry · Quote required · International visits and travelling together are for established clients. review, receipt, reset
+PASS route 17 VIP inquiry · Quote required review, receipt, reset
+PASS route 18 Custom request · Quote required review, receipt, reset
+PASS invalid IDs, Remote link, changed service and Review
+PASS chromium no page errors

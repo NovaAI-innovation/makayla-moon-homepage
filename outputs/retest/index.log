@@ -1,0 +1,19 @@
+PASS gate renders
+PASS crest stamp present
+PASS entry kicker shows city
+PASS site revealed
+PASS 6 sections without Support in DOM
+PASS marker reads 06
+PASS masthead carries only menu + emblem
+PASS footer #letters link
+PASS no visitor link to Studio
+PASS one Moon Letters destination
+PASS menu shows six tiles
+PASS preview shows sample email
+PASS signup page linked
+PASS reset restores form
+PASS invalid email blocked
+PASS hash routed to letters
+PASS letters scrolled into view
+PASS no page errors
+18/18 checks passed

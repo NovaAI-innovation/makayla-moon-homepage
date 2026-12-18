@@ -1,0 +1,24 @@
+- main:
+  - paragraph: Makayla Moon
+  - heading "Moon Letters" [level=1]:
+    - text: Moon
+    - emphasis: Letters
+  - paragraph: A note from me when a new collection lands, with occasional news and offers.
+  - link "Return to the site":
+    - /url: index.html
+  - region "Stay in touch":
+    - paragraph: Local preview · Use sample details only. Nothing is stored or sent.
+    - heading "Stay in touch" [level=2]
+    - paragraph: Choose one or both. Confirm each subscription using the link we send. Links expire in 24 hours.
+    - checkbox "Email newsletter I agree to receive the Makayla Moon email newsletter with new collections, announcements and offers. I can unsubscribe by email link at any time."
+    - strong: Email newsletter
+    - text: I agree to receive the Makayla Moon email newsletter with new collections, announcements and offers. I can unsubscribe by email link at any time.
+    - checkbox "Text messages I agree to recurring promotional texts from Makayla Moon about collections, announcements and offers. Frequency varies. Message and data rates may apply. Reply STOP to unsubscribe."
+    - strong: Text messages
+    - text: I agree to recurring promotional texts from Makayla Moon about collections, announcements and offers. Frequency varies. Message and data rates may apply. Reply STOP to unsubscribe.
+    - checkbox "I’m 18 or older and I control the contact details I selected." [checked]
+    - text: I’m 18 or older and I control the contact details I selected.
+    - button "Preview signup"
+    - status: Select at least one way to receive updates.
+    - paragraph: Makayla Moon · Sample form
+    - group: Privacy & unsubscribing

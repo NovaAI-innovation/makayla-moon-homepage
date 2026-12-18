@@ -1,0 +1,27 @@
+same copy, restored backgrounds 4497122 slim 846007
+390 Plans scroll 0
+390 Contact scroll 322
+390 Review scroll 322
+390 Receipt scroll 114
+390 Plans scroll 0
+390 Contact scroll 322
+390 Review scroll 322
+390 Receipt scroll 114
+PASS 390 Plans identical 7a53ff79cd80fa5fe641b838d9c65cbdc567769f6b27ee47c62e41e458d03dee
+PASS 390 Contact identical 52195594af5aa106903b8261a1f10c3a4bd17871cbef2da93dca3c90907aa4dc
+PASS 390 Review identical c8506eda1e8027141257a69f8e48aab01548e2dcc1d6a7baafd7f577fe36770a
+PASS 390 Receipt identical 81a2eb838ce89d3e7ce2ad02db24506c527712dcd2c5f777ed1d951b3acabe35
+1440 Plans scroll 0
+1440 Contact scroll 324
+1440 Review scroll 324
+1440 Receipt scroll 57
+1440 Plans scroll 0
+1440 Contact scroll 324
+1440 Review scroll 324
+1440 Receipt scroll 57
+PASS 1440 Plans identical 79f3d38f97b5ced026782cfd2c4064ed645945fac28d4a09f73a56721f60d51d
+PASS 1440 Contact identical 8d52ddad93d97796080f629e4e76c2e7e8b26a1a48a37cc6d9dc3f571cf9adc4
+PASS 1440 Review identical 451f6f77b81be02de1a2b78cdf43ddb0304bdb83b8d9c3fd7ae1953e2dd6e931
+PASS 1440 Receipt identical 0cd2257350e66bcce00d1728285dba5d6b42d7764568d4cce207e4c32c3f2bcc
+Chromium Autofill.trigger {'fullName': 'Alex Example', 'mail': 'alex@example.invalid', 'phone': '17805550123'}
+PASS native synthetic autofill to Review

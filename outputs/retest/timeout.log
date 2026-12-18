@@ -1,0 +1,3 @@
+two pending attempts on local fixtures 2
+timeouts after 15.11 seconds
+PASS both stalled requests time out, no false success, retained inputs and retry

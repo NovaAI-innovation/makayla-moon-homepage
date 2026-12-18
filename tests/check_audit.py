@@ -83,8 +83,10 @@ def routes(browser, base):
     names = p.eval_on_selector_all('[data-choice]',"""els=>Object.fromEntries(els.map(e=>
         [e.dataset.choice,e.getAttribute('aria-label')||e.textContent]))""")
     assert set(names)==set(map(str,range(19)))
+    links = p.eval_on_selector_all('[data-choice]', 'els=>els.map(e=>[e.dataset.choice,e.href])')
+    assert len(links)==19 and all(url==base+'booking.html?service='+key for key,url in links)
     for i in range(19):
-        p.goto(base+'booking.html?service='+str(i))
+        p.goto(dict(links)[str(i)])
         assert p.input_value('#service')==str(i)
         assert p.is_visible('#places')==(i not in [14,15,17])
         assert p.is_visible('#when')==(i not in [15,17])
@@ -257,30 +259,82 @@ def signup(browser,base):
     p.close()
 
 
+def visitor_files(browser,base):
+    p=page(browser,390,844)
+    p.goto(base)
+    p.click('#enter')
+    p.click('.opener')
+    # Use the rendered menu, including its collection-derived cover choices.
+    images=p.evaluate("""async()=>{
+        const paths=new Set(Object.values(content.photos).map(photo=>photo.src))
+        for(const img of document.querySelectorAll('#overview .tile img'))
+            paths.add(img.getAttribute('src'))
+        const background=getComputedStyle(document.querySelector('#entry')).backgroundImage
+        if(!background.includes(new URL('src/media/fern.png',document.baseURI).href))
+            throw Error('Entry background missing: '+background)
+        paths.add('src/media/fern.png')
+        // Decode one full-resolution photograph at a time, as in the gallery.
+        for(const src of paths){
+            const img=new Image()
+            img.src=src
+            try{await img.decode()}catch(e){throw Error(src+': '+e)}
+            img.removeAttribute('src')
+        }
+        return [...paths]
+    }""")
+    expected={'index.html','newsletter.html','booking.html',*images}
+    actual={p.relative_to(DIST).as_posix() for p in DIST.rglob('*') if p.is_file()}
+    assert actual==expected,actual^expected
+    for path in ('studio.html','src/content.json'):
+        assert p.request.get(base+path).status==404
+    print('PASS',len(actual),'visitor files, all menu and gallery images, private paths excluded')
+    p.close()
+
+
 def homepage(browser,w,h,base):
     p=page(browser,w,h)
     file=(DIST/'index.html').as_uri()
-    for prefix in [file,base+'index.html']:
+    chapters=['#home','#platforms','#gallery','#services','#etiquette','#letters']
+    for prefix in [file,base]:
         p.goto(prefix)
+        initial=p.evaluate('history.length')
         p.click('#enter')
-        assert p.locator('main section').count()==6
-        assert not p.locator('#payments,a[href="#payments"]').count()
+        assert p.url==prefix+'#home' and p.evaluate('history.length')==initial
+        assert p.eval_on_selector_all('main>section',"els=>els.map(e=>'#'+e.id)")==chapters
         p.click('.opener')
-        assert not p.locator('#overview a[href="#payments"]').count()
+        assert p.eval_on_selector_all('#overview .tile','els=>els.map(e=>e.hash)')==chapters
+        assert p.eval_on_selector_all('.marker a.scroll','els=>els.map(e=>e.hash)')==chapters[2:]+['#home']
+        assert p.evaluate("""()=>[...document.querySelectorAll('a[href^="#"]')].every(a=>{
+            const section=document.querySelector(a.hash)
+            return section?.matches('main>section') &&
+                (!a.dataset.expand || section.querySelector('details#'+a.dataset.expand))
+        })""")
         p.keyboard.press('Escape')
+        p.click('.onward')
+        p.go_back()
+        expect(p.locator('#home')).to_be_focused()
+        assert p.url==prefix+'#home'
+        p.go_forward()
+        expect(p.locator('#platforms')).to_be_focused()
+        assert p.url==prefix+'#platforms'
+        expect(p.locator('#platforms')).to_be_in_viewport()
         p.click('#etiquette .scroll')
         expect(p.locator('#letters')).to_be_focused()
         assert '06' in p.inner_text('#letters .meter')
-        p.click('#letters [data-info="privacy"]')
+        p.click('#letters button[data-info="privacy"]')
         assert 'Nothing is sent or saved' in p.inner_text('#panel')
         p.click('#panel [data-close]')
+        assert not p.is_checked('#letterConsent') and p.url==prefix+'#letters'
         p.fill('#letterEmail',SAMPLES['mail'])
         p.check('#letterConsent')
-        p.click('#lettersForm button')
+        p.click('#lettersForm button.primary')
         assert 'Nothing was sent' in p.inner_text('#lettersResult')
         p.click('#lettersReset')
         assert p.input_value('#letterEmail')=='' and p.text_content('[data-mail]')==''
         fits(p)
+    p.goto(base+'index.html#booking')
+    p.click('#enter')
+    assert p.url==base+'index.html#home'
     p.goto(base+'index.html?rates=1')
     p.click('#enter')
     for key in ['platforms','services']:
@@ -288,23 +342,42 @@ def homepage(browser,w,h,base):
         expect(p.locator('#'+key)).to_be_focused()
         assert p.url.endswith('#'+key)
         fits(p)
+    print('PASS',w,'inline preview and privacy, chapter links, opt-in shortcut, platform focus')
+    p.close()
+
+
+def chapter_snap(browser,w,h,base):
+    p=page(browser,w,h,'no-preference')
+    root=p.locator('html')
     p.goto(base+'index.html')
-    # Recreate the template as Studio would after a link is added.
-    src=(DIST/'index.html').read_text(encoding='utf8').replace('"Support":""','"Support":"https://example.invalid/support"')
-    p.route('**/index.html',lambda r:r.fulfill(content_type='text/html',body=src))
-    p.reload()
+    expect(root).to_have_css('scroll-snap-type','none')
     p.click('#enter')
-    assert p.locator('main section').count()==7
-    p.click('#etiquette .scroll')
-    assert p.url.endswith('#payments')
-    assert p.get_attribute('#payments .intro a','href')=='https://example.invalid/support'
+    p.evaluate('document.fonts.ready')
+    expect(root).to_have_css('scroll-snap-type','y mandatory')
+    # A scroll ending just before the next chapter should settle at its top.
+    p.eval_on_selector('#platforms',"el=>scrollTo({top:scrollY+el.getBoundingClientRect().top-24,behavior:'instant'})")
+    p.wait_for_function("Math.abs(document.querySelector('#platforms').getBoundingClientRect().top)<2")
     p.click('.opener')
-    assert p.locator('#overview a[href="#payments"]').count()==1
-    print('PASS',w,'inline preview and privacy, Support on/off, opt-in shortcut, platform focus')
+    p.locator('#overview a[href="#services"]').press('Enter')
+    p.click('#service1 summary')
+    p.click('#service1 [data-expand="guide2"]')
+    expect(p.locator('#guide2')).to_have_js_property('open',True)
+    expect(p.locator('#guide2 summary')).to_be_in_viewport(ratio=1)
+    p.evaluate("scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'})")
+    expect(p.locator('#leave')).to_be_in_viewport(ratio=1)
+    p.emulate_media(reduced_motion='reduce')
+    expect(root).to_have_css('scroll-snap-type','none')
+    p.emulate_media(reduced_motion='no-preference')
+    p.set_viewport_size(dict(width=w,height=390))
+    expect(root).to_have_css('scroll-snap-type','none')
+    print('PASS',w,h,'chapter snapping, expanded detail and footer, reduced motion and short viewports')
     p.close()
 
 
 if __name__=='__main__':
+    if '--visitors' in sys.argv:
+        sys.argv.remove('--visitors')
+        DIST /= 'visitors'
     assert (DIST/'booking.html').stat().st_size < 900000
     server=ThreadingHTTPServer(('127.0.0.1',0),Handler)
     Thread(target=server.serve_forever,daemon=True).start()
@@ -315,10 +388,13 @@ if __name__=='__main__':
             for engine in sys.argv[1:] or ['chromium','firefox','webkit']:
                 browser=getattr(pw,engine).launch()
                 print('ENGINE',engine,browser.version)
+                if DIST.name=='visitors':
+                    visitor_files(browser,base)
                 for w,h in SIZES:
                     transitions(browser,w,h,base)
                     transitions(browser,w,h,DIST.as_uri()+'/',True)
                     homepage(browser,w,h,base)
+                    chapter_snap(browser,w,h,base)
                 inputs(browser,base)
                 signup(browser,base)
                 if engine=='chromium':
