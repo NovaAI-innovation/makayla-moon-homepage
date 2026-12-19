@@ -36,14 +36,14 @@ tests/
   check_audit.py           booking, navigation and signup regressions with local fixtures
   check_deep.py            interrupted entry, time zones and inquiry requirements
   shoot.py                 preview screenshots into preview/
-tools/patches/                                   retired newsletter migration (no-op)
-preview/                                         screenshots of the built site
+preview/                                         generated screenshots (gitignored)
+outputs/                                         generated audit artifacts (gitignored)
 plugins/                                         independent plugin metadata, outside the site build
 .github/workflows/pages.yml                      visitor build and Pages deployment
 .nojekyll                                        legacy Pages rollback support
 ```
 
-Each site page has one versioned template in `src/`. To generate all four pages for local use, run this command and open the results in `dist/`.
+Each site page has one versioned template in `src/`. Generate all four pages on demand with the command below and open the results in `dist/`. Built HTML, copied media and audit snapshots are temporary artifacts. Historical audit and design implementations are archived outside the active repository.
 
 ```sh
 python -I tools/build.py
@@ -51,7 +51,7 @@ python -I tools/build.py
 
 For a Pages release, run `python -I tools/build.py dist/visitors --visitors` with a fresh output folder. The build rejects extra files. All four pages and their `src/media/` subtree ship together. See [PLAN.md](PLAN.md) for the layout. If you replace a source WebP, run `python -m pip install Pillow`, then `python tools/thumbs.py` before rebuilding. Keep the originals and both sets of derivatives together in source control. The build copies only the tiles used by the current menu.
 
-Design references stay outside the visitor bundle. These include [the early crescent](src/media/crescent.png), the [gate](look/Lyra-gate.png), [mast](look/Lyra-mast.png), [Moonrise](look/Lyra-moonrise.png) and [header](look/Makayla-Moon-Header.png) studies, and the [concept](look/concepts/) and [Moonrise](look/moonrise/) renderers and proofs. The masthead uses the canonical crest and `look/silk-left.png` and `look/silk-right.png`.
+The masthead layers the canonical crest over a continuous mirrored ribbon of `look/silk-right.png`. The original vector, crest rendering tools and sibling crest references remain available for identity work.
 
 To regenerate the original Lyra relief from `look/Lyra.svg`:
 

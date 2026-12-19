@@ -62,29 +62,36 @@ footer .brand .insignia,#lightbox .brand .insignia{width:44px}
  [data-look=Lyra]{
   --mast-height:min(19.4vw,288px,34svh);
   --mast-crest:min(17vw,252px,30svh);
-  --silk-left-width:calc(50% - var(--mast-crest)*.17);
+  --silk-height:calc(min(7.55vw,116px,14svh) * .875);
  }
  [data-look=Lyra] #home{padding-top:calc(var(--mast-height) + 18px)}
- [data-look=Lyra] .mast:not(.scrolled) nav{position:relative;height:var(--mast-height);isolation:isolate}
+ [data-look=Lyra] .mast:not(.scrolled) nav{position:relative;height:var(--mast-height);isolation:isolate;overflow:clip}
  [data-look=Lyra] .mast:not(.scrolled) .mastSilk{
-  display:block;position:absolute;top:50%;z-index:-1;transform:translateY(-50%);
-  height:min(7.55vw,116px,14svh);pointer-events:none;
+  display:flex;position:absolute;top:50%;left:50%;z-index:-1;transform:translate(-50%,-50%);
+  width:max-content;height:var(--silk-height);gap:0;pointer-events:none;
+  filter:saturate(.75) brightness(.93) blur(clamp(.8px,.06vw,.95px)) drop-shadow(0 2px 5px #08100b66);
  }
- .mastSilkLeft{left:0;width:var(--silk-left-width)}
- .mastSilkRight{right:0;width:calc(50% - var(--mast-crest)*.41)}
- [data-look=Lyra] .mast:not(.scrolled) .emblem{grid-column:2}
- [data-look=Lyra] .mast:not(.scrolled) .insignia{width:var(--mast-crest);filter:drop-shadow(0 3px 4px #0009)}
+ /* Keep the adjoining fabric edges aligned while varying the drape. */
+ .mastSilk img{
+  width:auto;height:100%;flex:none;object-fit:contain;
+  transform:translateY(calc((var(--start) + var(--end)) * 50%))
+    matrix(1,calc((var(--end) - var(--start)) * 164 / 932),0,1,0,0) scaleX(var(--flip,1));
+ }
+ .mastSilk img + img{margin-inline-start:-1px}
+ .mastSilk img:nth-child(even){--flip:-1}
+ .mastSilk img:nth-child(1){--start:-.02;--end:.04}
+ .mastSilk img:nth-child(2){--start:.04;--end:.035}
+ .mastSilk img:nth-child(3){--start:.035;--end:.12}
+ .mastSilk img:nth-child(4){--start:.12;--end:0}
+ .mastSilk img:nth-child(5){--start:0;--end:.075}
+ .mastSilk img:nth-child(6){--start:.075;--end:-.03}
+ .mastSilk img:nth-child(7){--start:-.03;--end:.055}
+ .mastSilk img:nth-child(8){--start:.055;--end:0}
+ [data-look=Lyra] .mast:not(.scrolled) .emblem{grid-column:2;background:none}
+ [data-look=Lyra] .mast:not(.scrolled) .insignia{width:var(--mast-crest);filter:blur(.25px) drop-shadow(0 3px 6px #0309058c)}
  [data-look=Lyra] .mast:not(.scrolled) .opener{
-  position:absolute;top:50%;left:calc(var(--silk-left-width)*.172);transform:translate(-50%,-50%);
-  width:calc(var(--silk-left-width)*.152);justify-content:center;gap:clamp(6px,.8vw,15px);
-  border-radius:8px;color:var(--foil);background:none;isolation:isolate;
+  align-self:start;margin-top:calc((var(--bar) - 44px)/2);
  }
- [data-look=Lyra] .mast:not(.scrolled) .opener::before{
-  content:"";position:absolute;inset:50% 0 auto;transform:translateY(-50%);z-index:-1;
-  height:clamp(24px,2vw,40px);border:1px solid #bd9753;border-radius:inherit;
-  background:linear-gradient(#102117,#070e09);box-shadow:inset 0 1px 2px #f2d7995c,0 1px 3px #060b08;
- }
- [data-look=Lyra] .mast:not(.scrolled) .opener span{width:clamp(15px,1.45vw,30px)}
 }
 @media(max-width:760px){
  .insignia{width:50px}
@@ -117,6 +124,5 @@ footer .brand .insignia,#lightbox .brand .insignia{width:44px}
  [data-look=Lyra] .mast:not(.scrolled) nav{height:52px}
  [data-look=Lyra] .mast:not(.scrolled) .insignia{width:50px}
  [data-look=Lyra] .mast:not(.scrolled) .mastSilk{display:none}
- [data-look=Lyra] .mast:not(.scrolled) .opener{position:static;transform:none;width:auto}
- [data-look=Lyra] .mast:not(.scrolled) .opener:before{display:none}
+ [data-look=Lyra] .mast:not(.scrolled) .opener{align-self:center;margin-top:0}
 }

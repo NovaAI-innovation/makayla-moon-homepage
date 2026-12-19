@@ -1,4 +1,6 @@
 dist/
+outputs/
+preview/
 tools/__pycache__/
 tests/__pycache__/
 *.pyc

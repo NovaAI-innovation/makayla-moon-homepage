@@ -4,7 +4,8 @@ function homeMark(){
 }
 function masthead(){
  const menu=`<button class="opener" data-menu aria-label="Open site menu" aria-haspopup="dialog" aria-controls="overview"><span></span><b>Menu</b></button>`
- const silk=`<img class="mastSilk mastSilkLeft" width="1020" height="164" src="@@SILK_LEFT@@" alt="" aria-hidden="true"><img class="mastSilk mastSilkRight" width="932" height="164" src="@@SILK_RIGHT@@" alt="" aria-hidden="true">`
+ const silkPanel=`<img width="932" height="164" src="@@SILK_RIGHT@@" alt="">`
+ const silk=`<div class="mastSilk" aria-hidden="true">${silkPanel.repeat(8)}</div>`
  return `<header class="mast"><nav aria-label="Primary">${silk}${menu}${homeMark()}</nav></header>`
 }
 function identity(){

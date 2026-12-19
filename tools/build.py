@@ -83,7 +83,7 @@ fonts = '<style>' + site_css.split(':root', 1)[0] + '</style>'
 look_css = (LOOK / 'looks.css').read_text(encoding='utf8')
 css = '\n'.join([site_css, read('editorial.css'), look_css])
 identity = fill((LOOK / 'looks.js').read_text(encoding='utf8'),
-                SILK_LEFT=embed(LOOK / 'silk-left.png'), SILK_RIGHT=embed(LOOK / 'silk-right.png'))
+                SILK_RIGHT=embed(LOOK / 'silk-right.png'))
 scripts = '\n'.join([read('shared.js'), read('services.js'), identity, read('editorial.js'), read('site.js')])
 licenses = '<!--\n' + '\n'.join(line.rstrip() for f in ['OFL-cormorantgaramond.txt', 'OFL-inter.txt'] for line in read(f).splitlines()) + '\n-->'
 logo = embed(LOOK / 'Makayla-Moon-Canonical.png')
