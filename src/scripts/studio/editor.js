@@ -564,6 +564,42 @@ function signUi(note){
  $(sent?'#signcode':'#signemail').focus()
 }
 const signCall=(path,init)=>fetch(API_BASE+path,{...init,signal:AbortSignal.timeout(API_TIMEOUT)})
+
+// Check for magic link token on page load
+async function handleMagicLink(){
+ const url=new URL(window.location.href)
+ const tokenHash=url.searchParams.get('token_hash')
+ const legacyToken=url.searchParams.get('token')
+ const type=url.searchParams.get('type')
+ const token=tokenHash || (type==='email' ? legacyToken : null)
+
+ if(token && (tokenHash || type==='email')){
+  // Clean the URL
+  url.searchParams.delete('token_hash')
+  url.searchParams.delete('token')
+  url.searchParams.delete('type')
+  window.history.replaceState({},'',url.toString())
+
+  try{
+   const res=await signCall('/v1/studio/session',{
+    method:'POST',
+    headers:{'content-type':'application/json'},
+    body:JSON.stringify({email:'',magic_token:token})
+   })
+
+   const data=await res.json().catch(()=>({}))
+
+   if(res.ok && data.token){
+    changeSession({token:data.token,email:data.email},'Signed in as '+data.email)
+    return true
+   }
+  }catch(e){
+   console.error('Magic link exchange failed:',e)
+  }
+ }
+ return false
+}
+
 function signIn(){
  const go=$('#signgo');go.disabled=true
  const email=$('#signemail').value.trim()
@@ -579,7 +615,7 @@ function signIn(){
     :((data&&data.error&&data.error.message)||'Sign-in was refused.')
    return
   }
-  if(!signinStep){signinStep='code';signUi('A code was sent. Enter it to continue.');$('#signemail').value=email;return}
+  if(!signinStep){signinStep='code';signUi('A magic link was sent. Check your email and click the link, or enter the code below.');$('#signemail').value=email;return}
   if(typeof data.token!=='string'||!data.token.trim()){$('#signnote').textContent='No session received. Please try again.';return}
   signinStep='';$('#signinbox').close()
   changeSession({token:data.token,email:data.email||email},'Signed in as '+(data.email||email))
@@ -593,6 +629,24 @@ function signOut(){
  return signCall('/v1/studio/session',{method:'DELETE',headers:{authorization:'Bearer '+t}})
  .catch(()=>null)
 }
+function signUi(note){
+ const d=$('#signinbox'),sent=!!signinStep
+ d.innerHTML=`<div class="row spread"><h2>Sign in to Studio</h2><button id="closesign">Close ×</button></div>
+ <p>Use the email authorised for Studio. A magic link is sent to it. No password is stored.</p>
+ <p id="signnote" role="status"></p>
+ <form id="signform">
+ <label>Email<input id="signemail" type="email" required autocomplete="username" ${sent?'readonly':''}></label>
+ ${sent?'<label>One-time code (optional)<input id="signcode" inputmode="numeric" pattern="[0-9]{4,10}" maxlength="10" autocomplete="one-time-code"></label>':''}
+ <button class="gold" id="signgo">${sent?'Verify and open Studio':'Send the magic link'}</button></form>`
+ $('#signnote').textContent=note||''
+ d.onclose=()=>{if(!d.open)d.replaceChildren()}
+ d.oncancel=()=>{signinStep=''}
+ $('#closesign').onclick=()=>{signinStep='';d.close()}
+ $('#signform').onsubmit=async e=>{e.preventDefault();await signIn()}
+ if(!d.open)d.showModal()
+ $(sent?'#signcode':'#signemail').focus()
+}
 sessionLabel('Not signed in')
 syncSignin()
-openDraft()
+// Handle magic link before opening draft
+handleMagicLink().then(()=>openDraft())
