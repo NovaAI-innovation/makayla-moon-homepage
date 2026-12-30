@@ -28,8 +28,18 @@ jobs:
         with:
           python-version: '3.11'
       - uses: actions/configure-pages@v5
+      - name: Resolve approved public EmailJS identifiers
+        run: |
+          python - <<'PY' >> "$GITHUB_ENV"
+          import json, re
+          d = json.load(open('src/emailjs.public.json'))
+          ids = [d['service_id'], d['template_id'], d['public_key']]
+          if not all(re.fullmatch(r'[A-Za-z0-9_-]+', i) for i in ids):
+              raise SystemExit('invalid EmailJS public identifiers in src/emailjs.public.json')
+          print('EMAILJS_PUBLIC=' + ','.join(ids))
+          PY
       - name: Build visitor site
-        run: python -I tools/build.py dist/visitors --visitors
+        run: python -I tools/build.py dist/visitors --visitors --emailjs-public="$EMAILJS_PUBLIC"
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist/visitors
