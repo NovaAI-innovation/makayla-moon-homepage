@@ -553,7 +553,7 @@ function signUi(note){
  <p id="signnote" role="status"></p>
  <form id="signform">
  <label>Email<input id="signemail" type="email" required autocomplete="username" ${sent?'readonly':''}></label>
- ${sent?'<label>One-time code<input id="signcode" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="one-time-code"></label>':''}
+ ${sent?'<label>One-time code<input id="signcode" inputmode="numeric" pattern="[0-9]{4,10}" maxlength="10" required autocomplete="one-time-code"></label>':''}
  <button class="gold" id="signgo">${sent?'Verify and open Studio':'Send the code'}</button></form>`
  $('#signnote').textContent=note||''
  d.onclose=()=>{if(!d.open)d.replaceChildren()}
