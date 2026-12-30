@@ -10,6 +10,7 @@
 - Builds use `src/content.json` and `src/media/` for seed content. API-enabled builds read published Gallery, Links and Services data from the Worker. Studio retains local drafts and exports alongside the protected CMS.
 - This revision removes the optional Support outlet from the homepage, content model and Studio. Rates and deposit terms remain informational. Reconsidering payments requires a separate owner decision.
 - Chapter snapping uses native CSS on the homepage. Reduced-motion and short viewports use ordinary scrolling.
+- [ ] Final visual review, after functional work: identify and restore the missing component animations reported by the owner. Verify on desktop and mobile, including reduced-motion preferences.
 - GitHub Pages uses GitHub Actions. The published site includes Creator Studio at `studio.html`. The editor opens with public content or the draft already saved in that browser.
 - The Moon Letters chapter and standalone newsletter page are removed entirely, including legacy confirmation and opt-out links (D14). The homepage has five chapters.
 - The separate TypeScript Cloudflare Worker supports protected Studio CMS and public collection reads. Browser fixture tests passed for all three CMS collections, and migrations 004–008 passed a disposable PostgreSQL dry run. These results do not establish staged persistence or real OTP. Booking does not submit to the Worker; the booking database, inbox, automation, reminders and product metrics are outside the first release. Free plans are a strategy, not a capacity guarantee.
@@ -17,14 +18,18 @@
 
 ## Visitor release
 
-Release evidence and open checks are tracked in [Story 7.3](.a0proj/_bmad-output/implementation-artifacts/story-7.3.md). The gallery comparison has 20 exact matches and one unverified predecessor photo; a local count of 21 is not proof of parity. Staging must still verify owner sign-in, durable CMS publication and access denial, plus separately authorized EmailJS delivery.
+Local CMS checks (2026-12-30): `tests/check_services_cms.py` passed 60/60, including public Platforms links before and after republishing and removal. `tests/check_gallery_media.py` verified that a separate visitor sees no draft, can load the published WebP, and sees no cover after removal at 1440×900 and 390×844. Both use a local Worker with simulated identity and storage, not the deployed preview. Managed uploads remain unavailable.
+
+Release evidence and open checks are tracked in [Story 7.3](.a0proj/_bmad-output/implementation-artifacts/story-7.3.md). Predecessor photo parity is proven (2026-12-30): all 21 photos match makaylamoon.com by sha256 — 20 downloaded directly from the live site and `_RJF8323-Edit.webp` recovered byte-identical from the owner's live-site source repository `NovaAI-innovation/New-site-repo` (the live URL 404s for underscore paths). Staging must still verify owner sign-in, durable CMS publication and access denial, plus separately authorized EmailJS delivery.
 
 First-release checks (owner decision, 2026-12-27):
 
 - Compare the gallery with makaylamoon.com and verify all 21 distinct live photos open on desktop and mobile.
 - Confirm the booking form shows “replies typically sent within 24 hours” before submission on both layouts. This is typical guidance, not an SLA. Do not track direct email. Record both checks in the Story 7.3 parity report.
 
-Build from a clean checkout into a fresh directory with `python -I tools/build.py dist/visitors --visitors`. Verify it with `python -I tests/check_audit.py --visitors`. `tests/check_deep.py` fails at its spring-forward fixture on a Chromium whose time-zone data has no daylight-saving rule for America/Edmonton; that failure also occurs on the untouched baseline tree and is not a site regression. The [Pages workflow](.github/workflows/pages.yml) publishes the contents of that directory on pushes to `main`. The current build contains 19 files.
+Build from a clean checkout into a fresh directory with `python -I tools/build.py dist/visitors --visitors`. Verify it with `python -I tests/check_audit.py --visitors`. Record the Edmonton DST fixture as skipped when `tests/check_deep.py` detects truncated browser timezone data. The [Pages workflow](.github/workflows/pages.yml) publishes the contents of that directory on pushes to `main`.
+
+The [Pages preview at a509515](https://github.com/NovaAI-innovation/makayla-moon-homepage/actions/runs/52715941108) matched all 30 local files byte for byte. Pages returned 404 for `src/studio.html`, `src/content.json` and `src/emailjs.public.json`. This confirms preview delivery, not predecessor photo parity, live email submission or Studio API connectivity.
 
 ```text
 dist/visitors/                    # publish the contents at the site root
@@ -34,7 +39,7 @@ dist/visitors/                    # publish the contents at the site root
 └── src/
     └── media/
         ├── fern.png
-        ├── 00.webp–09.webp        # ten full-size photos
+        ├── 00.webp–20.webp        # 21 full-size photos
         └── tiles/
             └── 00, 01, 03, 05, 07.webp  # five menu tiles
 ```

@@ -84,6 +84,29 @@ def run_viewport(browser, base, width, height):
         page.get_by_role('button', name='Save draft', exact=True).click()
         expect(page.locator('#galleryCmsStatus')).to_contain_text('Draft saved')
         public_url = base + '/v1/media/' + REF
+        guest = browser.new_context(viewport={'width': width, 'height': height})
+        guest.route('**/*', lambda r: r.continue_() if r.request.url.startswith(base + '/') else r.abort())
+        visitor = guest.new_page()
+        visitor.on('pageerror', lambda e: errors.append(str(e)))
+        visitor.add_init_script("localStorage.setItem('ageVerified',JSON.stringify({at:Date.now()}))")
+
+        def verify_gallery(published):
+            visitor.goto(base + '/index.html')
+            visitor.wait_for_selector('#site:not([hidden])')
+            cover = visitor.locator('#gallery #cover')
+            if not published:
+                expect(cover).to_contain_text('No photographs are published yet')
+                expect(cover.locator('img')).to_have_count(0)
+                return
+            # The cover image is created only when the gallery approaches the viewport.
+            visitor.locator('#gallery').scroll_into_view_if_needed(timeout=5000)
+            image = cover.locator('img')
+            expect(image).to_have_attribute('alt', 'Fixture portrait')
+            expect(image).to_have_attribute('src', public_url)
+            image.scroll_into_view_if_needed(timeout=5000)
+            visitor.wait_for_function("document.querySelector('#cover img')?.naturalWidth === 16", timeout=5000)
+
+        verify_gallery(False)
         try:
             with urlopen(public_url, timeout=2):
                 raise AssertionError('Draft asset was accessible')
@@ -91,11 +114,14 @@ def run_viewport(browser, base, width, height):
             assert err.code == 404
         page.click('#galleryPublish')
         expect(page.locator('#galleryCmsStatus')).to_have_text('Publication confirmed.')
+        verify_gallery(True)
         with urlopen(public_url, timeout=2) as response:
             assert response.headers['content-type'] == 'image/webp' and response.read().startswith(b'RIFF')
         page.once('dialog', lambda dialog: dialog.accept())
         page.click('#galleryRemove')
         expect(page.locator('#galleryCmsStatus')).to_have_text('Removal confirmed.')
+        verify_gallery(False)
+        guest.close()
         try:
             with urlopen(public_url, timeout=2):
                 raise AssertionError('Removed asset was accessible')

@@ -267,6 +267,23 @@ def run():
             booking.close()
 
             # Exercise the other CMS tabs against the same Worker and fixture.
+            def verify_platform(expected):
+                for width, height in [(390, 844), (1440, 900)]:
+                    visitor.set_viewport_size(dict(width=width, height=height))
+                    visitor.goto(base + '/index.html', wait_until='load')
+                    visitor.wait_for_selector('#site:not([hidden])')
+                    links = visitor.locator('#platforms .linkRow a')
+                    if expected:
+                        expect(links).to_have_count(1)
+                        expect(links).to_contain_text(expected)
+                        expect(links).to_have_attribute('href', 'https://platform.fixture.invalid/profile')
+                    else:
+                        expect(links).to_have_count(0)
+                    check(f'Platforms {width}: {expected or "removed"}', True)
+
+            visitor = ctx.new_page()
+            visitor.on('pageerror', lambda e: errors.append(str(e)))
+            visitor.add_init_script("localStorage.setItem('ageVerified',JSON.stringify({at:Date.now()}))")
             for kind, field, original, updated in [
                 ('gallery', 'alt', 'Fixture portrait', 'Updated portrait'),
                 ('links', 'platform', 'Fixture platform', 'Updated platform'),
@@ -295,18 +312,27 @@ def run():
                 pg.locator('#' + kind + 'Publish').click()
                 expect(status_line).to_contain_text('Publication confirmed')
                 check(kind + ' publication reaches public API', api(public)[1][kind][0][field] == original)
+                if kind == 'links':
+                    verify_platform(original)
                 name.fill(updated)
                 form.locator('button[type=submit]').click()
                 expect(status_line).to_contain_text('Draft saved')
                 check(kind + ' edit does not leak', api(public)[1][kind][0][field] == original)
+                if kind == 'links':
+                    verify_platform(original)
                 pg.locator('#' + kind + 'Publish').click()
                 expect(status_line).to_contain_text('Publication confirmed')
                 check(kind + ' published edit reaches public API', api(public)[1][kind][0][field] == updated)
+                if kind == 'links':
+                    verify_platform(updated)
                 pg.once('dialog', lambda d: d.accept())
                 pg.locator('#' + kind + 'Remove').click()
                 expect(status_line).to_contain_text('Removal confirmed')
                 check(kind + ' removed from public API and Studio list',
                       api(public)[1][kind] == [] and item.locator('option').count() == 1)
+                if kind == 'links':
+                    verify_platform(None)
+            visitor.close()
 
             pg.set_viewport_size(dict(width=1440, height=900))
             pg.click('nav [data-tab=servicesCms]')

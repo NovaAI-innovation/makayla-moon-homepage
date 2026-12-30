@@ -1,0 +1,703 @@
+task:
+  id: TASK-001
+  prompt_type: actionable
+  mode: auto
+  objective: Fix the mobile chapter counter if the mismatch still reproduces.
+  context:
+  - 'Deferred work: Etiquette showed 04 / 05 at 390×844.'
+  - 'Makayla Moon: consult AGENTS.md, .a0proj/instructions/, and relevant planning-artifacts and implementation-artifacts
+    under .a0proj/_bmad-output/. Latest owner decisions supersede stale story text.'
+  scope:
+    include:
+    - Trace active-section detection in src/scripts/home/ and the final scroll position.
+    exclude:
+    - Changing section order or snap design.
+  constraints:
+  - Inspect current work first. Preserve verified behavior. Respect BMAD gates and path instructions. Stop at missing
+    approvals and report blockers.
+  - No Git/GitHub mutations, .github edits or deployment. Read-only Git requires GIT_OPTIONAL_LOCKS=0. No installs, external
+    sends, paid services or remote changes without explicit approval.
+  - Keep Pages static and Worker code in the separate authorized backend workspace. Use synthetic data and redact secrets
+    and personal information.
+  acceptance_criteria:
+  - Etiquette settles on 05 / 05 with no misleading next link.
+  - Scrolling back restores the previous chapter correctly.
+  verification:
+  - Reproduce before editing. Test all five chapters by scroll and anchor at 390×844 and 1440×900 with normal and reduced
+    motion.
+  - For UI changes inspect desktop and mobile layouts and keyboard access. Record pass, fail, skip and blocked results
+    separately. Stop and verify cleanup of temporary processes.
+  deliverables:
+  - Regression check and before/after evidence, or documented non-reproduction.
+  - Report evidence paths, changes if any, and remaining limitations.
+---
+task:
+  id: TASK-002
+  prompt_type: actionable
+  mode: auto
+  objective: Close outstanding browser and Edmonton daylight-saving coverage gaps.
+  context:
+  - 'Deferred work: Chromium had truncated zone data. The test preflight was already repaired.'
+  - 'Makayla Moon: consult AGENTS.md, .a0proj/instructions/, and relevant planning-artifacts and implementation-artifacts
+    under .a0proj/_bmad-output/. Latest owner decisions supersede stale story text.'
+  scope:
+    include:
+    - Run audit and deep checks with available Chromium, Firefox and WebKit builds. Include visitor output.
+    exclude:
+    - Weakening time checks or treating missing engines as passing.
+  constraints:
+  - Inspect current work first. Preserve verified behavior. Respect BMAD gates and path instructions. Stop at missing
+    approvals and report blockers.
+  - No Git/GitHub mutations, .github edits or deployment. Read-only Git requires GIT_OPTIONAL_LOCKS=0. No installs, external
+    sends, paid services or remote changes without explicit approval.
+  - Keep Pages static and Worker code in the separate authorized backend workspace. Use synthetic data and redact secrets
+    and personal information.
+  acceptance_criteria:
+  - Record results and skips per engine.
+  - On sound Edmonton data, 2027-03-14 01:15 and 03:15 are valid and 02:15 is rejected.
+  verification:
+  - Run tests/check_audit.py for normal and visitor builds and tests/check_deep.py. Inspect the timezone probe and skip
+    summaries.
+  - For UI changes inspect desktop and mobile layouts and keyboard access. Record pass, fail, skip and blocked results
+    separately. Stop and verify cleanup of temporary processes.
+  deliverables:
+  - Engine/version matrix, DST evidence and outstanding environment requirements.
+  - Report evidence paths, changes if any, and remaining limitations.
+---
+task:
+  id: TASK-003
+  prompt_type: actionable
+  mode: auto
+  objective: Prepare the canonical project context refresh for newsletter removal and stale setup notes.
+  context:
+  - 'Deferred work: D14 removed the newsletter. PLAN.md still describes the former DST failure.'
+  - 'Makayla Moon: consult AGENTS.md, .a0proj/instructions/, and relevant planning-artifacts and implementation-artifacts
+    under .a0proj/_bmad-output/. Latest owner decisions supersede stale story text.'
+  scope:
+    include:
+    - Compare current source, build outputs and test behavior with current guidance. Prepare a proposed correction for
+      .a0proj/knowledge/main/project-context.md.
+    exclude:
+    - Editing protected context without separate approval, creating a competing copy or changing historical baselines.
+  constraints:
+  - Inspect current work first. Preserve verified behavior. Respect BMAD gates and path instructions. Stop at missing
+    approvals and report blockers.
+  - No Git/GitHub mutations, .github edits or deployment. Read-only Git requires GIT_OPTIONAL_LOCKS=0. No installs, external
+    sends, paid services or remote changes without explicit approval.
+  - Keep Pages static and Worker code in the separate authorized backend workspace. Use synthetic data and redact secrets
+    and personal information.
+  acceptance_criteria:
+  - Current guidance identifies five chapters and three pages, not a newsletter route.
+  - Distinguish the DST skip from a failure and local backend evidence from deployment.
+  verification:
+  - Compare source paths and built manifests to guidance. Report stale references by file and line. Apply only through
+    the approved context workflow.
+  - For UI changes inspect desktop and mobile layouts and keyboard access. Record pass, fail, skip and blocked results
+    separately. Stop and verify cleanup of temporary processes.
+  deliverables:
+  - Reviewable correction list and, only if authorized, validated documentation updates.
+  - Report evidence paths, changes if any, and remaining limitations.
+---
+task:
+  id: TASK-004
+  prompt_type: actionable
+  mode: auto
+  objective: Replace raw Studio code-request errors with clear, safe messages.
+  context:
+  - 'Deferred work: the Worker exposed Signups not allowed for otp.'
+  - 'Makayla Moon: consult AGENTS.md, .a0proj/instructions/, and relevant planning-artifacts and implementation-artifacts
+    under .a0proj/_bmad-output/. Latest owner decisions supersede stale story text.'
+  scope:
+    include:
+    - Map provider refusal, throttling and temporary outages in the separate Worker. Verify Studio rendering.
+    exclude:
+    - Changing account eligibility or automatically creating users.
+  constraints:
+  - Inspect current work first. Preserve verified behavior. Respect BMAD gates and path instructions. Stop at missing
+    approvals and report blockers.
+  - No Git/GitHub mutations, .github edits or deployment. Read-only Git requires GIT_OPTIONAL_LOCKS=0. No installs, external
+    sends, paid services or remote changes without explicit approval.
+  - Keep Pages static and Worker code in the separate authorized backend workspace. Use synthetic data and redact secrets
+    and personal information.
+  acceptance_criteria:
+  - No provider internals or account-existence clues reach the browser.
+  - Recovery guidance is accessible and retry behavior respects throttling.
+  verification:
+  - Use local response fixtures for refusal, unknown address, throttling, network failure and success. Check rendered
+    messages and sanitized logs.
+  - For UI changes inspect desktop and mobile layouts and keyboard access. Record pass, fail, skip and blocked results
+    separately. Stop and verify cleanup of temporary processes.
+  deliverables:
+  - Worker error mapping, interface tests and message examples.
+  - Report evidence paths, changes if any, and remaining limitations.
+---
+task:
+  id: TASK-005
+  prompt_type: actionable
+  mode: auto
+  objective: Verify Studio operator sign-in, session cleanup and authenticated metrics access.
+  context:
+  - 'Story 3.1 and deferred work: wrong-code tests do not prove valid-code access. Requires an existing authorized Supabase
+    operator and approved inbox.'
+  - 'Makayla Moon: consult AGENTS.md, .a0proj/instructions/, and relevant planning-artifacts and implementation-artifacts
+    under .a0proj/_bmad-output/. Latest owner decisions supersede stale story text.'
+  scope:
+    include:
+    - Check team-address eligibility and sending limits. Exercise valid login, protected reads, expiry, logout and revocation
+      behavior.
+    exclude:
+    - Visitor verification, automatic signup or capturing real codes and tokens.
+  constraints:
+  - Inspect current work first. Preserve verified behavior. Respect BMAD gates and path instructions. Stop at missing
+    approvals and report blockers.
+  - No Git/GitHub mutations, .github edits or deployment. Read-only Git requires GIT_OPTIONAL_LOCKS=0. No installs, external
+    sends, paid services or remote changes without explicit approval.
+  - Keep Pages static and Worker code in the separate authorized backend workspace. Use synthetic data and redact secrets
+    and personal information.
+  acceptance_criteria:
+  - Valid operator access returns private metrics only during an authorized session.
+  - Logout and expiry clear private views. Document server revocation separately from UI cleanup.
+  - Without explicit inbox authorization leave real delivery blocked.
+  verification:
+  - Run check_studio.py and check_studio_session.py. Test delayed responses after logout. Have the operator complete
+    an approved real-code test privately.
+  - For UI changes inspect desktop and mobile layouts and keyboard access. Record pass, fail, skip and blocked results
+    separately. Stop and verify cleanup of temporary processes.
+  deliverables:
+  - Redacted session results separating fixtures, actual delivery, authorized API reads and untested paths.
+  - Report evidence paths, changes if any, and remaining limitations.
+---
+task:
+  id: TASK-006
+  prompt_type: actionable
+  mode: auto
+  objective: Restore verified TLS for the local Postgres pooler connection.
+  context:
+  - 'Deferred work: raw connections failed certificate verification. Worker HTTPS REST is unaffected.'
+  - 'Makayla Moon: consult AGENTS.md, .a0proj/instructions/, and relevant planning-artifacts and implementation-artifacts
+    under .a0proj/_bmad-output/. Latest owner decisions supersede stale story text.'
+  scope:
+    include:
+    - Confirm the actual certificate chain and hostname. Configure only the authorized local client with the provider-authenticated
+      CA if needed.
+    exclude:
+    - Disabling verification, broad system trust changes or modifying Worker transport.
+  constraints:
+  - Inspect current work first. Preserve verified behavior. Respect BMAD gates and path instructions. Stop at missing
+    approvals and report blockers.
+  - No Git/GitHub mutations, .github edits or deployment. Read-only Git requires GIT_OPTIONAL_LOCKS=0. No installs, external
+    sends, paid services or remote changes without explicit approval.
+  - Keep Pages static and Worker code in the separate authorized backend workspace. Use synthetic data and redact secrets
+    and personal information.
+  acceptance_criteria:
+  - An approved read-only connection succeeds with chain and hostname checks enabled.
+  - Untrusted certificates and mismatched hosts remain rejected.
+  verification:
+  - Use local negative fixtures and an authorized read-only SELECT 1. If the trusted CA or access is unavailable, record
+    the blocker.
+  - For UI changes inspect desktop and mobile layouts and keyboard access. Record pass, fail, skip and blocked results
+    separately. Stop and verify cleanup of temporary processes.
+  deliverables:
+  - Scoped client configuration guidance, rollback steps and sanitized verification results.
+  - Report evidence paths, changes if any, and remaining limitations.
+---
+task:
+  id: TASK-007
+  prompt_type: actionable
+  mode: auto
+  objective: Make every pending request reachable through Studio pagination.
+  context:
+  - 'Story 3.2: older pending records may be beyond the first page.'
+  - 'Makayla Moon: consult AGENTS.md, .a0proj/instructions/, and relevant planning-artifacts and implementation-artifacts
+    under .a0proj/_bmad-output/. Latest owner decisions supersede stale story text.'
+  scope:
+    include:
+    - Implement stable Worker pagination and accessible Studio navigation with a deterministic tie-breaker and retry.
+    exclude:
+    - Changing booking status or exposing private records publicly.
+  constraints:
+  - Inspect current work first. Preserve verified behavior. Respect BMAD gates and path instructions. Stop at missing
+    approvals and report blockers.
+  - No Git/GitHub mutations, .github edits or deployment. Read-only Git requires GIT_OPTIONAL_LOCKS=0. No installs, external
+    sends, paid services or remote changes without explicit approval.
+  - Keep Pages static and Worker code in the separate authorized backend workspace. Use synthetic data and redact secrets
+    and personal information.
+  acceptance_criteria:
+  - Older pending records remain reachable exactly once on a stable dataset.
+  - A later-page failure preserves prior results and permits retry without false empty states.
+  verification:
+  - Seed multiple local pages with tied timestamps and an old pending item. Traverse forward and back, fail page two,
+    retry and sign out.
+  - For UI changes inspect desktop and mobile layouts and keyboard access. Record pass, fail, skip and blocked results
+    separately. Stop and verify cleanup of temporary processes.
+  deliverables:
+  - API pagination contract, Studio controls and regression tests.
+  - Report evidence paths, changes if any, and remaining limitations.
+---
+task:
+  id: TASK-008
+  prompt_type: actionable
+  mode: auto
+  objective: Make Studio totals exact and clarify what each reporting period measures.
+  context:
+  - 'Story 3.3 and D3: requests received, awaiting response, confirmed, declined or cancelled, dismissed reminders and
+    live content counts.'
+  - 'Makayla Moon: consult AGENTS.md, .a0proj/instructions/, and relevant planning-artifacts and implementation-artifacts
+    under .a0proj/_bmad-output/. Latest owner decisions supersede stale story text.'
+  scope:
+    include:
+    - Use complete aggregation or pagination. Calculate rolling 30-day and all-time results in America/Edmonton. Reconcile
+      historical inventory with available data.
+    exclude:
+    - Inferring historical counts from current inventory or treating missing values as zero.
+  constraints:
+  - Inspect current work first. Preserve verified behavior. Respect BMAD gates and path instructions. Stop at missing
+    approvals and report blockers.
+  - No Git/GitHub mutations, .github edits or deployment. Read-only Git requires GIT_OPTIONAL_LOCKS=0. No installs, external
+    sends, paid services or remote changes without explicit approval.
+  - Keep Pages static and Worker code in the separate authorized backend workspace. Use synthetic data and redact secrets
+    and personal information.
+  acceptance_criteria:
+  - Totals match known data beyond the database row limit.
+  - Failures never appear as complete totals. Current inventory is labelled separately until historical semantics and
+    data are established.
+  verification:
+  - Compare to independent fixture counts above the row cap. Test partial failure, nulls, zero, both DST changes and
+    date boundaries. Obtain a decision if historical meaning is unresolved.
+  - For UI changes inspect desktop and mobile layouts and keyboard access. Record pass, fail, skip and blocked results
+    separately. Stop and verify cleanup of temporary processes.
+  deliverables:
+  - Tested aggregation, dashboard labels and six-metric definition sheet with any blocked period explicitly marked.
+  - Report evidence paths, changes if any, and remaining limitations.
+---
+task:
+  id: TASK-009
+  prompt_type: actionable
+  mode: auto
+  objective: Open an authorized booking request and show its current status.
+  context:
+  - Story 4.1. Reuse the Studio queue and approved session contract.
+  - 'Makayla Moon: consult AGENTS.md, .a0proj/instructions/, and relevant planning-artifacts and implementation-artifacts
+    under .a0proj/_bmad-output/. Latest owner decisions supersede stale story text.'
+  scope:
+    include:
+    - Connect request selection to a protected detail view. Refresh state before actions and handle missing records.
+    exclude:
+    - Adding new statuses or exposing private details in URLs.
+  constraints:
+  - Inspect current work first. Preserve verified behavior. Respect BMAD gates and path instructions. Stop at missing
+    approvals and report blockers.
+  - No Git/GitHub mutations, .github edits or deployment. Read-only Git requires GIT_OPTIONAL_LOCKS=0. No installs, external
+    sends, paid services or remote changes without explicit approval.
+  - Keep Pages static and Worker code in the separate authorized backend workspace. Use synthetic data and redact secrets
+    and personal information.
+  acceptance_criteria:
+  - Selected details match the correct record and persisted status.
+  - Stale responses cannot replace a newer selection or repopulate a signed-out view.
+  verification:
+  - Use two synthetic records, rapid selection changes, reload, deleted record, network loss and expired session.
+  - For UI changes inspect desktop and mobile layouts and keyboard access. Record pass, fail, skip and blocked results
+    separately. Stop and verify cleanup of temporary processes.
+  deliverables:
+  - Protected detail integration and state-transition tests.
+  - Report evidence paths, changes if any, and remaining limitations.
+---
+task:
+  id: TASK-010
+  prompt_type: actionable
+  mode: auto
+  objective: Support direct email for replies and alternative dates without tracking delivery.
+  context:
+  - Stories 4.2 and 4.4. D4 supersedes tracked proposals. D6 requires explicit reminder dismissal.
+  - 'Makayla Moon: consult AGENTS.md, .a0proj/instructions/, and relevant planning-artifacts and implementation-artifacts
+    under .a0proj/_bmad-output/. Latest owner decisions supersede stale story text.'
+  scope:
+    include:
+    - Open an editable draft in the default mail app addressed to the selected visitor. Provide a usable fallback if
+      the app cannot open.
+    exclude:
+    - Automatic sending, relay, tracked proposals, calendar scheduling or manual offer recording.
+  constraints:
+  - Inspect current work first. Preserve verified behavior. Respect BMAD gates and path instructions. Stop at missing
+    approvals and report blockers.
+  - No Git/GitHub mutations, .github edits or deployment. Read-only Git requires GIT_OPTIONAL_LOCKS=0. No installs, external
+    sends, paid services or remote changes without explicit approval.
+  - Keep Pages static and Worker code in the separate authorized backend workspace. Use synthetic data and redact secrets
+    and personal information.
+  acceptance_criteria:
+  - Draft recipient and editable text match the request.
+  - Opening or abandoning a draft never records delivery, changes status or dismisses reminders.
+  verification:
+  - Intercept the mail action locally with synthetic data. Check special characters, correct recipient, fallback and
+    unchanged persisted state.
+  - For UI changes inspect desktop and mobile layouts and keyboard access. Record pass, fail, skip and blocked results
+    separately. Stop and verify cleanup of temporary processes.
+  deliverables:
+  - Studio reply action, alternative-time template and non-mutation tests.
+  - Report evidence paths, changes if any, and remaining limitations.
+---
+task:
+  id: TASK-011
+  prompt_type: actionable
+  mode: auto
+  objective: Persist an authorized confirmation and make the outcome clear.
+  context:
+  - Story 4.3. Direct email is untracked and separate from confirmation.
+  - 'Makayla Moon: consult AGENTS.md, .a0proj/instructions/, and relevant planning-artifacts and implementation-artifacts
+    under .a0proj/_bmad-output/. Latest owner decisions supersede stale story text.'
+  scope:
+    include:
+    - Validate allowed transitions in the Worker and synchronize Studio and authorized visitor status views.
+    exclude:
+    - Automatic messaging, payments or assuming an email was sent.
+  constraints:
+  - Inspect current work first. Preserve verified behavior. Respect BMAD gates and path instructions. Stop at missing
+    approvals and report blockers.
+  - No Git/GitHub mutations, .github edits or deployment. Read-only Git requires GIT_OPTIONAL_LOCKS=0. No installs, external
+    sends, paid services or remote changes without explicit approval.
+  - Keep Pages static and Worker code in the separate authorized backend workspace. Use synthetic data and redact secrets
+    and personal information.
+  acceptance_criteria:
+  - Confirmation survives reload. Repeated clicks cannot duplicate effects.
+  - Conflicts and failures never display false success.
+  verification:
+  - Exercise valid confirmation, double-click, stale state, unauthorized session and failed write with isolated records.
+    Reopen both views.
+  - For UI changes inspect desktop and mobile layouts and keyboard access. Record pass, fail, skip and blocked results
+    separately. Stop and verify cleanup of temporary processes.
+  deliverables:
+  - Confirmation flow, transition tests and evidence of persisted state.
+  - Report evidence paths, changes if any, and remaining limitations.
+---
+task:
+  id: TASK-012
+  prompt_type: actionable
+  mode: auto
+  objective: Provide cancellation through the existing booking conversation.
+  context:
+  - Story 4.5. Check G7 token expiry and G17 cancellation terms before applying policy.
+  - 'Makayla Moon: consult AGENTS.md, .a0proj/instructions/, and relevant planning-artifacts and implementation-artifacts
+    under .a0proj/_bmad-output/. Latest owner decisions supersede stale story text.'
+  scope:
+    include:
+    - Implement authorized cancellation and clear success, conflict and failure feedback across relevant views.
+    exclude:
+    - Inventing deadlines, fees, token durations or cancellation terms.
+  constraints:
+  - Inspect current work first. Preserve verified behavior. Respect BMAD gates and path instructions. Stop at missing
+    approvals and report blockers.
+  - No Git/GitHub mutations, .github edits or deployment. Read-only Git requires GIT_OPTIONAL_LOCKS=0. No installs, external
+    sends, paid services or remote changes without explicit approval.
+  - Keep Pages static and Worker code in the separate authorized backend workspace. Use synthetic data and redact secrets
+    and personal information.
+  acceptance_criteria:
+  - Cancellation persists and repeated attempts have a safe outcome.
+  - Invalid or expired access cannot change a request. Unapproved policy-dependent behavior remains blocked.
+  verification:
+  - Use isolated fixtures for valid, repeated, expired, competing and failed actions. Reload visitor and Studio views.
+  - For UI changes inspect desktop and mobile layouts and keyboard access. Record pass, fail, skip and blocked results
+    separately. Stop and verify cleanup of temporary processes.
+  deliverables:
+  - Cancellation flow and tests, with unresolved policy choices listed separately.
+  - Report evidence paths, changes if any, and remaining limitations.
+---
+task:
+  id: TASK-013
+  prompt_type: actionable
+  mode: auto
+  objective: Schedule reminders only after Makayla marks a requested time unavailable.
+  context:
+  - Story 5.1 and FR20–21. Unseen or unanswered requests alone never trigger reminders.
+  - 'Makayla Moon: consult AGENTS.md, .a0proj/instructions/, and relevant planning-artifacts and implementation-artifacts
+    under .a0proj/_bmad-output/. Latest owner decisions supersede stale story text.'
+  scope:
+    include:
+    - Persist time-specific unavailability and calculate recurring four-hour reminders outside 00:00–07:00 America/Edmonton.
+    exclude:
+    - Inferring availability from silence, opening email or adding a calendar.
+  constraints:
+  - Inspect current work first. Preserve verified behavior. Respect BMAD gates and path instructions. Stop at missing
+    approvals and report blockers.
+  - No Git/GitHub mutations, .github edits or deployment. Read-only Git requires GIT_OPTIONAL_LOCKS=0. No installs, external
+    sends, paid services or remote changes without explicit approval.
+  - Keep Pages static and Worker code in the separate authorized backend workspace. Use synthetic data and redact secrets
+    and personal information.
+  acceptance_criteria:
+  - Only eligible unavailable times generate reminders.
+  - No delivery occurs during quiet hours or twice for the same due event.
+  verification:
+  - Use a fake clock for unseen, pending, unavailable and terminal requests, midnight, 07:00, both DST transitions and
+    repeated scheduler runs. Flag unspecified resumption rules.
+  - For UI changes inspect desktop and mobile layouts and keyboard access. Record pass, fail, skip and blocked results
+    separately. Stop and verify cleanup of temporary processes.
+  deliverables:
+  - Eligibility and scheduler logic, timing table and automated tests.
+  - Report evidence paths, changes if any, and remaining limitations.
+---
+task:
+  id: TASK-014
+  prompt_type: actionable
+  mode: auto
+  objective: Deliver and dismiss time-specific reminders consistently across devices.
+  context:
+  - Story 5.2 and D6. Use the Worker, ntfy and a Studio fallback list.
+  - 'Makayla Moon: consult AGENTS.md, .a0proj/instructions/, and relevant planning-artifacts and implementation-artifacts
+    under .a0proj/_bmad-output/. Latest owner decisions supersede stale story text.'
+  scope:
+    include:
+    - Wire server-side notification delivery, authorized explicit dismissal and synchronized Studio state.
+    exclude:
+    - Browser publishing, private booking details in pushes or automatic dismissal on email use.
+  constraints:
+  - Inspect current work first. Preserve verified behavior. Respect BMAD gates and path instructions. Stop at missing
+    approvals and report blockers.
+  - No Git/GitHub mutations, .github edits or deployment. Read-only Git requires GIT_OPTIONAL_LOCKS=0. No installs, external
+    sends, paid services or remote changes without explicit approval.
+  - Keep Pages static and Worker code in the separate authorized backend workspace. Use synthetic data and redact secrets
+    and personal information.
+  acceptance_criteria:
+  - Dismissal stops future reminders for that time on both clients without changing booking status.
+  - Failed delivery remains visible in Studio and retry does not duplicate dismissal.
+  verification:
+  - Use a local ntfy stub and two sessions. Simulate missed push, repeated dismissal, invalid action, refresh and the
+    next scheduled run.
+  - For UI changes inspect desktop and mobile layouts and keyboard access. Record pass, fail, skip and blocked results
+    separately. Stop and verify cleanup of temporary processes.
+  deliverables:
+  - Notification adapter, fallback list, dismissal handler and two-client tests.
+  - Report evidence paths, changes if any, and remaining limitations.
+---
+task:
+  id: TASK-015
+  prompt_type: actionable
+  mode: auto
+  objective: Manage gallery items privately and verify published visibility.
+  context:
+  - Story 6.1. Preserve the approved 21-photo baseline and use isolated test media.
+  - 'Makayla Moon: consult AGENTS.md, .a0proj/instructions/, and relevant planning-artifacts and implementation-artifacts
+    under .a0proj/_bmad-output/. Latest owner decisions supersede stale story text.'
+  scope:
+    include:
+    - Connect authorized add, edit and remove actions to storage and published collections. Handle upload failures and
+      cache refresh.
+    exclude:
+    - Deleting original assets or publishing drafts to the real site.
+  constraints:
+  - Inspect current work first. Preserve verified behavior. Respect BMAD gates and path instructions. Stop at missing
+    approvals and report blockers.
+  - No Git/GitHub mutations, .github edits or deployment. Read-only Git requires GIT_OPTIONAL_LOCKS=0. No installs, external
+    sends, paid services or remote changes without explicit approval.
+  - Keep Pages static and Worker code in the separate authorized backend workspace. Use synthetic data and redact secrets
+    and personal information.
+  acceptance_criteria:
+  - Only published items appear after age confirmation.
+  - Failed uploads do not create broken items. A removed fixture disappears after refresh.
+  verification:
+  - Use a disposable collection. Test invalid media, failed save, public refresh, fallback and unauthorized changes.
+    Check image decoding and alt text.
+  - For UI changes inspect desktop and mobile layouts and keyboard access. Record pass, fail, skip and blocked results
+    separately. Stop and verify cleanup of temporary processes.
+  deliverables:
+  - Gallery management integration, media tests and public visibility evidence.
+  - Report evidence paths, changes if any, and remaining limitations.
+---
+task:
+  id: TASK-016
+  prompt_type: actionable
+  mode: auto
+  objective: Manage public platform links without silently losing edits.
+  context:
+  - Story 6.2. Link fields are platform, username, URL and description.
+  - 'Makayla Moon: consult AGENTS.md, .a0proj/instructions/, and relevant planning-artifacts and implementation-artifacts
+    under .a0proj/_bmad-output/. Latest owner decisions supersede stale story text.'
+  scope:
+    include:
+    - Validate writes, connect add/edit/remove controls and verify public refresh and recovery.
+    exclude:
+    - Changing real destinations or treating a failed publication as successful.
+  constraints:
+  - Inspect current work first. Preserve verified behavior. Respect BMAD gates and path instructions. Stop at missing
+    approvals and report blockers.
+  - No Git/GitHub mutations, .github edits or deployment. Read-only Git requires GIT_OPTIONAL_LOCKS=0. No installs, external
+    sends, paid services or remote changes without explicit approval.
+  - Keep Pages static and Worker code in the separate authorized backend workspace. Use synthetic data and redact secrets
+    and personal information.
+  acceptance_criteria:
+  - Valid edits persist and render correctly. Unsafe URLs are rejected.
+  - Failed saves retain editable input and do not replace published content.
+  verification:
+  - Use synthetic links for successful changes, invalid schemes, stale cache, denied access and failed writes. Check
+    the public page after reload.
+  - For UI changes inspect desktop and mobile layouts and keyboard access. Record pass, fail, skip and blocked results
+    separately. Stop and verify cleanup of temporary processes.
+  deliverables:
+  - Link editor integration and validation and publication tests.
+  - Report evidence paths, changes if any, and remaining limitations.
+---
+task:
+  id: TASK-017
+  prompt_type: actionable
+  mode: auto
+  objective: Manage services without breaking booking links or existing requests.
+  context:
+  - Story 6.3. Preserve service IDs 0–18 and existing booking references.
+  - 'Makayla Moon: consult AGENTS.md, .a0proj/instructions/, and relevant planning-artifacts and implementation-artifacts
+    under .a0proj/_bmad-output/. Latest owner decisions supersede stale story text.'
+  scope:
+    include:
+    - Validate service name, price, description and details. Connect authorized edits to public cards and booking selection.
+    exclude:
+    - Renumbering IDs, silently repurposing existing IDs or introducing payments.
+  constraints:
+  - Inspect current work first. Preserve verified behavior. Respect BMAD gates and path instructions. Stop at missing
+    approvals and report blockers.
+  - No Git/GitHub mutations, .github edits or deployment. Read-only Git requires GIT_OPTIONAL_LOCKS=0. No installs, external
+    sends, paid services or remote changes without explicit approval.
+  - Keep Pages static and Worker code in the separate authorized backend workspace. Use synthetic data and redact secrets
+    and personal information.
+  acceptance_criteria:
+  - Published edits appear consistently in both views.
+  - Removal cannot silently redirect an existing selection to another service.
+  verification:
+  - Exercise create, edit, reorder and removal on fixtures. Follow all 19 legacy deep links and verify historical request
+    references and failed saves.
+  - For UI changes inspect desktop and mobile layouts and keyboard access. Record pass, fail, skip and blocked results
+    separately. Stop and verify cleanup of temporary processes.
+  deliverables:
+  - Service editor, reference safeguards and booking regression results.
+  - Report evidence paths, changes if any, and remaining limitations.
+---
+task:
+  id: TASK-018
+  prompt_type: actionable
+  mode: auto
+  objective: Verify that public builds contain no private data and protected operations enforce authorization.
+  context:
+  - Story 7.2. Static artifact checks alone cannot establish API enforcement.
+  - 'Makayla Moon: consult AGENTS.md, .a0proj/instructions/, and relevant planning-artifacts and implementation-artifacts
+    under .a0proj/_bmad-output/. Latest owner decisions supersede stale story text.'
+  scope:
+    include:
+    - Inspect normal and visitor builds. Test expected authorization contracts using isolated local Worker fixtures.
+    exclude:
+    - Production probing, real private records or broadening public access.
+  constraints:
+  - Inspect current work first. Preserve verified behavior. Respect BMAD gates and path instructions. Stop at missing
+    approvals and report blockers.
+  - No Git/GitHub mutations, .github edits or deployment. Read-only Git requires GIT_OPTIONAL_LOCKS=0. No installs, external
+    sends, paid services or remote changes without explicit approval.
+  - Keep Pages static and Worker code in the separate authorized backend workspace. Use synthetic data and redact secrets
+    and personal information.
+  acceptance_criteria:
+  - No credentials, drafts, private metrics or booking data appear in either build.
+  - Missing, expired and non-operator sessions cannot read or change protected records.
+  verification:
+  - Run tests/check_artifact.py with negative controls. Compare local denied requests with an authorized fixture and
+    verify unchanged state after denials.
+  - For UI changes inspect desktop and mobile layouts and keyboard access. Record pass, fail, skip and blocked results
+    separately. Stop and verify cleanup of temporary processes.
+  deliverables:
+  - Redacted artifact manifest and endpoint authorization matrix, separating static from runtime evidence.
+  - Report evidence paths, changes if any, and remaining limitations.
+---
+task:
+  id: TASK-019
+  prompt_type: actionable
+  mode: auto
+  objective: Verify all retained sections and complete visitor and operator journeys.
+  context:
+  - Story 7.3. Compare .a0proj/knowledge/live-site-parity-baseline.md and site-section-baseline.md against current owner
+    decisions.
+  - 'Makayla Moon: consult AGENTS.md, .a0proj/instructions/, and relevant planning-artifacts and implementation-artifacts
+    under .a0proj/_bmad-output/. Latest owner decisions supersede stale story text.'
+  scope:
+    include:
+    - Check home, platforms, gallery, services, etiquette, booking and Studio. Include 21 distinct gallery photos and
+      the pre-submit wording “replies typically sent within 24 hours”.
+    exclude:
+    - Restoring the newsletter, treating typical timing as a guarantee or declaring mocked paths live.
+  constraints:
+  - Inspect current work first. Preserve verified behavior. Respect BMAD gates and path instructions. Stop at missing
+    approvals and report blockers.
+  - No Git/GitHub mutations, .github edits or deployment. Read-only Git requires GIT_OPTIONAL_LOCKS=0. No installs, external
+    sends, paid services or remote changes without explicit approval.
+  - Keep Pages static and Worker code in the separate authorized backend workspace. Use synthetic data and redact secrets
+    and personal information.
+  acceptance_criteria:
+  - Each baseline item has evidence, approved exception, defect or blocker.
+  - Check age persistence, service selection, submission, owner actions, reminders and CMS visibility end to end.
+  verification:
+  - Build both outputs. Inspect desktop and phone screenshots, keyboard access, reduced motion, anchors and all service
+    IDs. Trace isolated requests across sessions and identify missing integrations.
+  - For UI changes inspect desktop and mobile layouts and keyboard access. Record pass, fail, skip and blocked results
+    separately. Stop and verify cleanup of temporary processes.
+  deliverables:
+  - Section-by-section matrix, redacted screenshots, journey results and outstanding defects.
+  - Report evidence paths, changes if any, and remaining limitations.
+---
+task:
+  id: TASK-020
+  prompt_type: actionable
+  mode: auto
+  objective: Prepare a post-MVP visitor email verification handoff without enabling it.
+  context:
+  - Story 2.2 is deferred by D15. Studio operator OTP is separate.
+  - 'Makayla Moon: consult AGENTS.md, .a0proj/instructions/, and relevant planning-artifacts and implementation-artifacts
+    under .a0proj/_bmad-output/. Latest owner decisions supersede stale story text.'
+  scope:
+    include:
+    - Document prerequisites, expiry and resend behavior, abuse controls, deliverability and future acceptance tests.
+    exclude:
+    - Implementing visitor OTP now, buying a domain or changing first-release submission.
+  constraints:
+  - Inspect current work first. Preserve verified behavior. Respect BMAD gates and path instructions. Stop at missing
+    approvals and report blockers.
+  - No Git/GitHub mutations, .github edits or deployment. Read-only Git requires GIT_OPTIONAL_LOCKS=0. No installs, external
+    sends, paid services or remote changes without explicit approval.
+  - Keep Pages static and Worker code in the separate authorized backend workspace. Use synthetic data and redact secrets
+    and personal information.
+  acceptance_criteria:
+  - The MVP accepts a stated email without proof of ownership.
+  - Future activation requires renewed approval and verified delivery capability.
+  verification:
+  - Review FR9–FR11 against current booking behavior. Specify valid, expired, reused and throttled code tests for a future
+    approved release.
+  - For UI changes inspect desktop and mobile layouts and keyboard access. Record pass, fail, skip and blocked results
+    separately. Stop and verify cleanup of temporary processes.
+  deliverables:
+  - Deferred story brief with activation conditions and test plan only.
+  - Report evidence paths, changes if any, and remaining limitations.
+---
+task:
+  id: TASK-021
+  prompt_type: actionable
+  mode: auto
+  objective: Reconcile audit findings, story status and owner decisions without overstating completion.
+  context:
+  - Deferred-work log, sprint tracker, PRD, epics and owner amendments may reflect different dates.
+  - 'Makayla Moon: consult AGENTS.md, .a0proj/instructions/, and relevant planning-artifacts and implementation-artifacts
+    under .a0proj/_bmad-output/. Latest owner decisions supersede stale story text.'
+  scope:
+    include:
+    - Map findings to evidence and stories. Recheck FR1–FR39, D4, D6, D14, D15 and unresolved staging, latency, token
+      expiry, retention and cancellation questions.
+    exclude:
+    - Inventing missing audit findings, changing approved scope or marking stories done from checkboxes alone.
+  constraints:
+  - Inspect current work first. Preserve verified behavior. Respect BMAD gates and path instructions. Stop at missing
+    approvals and report blockers.
+  - No Git/GitHub mutations, .github edits or deployment. Read-only Git requires GIT_OPTIONAL_LOCKS=0. No installs, external
+    sends, paid services or remote changes without explicit approval.
+  - Keep Pages static and Worker code in the separate authorized backend workspace. Use synthetic data and redact secrets
+    and personal information.
+  acceptance_criteria:
+  - Every available finding has a source, status, next action and verification requirement.
+  - Separate audit defects from planned features, deferrals, superseded text and missing evidence.
+  verification:
+  - Compare all 24 stories with current artifacts. Check for missing or duplicated FR IDs and stale tracked-proposal
+    language. Identify missing original audit material explicitly.
+  - For UI changes inspect desktop and mobile layouts and keyboard access. Record pass, fail, skip and blocked results
+    separately. Stop and verify cleanup of temporary processes.
+  deliverables:
+  - Traceability register, proposed corrections and owner decision list.
+  - Report evidence paths, changes if any, and remaining limitations.
