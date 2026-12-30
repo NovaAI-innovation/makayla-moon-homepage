@@ -29,3 +29,10 @@
 #sendFeedback:empty{display:none}
 #sendFeedback:not(:empty){padding:12px 14px;border-left:2px solid var(--gold);overflow-wrap:anywhere}
 #sendFeedback:focus{outline:2px solid var(--gold);outline-offset:3px}
+
+/* Focus shimmer restored 2026-12-30 from the predecessor's form inputs.
+   Reduced motion receives the outline only, no glow animation. */
+@media(prefers-reduced-motion:no-preference){
+ .bookingPage :is(input,select,textarea):focus{animation:inputGlow 1.8s ease-out forwards}
+}
+@keyframes inputGlow{0%{box-shadow:0 0 0 0 #f2d28f4d,0 10px 26px #00000038}100%{box-shadow:0 0 0 4px #f2d28f14,0 10px 26px #00000038,inset 0 1px 2px #ffffff26}}
