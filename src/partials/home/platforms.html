@@ -1,0 +1,4 @@
+ <section id="platforms" class="forest stage" tabindex="-1"><div class="platformPic">${picture('platforms')}</div>
+ <div class="directory reveal"><p class="kicker">Platforms</p><h2>Find me <em>online</em></h2>
+ ${platformRows().map(([ic,title,links])=>`<div class="linkRow"><h3>${icon(ic,21)}${title}</h3><div>${links.map(n=>external(n)).join('')}</div></div>`).join('')}
+ </div>${marker('platforms')}</section>

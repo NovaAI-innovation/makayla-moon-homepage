@@ -1,4 +1,4 @@
-"""Functional check of the built index.html: gate, sections, nav, letters form."""
+"""Functional check of the built index.html: gate, retained sections and navigation."""
 import sys
 from pathlib import Path
 
@@ -18,6 +18,9 @@ def check(name, cond):
 with sync_playwright() as p:
     b = p.chromium.launch()
     pg = b.new_page(viewport=dict(width=1440, height=900))
+    # Story 1.2 / D1: a stored confirmation skips the gate. These checks
+    # exercise the gate itself, so start every navigation unconfirmed.
+    pg.add_init_script("try{localStorage.removeItem('ageVerified')}catch(e){}")
     pg.on('pageerror', lambda e: errors.append('pageerror: %s' % e))
     pg.on('console', lambda m: errors.append('console.%s: %s' % (m.type, m.text)) if m.type == 'error' else None)
     pg.goto(page_path.as_uri())
@@ -27,41 +30,25 @@ with sync_playwright() as p:
     check('crest stamp present', pg.locator('.stamp .insignia').count() == 1)
     check('entry kicker shows city', 'Edmonton' in pg.text_content('#entry .kicker'))
     pg.click('#enter')
-    pg.wait_for_selector('#letters')
+    pg.wait_for_selector('#etiquette')
     check('site revealed', pg.is_visible('#home'))
 
-    check('6 homepage chapters', pg.eval_on_selector_all('main>section', 'els=>els.length') == 6)
-    check('marker reads 06', '06' in pg.text_content('.marker .meter'))
+    check('5 homepage chapters', pg.eval_on_selector_all('main>section', 'els=>els.length') == 5)
+    check('marker reads 05', '05' in pg.text_content('.marker .meter'))
     check('masthead carries only menu + emblem', pg.locator('header .request').count() == 0 and pg.locator('header .opener').count() == 1)
-    check('footer #letters link', pg.locator('footer a[href="#letters"]').count() == 1)
     check('no visitor link to Studio', pg.locator('a[href="studio.html"]').count() == 0)
     pg.click('header.mast .opener')
     pg.wait_for_selector('#overview[open]')
-    check('one Moon Letters destination', pg.locator('#overview a[href="#letters"][aria-label="Moon Letters"]').count() == 1)
-    check('menu shows six tiles', pg.locator('#overview .tile').count() == 6 and pg.text_content('#overview .controls span').strip().endswith('/ 06'))
+    check('menu shows five tiles', pg.locator('#overview .tile').count() == 5 and pg.text_content('#overview .controls span').strip().endswith('/ 05'))
     pg.keyboard.press('Escape')
 
-    # letters form round trip
-    pg.fill('#letterEmail', 'guest@example.com')
-    pg.check('#letterConsent')
-    pg.click('#lettersForm button.primary')
-    pg.wait_for_selector('#lettersResult:not([hidden])')
-    check('preview shows sample email', 'guest@example.com' in pg.text_content('#lettersResult'))
-    check('signup page linked', pg.locator('#letters a[href="newsletter.html"]').count() == 1)
-    pg.click('#lettersReset')
-    check('reset restores form', pg.is_visible('#lettersForm'))
-
-    # consent gating
-    pg.fill('#letterEmail', 'bad-email')
-    pg.click('#lettersForm button.primary')
-    check('invalid email blocked', pg.is_hidden('#lettersResult') or pg.is_visible('#lettersForm'))
-
-    # hashing/routing to letters
-    pg.click('footer a[href="#letters"]')
-    pg.wait_for_timeout(400)
-    check('hash routed to letters', pg.url.endswith('#letters'))
-    top = pg.evaluate("document.getElementById('letters').getBoundingClientRect().top")
-    check('letters scrolled into view', abs(top) < inner_height if (inner_height := 900) else False)
+    check('exact retained chapter order', pg.eval_on_selector_all('main>section', 'els=>els.map(e=>e.id)') == ['home','platforms','gallery','services','etiquette'])
+    check('newsletter UI and links absent', pg.locator('#letters,#lettersForm,a[href*="newsletter"],a[href$="#letters"]').count() == 0)
+    pg.goto('about:blank')
+    pg.goto(page_path.as_uri()+'#letters')
+    pg.click('#enter')
+    check('retired fragment resolves to home', pg.url.endswith('#home'))
+    check('retired fragment focuses the home chapter', pg.evaluate("document.activeElement&&document.activeElement.id")=='home')
 
     check('no page errors', not errors)
     for e in errors[:8]:

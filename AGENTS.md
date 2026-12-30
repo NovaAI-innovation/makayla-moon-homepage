@@ -8,7 +8,7 @@
 - Deliver usable, integrated work through the normal project entry points. Preserve canonical sources, dependencies and compatibility with existing callers. Remove superseded implementations when authorised.
 - Validate the affected functionality, responsive presentation and accessibility using applicable project checks. Inspect real output, including desktop and mobile renders for visual changes. Record failed or unperformed checks and their impact.
 - Finish revisions and retesting within the approved scope. Report any outstanding blocker, unresolved owner decision or verification gap clearly. Distinguish local, tested, committed, published and live-verified states.
-- Keep project context accurate and concise. Update the plan and relevant persistent records when verified changes affect them. Protect private drafts, metrics and credentials.
+- Keep project context accurate and concise. Update the plan and relevant persistent records when verified changes affect them. Protect private drafts and credentials.
 
 ## Operational workflow
 
@@ -29,22 +29,23 @@ An incomplete task remains open until acceptance criteria are satisfied or a spe
 ## Project conventions
 
 - Use [PLAN.md](PLAN.md) as the project plan and [README.md](README.md) for build and verification commands.
-- Keep the page templates in `src/` as the only versioned copies. Run `python -I tools/build.py` for local output in `dist/`. The Pages workflow publishes all four pages, including Creator Studio at `studio.html`.
+- Keep the page templates in `src/` as the only versioned copies. Run `python -I tools/build.py` for local output in `dist/`. The Pages workflow publishes all three pages, including Creator Studio at `studio.html`.
 - Treat built HTML, copied media, and screenshots as temporary generated artifacts. Keep superseded audit and design implementations outside the active repository. Search and index the canonical source paths, using generated output only for verification.
-- Treat `src/content.json` and its referenced media as the published content source. Creator Studio keeps drafts and metrics in the browser. Keep backups and metrics exports private. Bring approved Studio edits back into the source files before rebuilding.
-- Preserve the approved masthead, photo crop and relative visitor asset paths. Keep existing section anchors and booking service IDs stable. Verify changes on desktop and mobile, including reduced motion for navigation changes.
-- Booking and inline Moon Letters use sample data. The standalone newsletter only enables live signup when its same-origin API supplies valid configuration. Keep payment features out of scope unless the owner approves a new plan.
+- Treat `src/content.json` and its referenced media as the published content source. Creator Studio keeps drafts in the browser. Keep backups private. Bring approved Studio edits back into the source files before rebuilding.
+- Preserve owner-approved masthead variant A (no silk ribbon), crest dimensions, photo crop and relative visitor asset paths. Keep existing section anchors and booking service IDs stable. Verify changes on desktop and mobile, including reduced motion for navigation changes.
+- Booking uses sample data; nothing is sent. Keep payment features out of scope unless the owner approves a new plan.
+- The newsletter is removed entirely, including `newsletter.html` and legacy confirmation and opt-out links (owner decision D14, 2026-12-26). Do not add a subscription flow or restore the route without a new owner decision.
+- The planned booking and Studio backend is a separate TypeScript Cloudflare Workers + Supabase repository (owner decisions D11/D12, 2026-12-26). Nothing is implemented or deployed; free plans are a strategy, not a capacity guarantee. Numeric performance targets are deferred until after delivery (D13).
 
 | Area | Canonical paths |
 | --- | --- |
 | Editable introductions, links, page images and collections | `src/content.json`, `src/media/` |
-| Service IDs, rates and terms | `src/services.js` |
-| Homepage and chapter navigation | `src/index.html`, `src/site.js`, `src/site.css` |
-| Gallery and photo-derived colour | `src/editorial.js`, `src/editorial.css`, `src/shared.js` |
+| Service IDs, rates and terms | `src/scripts/shared/services.js` |
+| Homepage and chapter navigation | `src/pages/index.html`, `src/partials/home/`, `src/scripts/home/`, `src/styles/base.css`, `src/styles/home.css` |
+| Gallery and photo-derived colour | `src/scripts/home/gallery.js`, `src/scripts/shared/content.js`, `src/styles/editorial.css` |
 | Masthead, hero and approved crest | `look/looks.js`, `look/looks.css`, `look/Makayla-Moon-Canonical.png`, `look/silk-left.png`, `look/silk-right.png` |
-| Booking preview | `src/booking.html`, `src/booking-script.js` |
-| Standalone Moon Letters | `src/newsletter.html` |
-| Creator Studio | `src/studio.html`, `src/studio.js`, `src/studio.css` |
+| Booking preview | `src/pages/booking.html`, `src/scripts/booking/request.js`, `src/styles/booking.css` |
+| Creator Studio | `src/pages/studio.html`, `src/scripts/studio/editor.js`, `src/styles/studio.css` |
 | Builds, publishing, photo derivatives and checks | `tools/build.py`, `.github/workflows/pages.yml`, `tools/thumbs.py`, `tests/` |
 
 When a source photo changes, update `src/media/tiles/` and `src/media/thumbs/` with `tools/thumbs.py` before rebuilding.

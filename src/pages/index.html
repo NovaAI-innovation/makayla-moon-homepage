@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
+@@META@@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
 <title>Makayla Moon · Moonrise</title>
 <style>@@STYLE@@</style>
@@ -20,6 +20,25 @@
 <script>
 // The buttons can be used while the rest of the document is still arriving.
 let openSite, waitingForSite
+const AGE_KEY='ageVerified', AGE_MS=30*864e5
+let sessionVerified=false
+function ageConfirmed(){
+ if(sessionVerified)return true
+ try{
+  const rec=JSON.parse(localStorage.getItem(AGE_KEY))
+  if(!rec||typeof rec.at!=='number')return false
+  const age=Date.now()-rec.at
+  return age>=0&&age<AGE_MS
+ }catch(e){return false}
+}
+function rememberAge(){
+ sessionVerified=true
+ try{localStorage.setItem(AGE_KEY,JSON.stringify({at:Date.now()}))}catch(e){}
+}
+function forgetAge(){
+ sessionVerified=false
+ try{localStorage.removeItem(AGE_KEY)}catch(e){}
+}
 function enterSite(){
  const button=document.getElementById('enter')
  if(openSite){openSite();return}
@@ -30,6 +49,7 @@ function enterSite(){
 }
 function dismissGate(exit){
  waitingForSite=false
+ if(exit)forgetAge()
  const gate=document.getElementById('entry')
  const button=document.getElementById('enter')
  button.disabled=false

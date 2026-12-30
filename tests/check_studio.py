@@ -1,4 +1,4 @@
-"""Studio check: loads, tabs render, export produces a working letters-inclusive site."""
+"""Studio check: loads, tabs render, export produces a working five-chapter portable site."""
 import sys
 from pathlib import Path
 
@@ -25,8 +25,15 @@ with sync_playwright() as p:
 
     check('studio loads, draft open', 'draft' in pg.text_content('#state').lower() or 'memory' in pg.text_content('#state').lower())
     tabs = pg.eval_on_selector_all('nav [data-tab]', 'els=>els.map(e=>e.dataset.tab)')
-    check('five tabs', tabs == ['metrics', 'sets', 'library', 'pages', 'backup'])
-    check('metrics opens first', 'Audience overview' in pg.text_content('#workspace'))
+    check('seven tabs', tabs == ['galleryCms', 'linksCms', 'servicesCms', 'sets', 'library', 'pages', 'backup'])
+    check('published gallery opens first', pg.get_attribute("nav [data-tab=galleryCms]", "aria-pressed") == "true")
+    check('no Inbox or Metrics tab or metrics view', pg.locator('nav [data-tab=inbox], nav [data-tab=metrics], #reading, #livedata, #inboxdata, .kpis, .chart, .readings').count() == 0 and 'Metrics' not in pg.inner_text('nav') and 'Inbox' not in pg.inner_text('nav'))
+    pg.click('[data-tab=galleryCms]')
+    check('Gallery CMS requires sign-in', 'Sign in to manage the gallery' in pg.text_content('#workspace'))
+    pg.click('[data-tab=linksCms]')
+    check('Links CMS requires sign-in', 'Sign in to manage public links' in pg.text_content('#workspace'))
+    pg.click('[data-tab=servicesCms]')
+    check('Services CMS requires sign-in', 'Sign in to manage services' in pg.text_content('#workspace'))
 
     # The sandbox keeps the draft open while Studio opens sibling pages.
     pg.click('#preview')
@@ -35,8 +42,7 @@ with sync_playwright() as p:
     frame.locator('.onward').click()
     expect(frame.locator('#platforms')).to_be_focused()
     frame.locator('#service3 summary').click()
-    for selector, destination in [('[data-choice="15"]', 'booking.html?service=15'),
-                                  ('#letters a[href="newsletter.html"]', 'newsletter.html')]:
+    for selector, destination in [('[data-choice="15"]', 'booking.html?service=15')]:
         with pg.context.expect_page(timeout=5000) as popup:
             frame.locator(selector).click()
         child = popup.value
@@ -46,38 +52,16 @@ with sync_playwright() as p:
     check('preview leaves Studio in place', pg.url == page_path.as_uri() and pg.is_visible('#live'))
     pg.click('#close')
 
-    # metrics dashboard: sample data, chart, add reading, persistence in IndexedDB
-    check('five KPI cards', pg.locator('.card').count() == 5)
-    check('chart plots every sample reading', pg.locator('.chart circle').count() == 12)
-    check('sample rows are labelled', pg.locator('.sampleTag').count() == 12)
-    pg.click('button[data-act="series"][data-id="visits"]')
-    check('trend switches series', 'Site visits' in pg.get_attribute('.chart', 'aria-label'))
-    pg.click('button[data-act="addReading"]')
-    pg.wait_for_selector('#reading[open]')
-    check('blank reading starts empty, not prefilled from samples', pg.input_value('#reading input[name=email]') == '')
-    pg.fill('#reading input[name=date]', '2026-12-15')
-    pg.fill('#reading input[name=email]', '460')
-    pg.fill('#reading input[name=sms]', '101')
-    pg.fill('#reading input[name=visits]', '1200')
-    pg.fill('#reading input[name=inquiries]', '10')
-    pg.click('#reading button[type=submit]')
-    pg.wait_for_timeout(300)
-    check('first real reading replaces samples', pg.locator('.readings tbody tr').count() == 1 and pg.locator('.sampleTag').count() == 0)
-    pg.reload()
-    expect(pg.locator('#state')).not_to_contain_text('Opening')
-    pg.wait_for_timeout(250)
-    check('readings survive reload', pg.locator('.readings tbody tr').count() == 1 and '460' in pg.text_content('.card b'))
-    with pg.expect_download() as csv:
-        pg.click('button[data-act="csv"]')
-    check('CSV export downloads', csv.value.suggested_filename.endswith('.csv'))
-
     for tab, marker in [('sets', 'Collections'), ('library', 'Photo details'), ('pages', 'Page text'), ('backup', 'Backups')]:
         pg.click(f'nav [data-tab="{tab}"]')
         pg.wait_for_timeout(120)
         check('tab %s renders %s' % (tab, marker), marker in pg.text_content('#workspace'))
 
     pg.click('nav [data-tab="backup"]')
-    check('backup copy mentions in-page newsletter', 'included in the page itself' in pg.text_content('#workspace'))
+    check('backup copy no longer mentions metrics', 'metric' not in pg.text_content('#workspace').lower())
+    stores = pg.evaluate("new Promise(r=>{const q=indexedDB.open('makayla-moon-studio-1');q.onsuccess=()=>{r(Array.from(q.result.objectStoreNames).sort());q.result.close()};q.onerror=()=>r(['error'])})")
+    check('new database creates no metrics store', stores == ['drafts'])
+    check('backup copy explains portable export', 'booking.html' in pg.text_content('#workspace') and 'Moon Letters' not in pg.text_content('#workspace'))
 
     # Simulate the schema of an existing browser draft and its equivalent backup.
     pg.evaluate("""async () => {
@@ -104,6 +88,7 @@ with sync_playwright() as p:
         legacy.links.Support='https://example.invalid/retired'
         legacy.slots.booking='pff'
         legacy.palettes.booking='rose'
+        legacy.readings=[{date:'2026-12-14',email:452}]
         const transfer=new DataTransfer()
         transfer.items.add(new File([JSON.stringify(legacy)],'legacy.json',{type:'application/json'}))
         const input=document.querySelector('#restore')
@@ -112,6 +97,46 @@ with sync_playwright() as p:
     }""")
     expect(pg.locator('#notice')).to_have_text('Backup restored.')
     check('old backup keeps its photo and drops retired fields', pg.evaluate('Object.hasOwn(draft.photos,"pff") && !Object.hasOwn(draft.links,"Support") && !Object.hasOwn(draft.slots,"booking") && !Object.hasOwn(draft.palettes,"booking")'))
+    check('old backup readings key is ignored', pg.evaluate("!Object.hasOwn(draft,'readings')"))
+
+    # An existing browser database keeps its retired metrics store and readings untouched.
+    legacy = b.new_page(viewport=dict(width=1440, height=900))
+    legacy.on('pageerror', lambda e: errors.append('legacy pageerror: %s' % e))
+    legacy.goto(page_path.as_uri())
+    expect(legacy.locator('#state')).not_to_contain_text('Opening')
+    # Rebuild what an earlier Studio left behind: version 2 with a metrics store and readings.
+    legacy.evaluate("""async () => {
+        const name='makayla-moon-studio-1'
+        if(db)db.close()
+        await new Promise((resolve,reject)=>{const del=indexedDB.deleteDatabase(name);del.onsuccess=resolve;del.onerror=()=>reject(del.error)})
+        const made=await new Promise((resolve,reject)=>{
+            const open=indexedDB.open(name,2)
+            open.onupgradeneeded=()=>{const s=open.result;s.createObjectStore('drafts');s.createObjectStore('metrics')}
+            open.onsuccess=()=>resolve(open.result);open.onerror=()=>reject(open.error)
+        })
+        await new Promise((resolve,reject)=>{const tx=made.transaction(['drafts','metrics'],'readwrite');tx.objectStore('drafts').put(structuredClone(draft),'draft');tx.objectStore('metrics').put([{date:'2026-12-14',email:452}],'readings');tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})
+        made.close()
+    }""")
+    # Count later transactions on the metrics store: Studio must open none.
+    legacy.add_init_script("""window.metricTransactions=0
+        const originalTransaction=IDBDatabase.prototype.transaction
+        IDBDatabase.prototype.transaction=function(names,mode){const list=Array.isArray(names)?names:[names];if(list.includes('metrics'))window.metricTransactions++;return originalTransaction.call(this,names,mode)}""")
+    legacy.reload()
+    expect(legacy.locator('#state')).not_to_contain_text('Opening')
+    check('existing database opens on the gallery tab with no metrics view', legacy.get_attribute('nav [data-tab=galleryCms]', 'aria-pressed') == 'true' and legacy.locator('.kpis,.chart,.readings').count() == 0)
+    check('existing metrics store is not opened', legacy.evaluate('window.metricTransactions') == 0)
+    kept = legacy.evaluate("""async () => {
+        const made=await new Promise((resolve,reject)=>{const open=indexedDB.open('makayla-moon-studio-1');open.onsuccess=()=>resolve(open.result);open.onerror=()=>reject(open.error)})
+        const names=Array.from(made.objectStoreNames).sort().join(','),version=made.version
+        const stored=await new Promise((resolve,reject)=>{const get=made.transaction('metrics').objectStore('metrics').get('readings');get.onsuccess=()=>resolve(get.result);get.onerror=()=>reject(get.error)})
+        made.close()
+        return JSON.stringify({names,version,stored})
+    }""")
+    expected_kept = '{"names":"drafts,metrics","version":2,"stored":[{"date":"2026-12-14","email":452}]}'
+    check('existing metrics store and readings are kept unchanged', kept == expected_kept)
+    if kept != expected_kept:
+        print('  legacy database result:', kept[:200])
+    legacy.close()
 
     # Export via the download
     with pg.expect_download() as dl:
@@ -119,20 +144,21 @@ with sync_playwright() as p:
     dl.value.save_as(str(export_path))
     check('export downloaded', export_path.exists() and export_path.stat().st_size > 1000000)
 
-    # Load the export standalone and run the letters round trip on it
+    # Load the portable export without hosted media dependencies.
     ex = b.new_page(viewport=dict(width=1440, height=900))
     ex.on('pageerror', lambda e: errors.append('export pageerror: %s' % e))
     ex.goto(export_path.as_uri())
     ex.evaluate('document.fonts.ready')
     ex.click('#enter')
-    ex.wait_for_selector('#letters')
-    check('export: six chapters and no retired link', ex.eval_on_selector_all('main>section', 'els=>els.length') == 6 and ex.locator('a[href="https://example.invalid/retired"]').count() == 0)
-    check('export: marker 06', '06' in ex.text_content('.marker .meter'))
-    ex.fill('#letterEmail', 'export-check@example.com')
-    ex.check('#letterConsent')
-    ex.click('#lettersForm button.primary')
-    ex.wait_for_selector('#lettersResult:not([hidden])')
-    check('export: letters form works', 'export-check@example.com' in ex.text_content('#lettersResult'))
+    ex.wait_for_selector('#etiquette')
+    check('export: exact five chapters and no retired link', ex.eval_on_selector_all('main>section', 'els=>els.map(e=>e.id)') == ['home','platforms','gallery','services','etiquette'] and ex.locator('a[href="https://example.invalid/retired"]').count() == 0)
+    check('export: marker 05', '05' in ex.text_content('.marker .meter'))
+    check('export: newsletter absent', ex.locator('#letters,#lettersForm,a[href*="newsletter"],a[href$="#letters"]').count() == 0)
+    ex.click('.opener')
+    ex.wait_for_selector('#overview[open]')
+    check('export: five menu destinations', ex.locator('#overview .tile').count() == 5)
+    ex.keyboard.press('Escape')
+    check('export: embedded photographs', ex.eval_on_selector_all('main img', "els=>els.length>0&&els.every(e=>(e.getAttribute('src')||e.dataset.original||'').startsWith('data:image/'))"))
     check('export: standalone homepage has no Studio link', ex.locator('a[href="studio.html"]').count() == 0 and dl.value.suggested_filename == 'index.html')
     ex.close()
 

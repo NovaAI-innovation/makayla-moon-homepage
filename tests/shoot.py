@@ -11,7 +11,6 @@ out.mkdir(exist_ok=True)
 
 shots = [
     ('index.html', 'home', [(1440, 900), (390, 844)], '#home'),
-    ('index.html', 'letters', [(1440, 900)], '#letters'),
 ]
 with sync_playwright() as p:
     b = p.chromium.launch()
@@ -35,22 +34,17 @@ with sync_playwright() as p:
         pg.evaluate('document.fonts.ready')
         pg.screenshot(path=str(out / ('booking-' + label + '.png')))
         pg.close()
-    # studio page (no gate) — opens on the metrics dashboard
+    # studio page (no gate) — opens on the Published gallery CMS tab
     pg = b.new_page(viewport=dict(width=1440, height=900))
     pg.goto((build / 'studio.html').as_uri())
-    pg.wait_for_selector('#workspace .card')
+    pg.wait_for_selector('#galleryCmsBox')
+    assert pg.eval_on_selector_all('nav [data-tab]', 'els=>els.map(e=>e.dataset.tab)') == ['galleryCms', 'linksCms', 'servicesCms', 'sets', 'library', 'pages', 'backup']
+    assert pg.locator('nav [data-tab=inbox], nav [data-tab=metrics], #reading, .kpis, .chart, .readings').count() == 0
     pg.wait_for_timeout(600)
-    pg.screenshot(path=str(out / 'studio-metrics.png'))
+    pg.screenshot(path=str(out / 'studio-gallery-cms.png'))
     pg.click('nav [data-tab="pages"]')
     pg.wait_for_timeout(300)
     pg.screenshot(path=str(out / 'studio-pages.png'))
-    pg.close()
-    # newsletter page
-    pg = b.new_page(viewport=dict(width=1440, height=900))
-    pg.goto((build / 'newsletter.html').as_uri())
-    pg.evaluate('document.fonts.ready')
-    pg.wait_for_timeout(600)
-    pg.screenshot(path=str(out / 'newsletter-desktop.png'))
     pg.close()
     b.close()
 print('screenshots in', out)

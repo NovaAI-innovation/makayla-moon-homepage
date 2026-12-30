@@ -21,10 +21,13 @@ const services=[
  {id:18,group:'custom',name:'Custom request'}
 ]
 const serviceById=id=>services.find(s=>String(s.id)===String(id))
-const optionName=s=>[s.name,s.duration].filter(Boolean).join(' · ')
-const priceText=s=>s.price==null?'Quote required':'$'+s.price.toLocaleString('en-CA')
-const serviceNote=s=>s.note||(s.group==='local'||s.group==='stay'?'Edmonton dates require a 20% deposit.':'')
-const serviceSummary=s=>[optionName(s),priceText(s),serviceNote(s)].filter(Boolean).join(' · ')
+// The published collection can arrive after load and may omit an id referenced by
+// static markup, so every formatter tolerates a missing service instead of throwing:
+// a thrown error would abort the whole repaint and strand every other section.
+const optionName=s=>s?[s.name,s.duration].filter(Boolean).join(' · '):''
+const priceText=s=>!s?'':s.price==null?'Quote required':'$'+s.price.toLocaleString('en-CA')
+const serviceNote=s=>!s?'':s.note||(s.group==='local'||s.group==='stay'?'Edmonton dates require a 20% deposit.':'')
+const serviceSummary=s=>s?[optionName(s),priceText(s),serviceNote(s)].filter(Boolean).join(' · '):''
 
 const deposits='Coffee and cocktail consultations are prepaid in full. Other local Edmonton dates require a 20% deposit. A hotel incall may require an additional deposit of $89–120 by day or $180–250 at night. I may waive it for established clients.'
 const flights='Domestic fly-in dates require a 50% deposit. International trips are prepaid and include an additional $1,500 for travel and expenses. International visits and travelling together are for established clients.'
@@ -38,4 +41,28 @@ function serviceTerms(s){
   case 'travel': return [driving,flights,cancellations]
   default: return [deposits,flights,cancellations]
  }
+}
+
+// Services keep the published 0-18 service_id contract; ordering is explicit, never array position.
+function applyServices(list){
+ if(!Array.isArray(list))return false
+ const groups=['local','stay','remote','travel','vip','custom']
+ const next=list.map((s,i)=>{
+  if(!s||typeof s!=='object')return null
+  const id=Number(s.service_id)
+  if(!Number.isInteger(id)||id<0)return null
+  const group=String(s.group||'')
+  if(!groups.includes(group))return null
+  const name=String(s.name||'').trim()
+  if(!name)return null
+  // Architecture contract: services.price is an integer in MINOR units, null when quote-only.
+  const minor=s.price
+  const price=minor!=null&&Number.isInteger(Number(minor))?Number(minor)/100:undefined
+  return{id:id,group:group,name:name,duration:s.duration?String(s.duration):undefined,
+   price:Number.isFinite(price)?price:undefined,note:s.note?String(s.note):undefined,
+   location:s.location!==false,timing:s.timing!==false,order:Number.isFinite(Number(s.order))?Number(s.order):i}
+ }).filter(Boolean).sort((a,b)=>a.order-b.order||a.id-b.id)
+ if(list.length&&!next.length)return false
+ services.splice(0,services.length,...next)
+ return true
 }

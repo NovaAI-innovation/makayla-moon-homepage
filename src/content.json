@@ -103,6 +103,83 @@
       "caption": "In the studio",
       "x": 50,
       "y": 25
+    },
+    "p10": {
+      "src": "media/10.webp",
+      "alt": "Standing at the kitchen counter in black",
+      "caption": "At the counter",
+      "x": 50,
+      "y": 20
+    },
+    "p11": {
+      "src": "media/11.webp",
+      "alt": "Looking over one shoulder in the kitchen",
+      "caption": "A backward glance",
+      "x": 50,
+      "y": 20
+    },
+    "p12": {
+      "src": "media/12.webp",
+      "alt": "Wide portrait kneeling on the white island",
+      "caption": "On the island",
+      "x": 50,
+      "y": 20
+    },
+    "p13": {
+      "src": "media/13.webp",
+      "alt": "Resting against the counter beside the cooktop",
+      "caption": "A moment of rest",
+      "x": 50,
+      "y": 20
+    },
+    "p14": {
+      "src": "media/14.webp",
+      "alt": "Seated on the kitchen island with one knee raised",
+      "caption": "Kitchen lights",
+      "x": 50,
+      "y": 20
+    },
+    "p15": {
+      "src": "media/15.webp",
+      "alt": "Seated beneath the pendant lights with a hand at her temple",
+      "caption": "Taking five",
+      "x": 50,
+      "y": 20
+    },
+    "p16": {
+      "src": "media/16.webp",
+      "alt": "Portrait in pink seated in a green armchair",
+      "caption": "Pink and green",
+      "x": 50,
+      "y": 20
+    },
+    "p17": {
+      "src": "media/17.webp",
+      "alt": "Side portrait in pink on the arm of the chair",
+      "caption": "Velvet seat",
+      "x": 50,
+      "y": 20
+    },
+    "p18": {
+      "src": "media/18.webp",
+      "alt": "Looking up from the floor beside the armchair",
+      "caption": "Beside the chair",
+      "x": 50,
+      "y": 20
+    },
+    "p19": {
+      "src": "media/19.webp",
+      "alt": "Leaning among green leaves and lit candles",
+      "caption": "Candlelight",
+      "x": 50,
+      "y": 20
+    },
+    "p20": {
+      "src": "media/20.webp",
+      "alt": "Seated in red beneath a round pendant lamp",
+      "caption": "Under the lamp",
+      "x": 50,
+      "y": 20
     }
   },
   "sets": [
@@ -112,7 +189,8 @@
         "p5",
         "p0",
         "p8",
-        "p7"
+        "p7",
+        "p19"
       ],
       "theme": "pine",
       "story": "I followed a narrow trail into the ferns. For a little while, the whole afternoon was green.",
@@ -123,7 +201,10 @@
       "photos": [
         "p2",
         "p9",
-        "p4"
+        "p4",
+        "p16",
+        "p17",
+        "p18"
       ],
       "theme": "rose",
       "story": "From a branch of white blossoms to a single pink rose. A few portraits from my softer side.",
@@ -134,7 +215,14 @@
       "photos": [
         "p6",
         "p1",
-        "p3"
+        "p3",
+        "p10",
+        "p11",
+        "p12",
+        "p13",
+        "p14",
+        "p15",
+        "p20"
       ],
       "theme": "tide",
       "story": "A cold drink, a favourite chair and a few unscripted moments between takes.",

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src data:; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src @@EMAIL_CONNECT@@; form-action 'none'; base-uri 'none'">
+<title>Makayla Moon · Booking</title>
+<style>
+@@STYLE@@
+</style>
+<style>
+@@PAGESTYLE@@</style>
+</head>
+<body>
+<header class="bookingHeader"><nav aria-label="Primary"><div><a class="back" href="index.html">Back to site</a></div><a class="emblem" href="index.html" aria-label="Makayla Moon home"><img class="insignia" width="72" height="72" src="@@MARK@@" alt=""></a><div><a href="index.html#etiquette">Etiquette</a><a class="book" href="index.html">Home</a></div></nav></header>
+
+<main class="bookingPage">
+<div class="col">
+<p class="kicker">Booking</p>
+<h1 id="bookingTitle">Preview a <em>request</em></h1>
+<p class="intro" id="bookingIntro"></p>
+<div class="fieldBlock">
+<p class="hint">Replies are typically sent within 24 hours, but timing isn’t guaranteed.</p>
+<p id="bookingServicesStatus" role="status" hidden></p>
+<div id="formHost"></div>
+</div>
+<p class="hint" style="margin-top:28px">Dates are for ages 21 and over. Please be honest in your first message — screening and deposits are arranged by email. <a href="index.html#etiquette">Read the etiquette notes first</a>.</p>
+</div>
+</main>
+<footer><p style="text-align:center;padding:0 24px">Makayla Moon · Edmonton · Edmonton time for all appointments</p></footer>
+<script type="application/json" id="emailConfig">@@EMAIL_CONFIG@@</script>
+<script type="application/json" id="bookingApi">@@BOOKING_API@@</script>
+<script type="application/json" id="content">@@DATA@@</script>
+<script>@@SCRIPT@@</script>
+</body>
+</html>

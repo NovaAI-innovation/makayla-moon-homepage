@@ -1,10 +1,6 @@
 const sets=content.sets
 function pageId(page){
- if(page==='gallery')return sets[0].photos[0]
- if(page==='letters'){
-  const photos=(sets[1]||sets[0]).photos
-  return photos[1]||photos[0]
- }
+ if(page==='gallery')return sets[0]?.photos[0]||content.slots.home
  return content.slots[page]
 }
 function imageTag(id,eager=false,variant='src'){
@@ -39,7 +35,7 @@ function setupScenes(){
     continue
    }
    if(node.id==='gallery'){
-    if(!$('#cover').hasAttribute('data-current'))feature(0)
+    if(sets.length&&!$('#cover').hasAttribute('data-current'))feature(0)
     observer.unobserve(node)
     continue
    }
@@ -64,7 +60,7 @@ function galleryMarkup(){
  <p class="kicker">${esc(content.copy.gallery)}</p><h2>The <em>Gallery</em></h2>
  <div class="issues">${sets.map((s,i)=>`<button class="issue" data-group="${i}" aria-label="View ${esc(s.title)}">
  <span class="small">${pad(i+1)}</span>${imageTag(s.photos[0],false,'thumb')}<span>${esc(s.title)}</span><span class="small">${pad(s.photos.length)} ${s.photos.length===1?'frame':'frames'}</span>${icon('up',20)}</button>`).join('')}</div></div>
- <button id="cover" aria-label="View featured collection" data-group="0"></button></div>${marker('gallery')}</section>`
+ ${sets.length?'<button id="cover" aria-label="View featured collection" data-group="0"></button>':'<p id="cover">No photographs are published yet.</p>'}</div>${marker('gallery')}</section>`
 }
 function feature(i){
  const cover=$('#cover'),s=sets[i]
