@@ -30,10 +30,13 @@ function revealSite(){
  $('#entry').hidden=true
  $('#site').hidden=false
  paintSite()
+ // Gentle crossfade instead of an instant swap; reduced motion paints at once.
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(()=>requestAnimationFrame(()=>$('#site').classList.add('revealed')))
  // The chapter markup exists only after paintSite(), so rebind on every paint.
  $('#leave').onclick=()=>{
   forgetAge()
   if(window===top)history.replaceState(null,'',location.href.split('#')[0])
+  $('#site').classList.remove('revealed')
   $('#site').replaceChildren()
   $('#site').hidden=true
   $('#entry').hidden=false

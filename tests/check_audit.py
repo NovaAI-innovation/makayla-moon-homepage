@@ -163,8 +163,13 @@ def inputs(browser,base):
     assert p.get_attribute('#phone','required') is not None
     assert p.is_visible('#phone'), 'phone must be offered for every request'
 
-    # Story 2.1 / FR8: the deployed eight date lengths, on the plans step.
+    # Story 2.1 / FR8: a fixed-duration service derives its own length, so the
+    # selector hides for it and the eight deployed lengths stay for open plans.
     p.click('[data-step="0"]')
+    p.select_option('#service','3')
+    assert not p.is_visible('#dateLength'), 'fixed-duration service must not ask for a length again'
+    p.select_option('#service','18')
+    assert p.is_visible('#dateLength'), 'open plans still choose a length'
     lengths = p.eval_on_selector_all('#dateLength option', 'os=>os.map(o=>o.value).filter(Boolean)')
     assert lengths == ['Half Hour','1 Hour','2 Hours','3 Hours','Half Day (4-6 hours)','Full Day (8+ hours)','Overnight','Weekend'], lengths
     assert p.get_attribute('#dateLength','required') is not None

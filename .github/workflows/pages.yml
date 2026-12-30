@@ -20,6 +20,8 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+    env:
+      PUBLIC_API_BASE: https://makayla-moon-api-staging.caseyloganspechtai.workers.dev
     steps:
       - uses: actions/checkout@v6
         with:
@@ -39,7 +41,7 @@ jobs:
           print('EMAILJS_PUBLIC=' + ','.join(ids))
           PY
       - name: Build visitor site
-        run: python -I tools/build.py dist/visitors --visitors --emailjs-public="$EMAILJS_PUBLIC"
+        run: python -I tools/build.py dist/visitors --visitors --emailjs-public="$EMAILJS_PUBLIC" --api="$PUBLIC_API_BASE"
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist/visitors

@@ -230,3 +230,10 @@ dialog::backdrop{background:#020a07c9;backdrop-filter:blur(8px)}
 
 /* Runtime collection state (Story 1.4): empty vs unavailable must stay visibly distinct. */
 .collectionState{margin:0;padding:12px 24px;font-size:13px;line-height:1.5;opacity:.75}
+
+/* Site reveal: fade in after the age gate instead of an instant swap.
+   Reduced motion keeps the previous instant paint. */
+@media(prefers-reduced-motion:no-preference){
+ #site{opacity:0;transition:opacity .7s ease}
+ #site.revealed{opacity:1}
+}

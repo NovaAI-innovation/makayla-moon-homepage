@@ -1,7 +1,8 @@
-.bookingHeader{background:#09140ff2;backdrop-filter:blur(12px)}
+/* The booking header follows the shared transparent-to-scrolled behaviour
+   from base.css; an always-on bar must not paint over the heading. */
 .bookingHeader nav a.back{display:inline-flex;align-items:center;min-height:44px}
 .bookingHeader .insignia{width:clamp(48px,6vw,68px)}
-.bookingPage{max-width:980px;margin:0 auto;padding:calc(clamp(74px,7vw,102px) + 20px) 6vw 80px}
+.bookingPage{max-width:980px;margin:0 auto;padding:calc(clamp(74px,7vw,102px) + clamp(30px,5vh,48px)) 6vw 80px}
 .bookingPage .col{max-width:640px;margin:0 auto}
 .bookingPage h1{font-size:clamp(44px,5vw,72px);margin:.16em 0 .3em}
 .bookingPage .kicker{margin-bottom:8px}
@@ -11,7 +12,10 @@
 .bookingPage .pair,.bookingPage label{margin-bottom:16px}
 .bookingPage .testnote{font-size:14px}
 .bookingPage .testnote button{min-height:44px}
-.bookingPage input,.bookingPage select,.bookingPage textarea{font-size:16px;padding:12px;border-radius:0}
+:root{color-scheme:dark}
+.bookingPage input,.bookingPage select,.bookingPage textarea{font-size:16px;padding:12px;border-radius:0;background:#0d201b;border:1px solid var(--line);color:inherit}
+.bookingPage :is(input,textarea)::placeholder{color:var(--muted)}
+.bookingPage select{appearance:none;padding-right:36px;background-image:linear-gradient(52deg,transparent 50%,var(--gold) 50%),linear-gradient(128deg,var(--gold) 50%,transparent 50%);background-position:calc(100% - 20px) calc(50% + 1px),calc(100% - 14px) calc(50% + 1px);background-size:7px 7px;background-repeat:no-repeat}
 .bookingPage .actions{margin-top:20px}
 .bookingPage .hint a{color:var(--gold);text-decoration:underline;text-underline-offset:4px}
 .bookingPage .steps,.bookingPage .result,.bookingPage :is(input,select,textarea){scroll-margin-top:calc(var(--bar) + 16px)}

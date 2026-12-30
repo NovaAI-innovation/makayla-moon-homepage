@@ -52,7 +52,12 @@ body{--foil:#f1d6a8;--porcelain:#fff8ed;--etch:#eed6b05e;--tiny:clamp(12px,.85vw
  .baseline .social{display:inline-flex;gap:0}
  .onward span{height:22px}
 }
-.insignia{width:clamp(54px,4.95vw,84px);height:auto;object-fit:contain;transition:transform .45s}
+.insignia{width:clamp(54px,4.95vw,84px);height:auto;object-fit:contain}
+@media(prefers-reduced-motion:no-preference){
+ /* Smooth crest hand-off between the tall masthead and the scrolled bar. */
+ .insignia{transition:transform .45s,width .45s ease,filter .45s ease}
+ [data-look=Lyra] .mast nav{transition:height .45s ease}
+}
 .mast .emblem{display:grid;place-items:center;min-width:52px;min-height:52px;background:radial-gradient(ellipse,#09140fbb 18%,transparent 72%)}
 footer .brand .insignia,#lightbox .brand .insignia{width:44px}
 .emblem:hover .insignia{transform:scale(1.05)}

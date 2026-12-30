@@ -113,8 +113,12 @@ function initRequest(preselect){
    $('#noteLabel').textContent=question?'Your question or plan (required)':'Additional details (optional)'
    show('places',!question&&service?.location!==false)
    show('when',!question&&service?.timing!==false)
-   show('lengthWrap',!question&&service?.timing!==false)
-   $('#dateLength').required=$('#when').hidden===false
+   // A service with its own duration already fixes the length; the selector
+   // stays for open-ended plans so one question never asks twice.
+   const timedLength=!question&&service?.timing!==false&&!service?.duration
+   show('lengthWrap',timedLength)
+   $('#dateLength').required=timedLength
+   if(!timedLength)$('#dateLength').value=''
    show('first',first)
    show('methods',true)
    checked.forEach(validateInput)
@@ -123,7 +127,7 @@ function initRequest(preselect){
  function review(){
    const list=$('#summary')
    list.replaceChildren()
-   const items=[['Service',serviceSummary(serviceById(val('service')))],['Location',$('#places').hidden?'':val('city')+' · '+val('place')],['Preference',$('#questionOnly').checked?'Flexible timing and location':$('#when').hidden?'':val('date')+' · '+val('time')+' Edmonton time'],['Length',$('#lengthWrap').hidden?'':val('dateLength')],['Notes',val('notes')],['Name',[val('fullName'),val('pronouns')].filter(Boolean).join(' · ')],['Email',val('mail')],['Meeting history',val('met')],['Contact',$('#methods').hidden?'First meeting · Email':val('channel')+($('#phonewrap').hidden?'':' · '+val('phone'))]]
+   const items=[['Service',serviceSummary(serviceById(val('service')))],['Location',$('#places').hidden?'':val('city')+' · '+val('place')],['Preference',$('#questionOnly').checked?'Flexible timing and location':$('#when').hidden?'':val('date')+' · '+val('time')+' Edmonton time'],['Length',effectiveLength()],['Notes',val('notes')],['Name',[val('fullName'),val('pronouns')].filter(Boolean).join(' · ')],['Email',val('mail')],['Meeting history',val('met')],['Contact',$('#methods').hidden?'First meeting · Email':val('channel')+($('#phonewrap').hidden?'':' · '+val('phone'))]]
    for(const [label,value] of items){
     if(!value)continue
     for(const [tag,text] of [['dt',label],['dd',value]]){
@@ -152,6 +156,13 @@ function initRequest(preselect){
  // Email template contract. Variable names match the template already deployed with the
  // original site where applicable. The provider template must pin the recipient;
  // the browser sends no recipient override.
+ // The effective length: derived from a fixed-duration service, or the visitor
+ // choice when the plan is open-ended. Empty for flexible inquiries.
+ function effectiveLength(){
+  const service=serviceById(val('service'))
+  if(!service||$('#questionOnly').checked||service.timing===false)return ''
+  return $('#lengthWrap').hidden?(service.duration||''):val('dateLength')
+ }
  function payload(){
  const service=serviceById(val('service')),question=$('#questionOnly').checked
  const when=!$('#when').hidden,places=!$('#places').hidden
@@ -166,7 +177,7 @@ function initRequest(preselect){
  'BOOKING DETAILS','Service: '+(service?serviceSummary(service):'Not selected'),
  'Desired city: '+(places?singleLine(val('city'),120):'To be arranged'),
  'Location: '+(places?val('place'):'To be arranged'),
- 'Date length: '+($('#lengthWrap').hidden?'Not yet chosen':val('dateLength')),
+ 'Date length: '+(effectiveLength()||'Not yet chosen'),
  'Preferred date and time: '+(preferred||'Flexible'),'',
  'ADDITIONAL INFORMATION',notes||'None provided'].join('\n')
  return {
@@ -174,7 +185,7 @@ function initRequest(preselect){
  from_name:name,from_email:mail,reply_to:mail,
  client_name:name,client_email:mail,client_phone:val('phone'),client_pronouns:val('pronouns'),
  preferred_contact:val('channel'),desired_city:places?singleLine(val('city'),120):'',
- date_length:$('#lengthWrap').hidden?'':val('dateLength'),preferred_datetime:preferred,
+ date_length:effectiveLength(),preferred_datetime:preferred,
  location_type:places?val('place'):'',
  additional_info:notes||'None provided',message,
  // Structured extras for the owner's records and any future template.
@@ -327,3 +338,7 @@ else{
  }
  host.append(confirm)
 }
+
+// The booking header shares the site transparent-to-scrolled behaviour.
+const bookingHeader=document.querySelector('.bookingHeader')
+if(bookingHeader)addEventListener('scroll',()=>bookingHeader.classList.toggle('scrolled',scrollY>30),{passive:true})

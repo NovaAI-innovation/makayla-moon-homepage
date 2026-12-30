@@ -60,7 +60,7 @@ def run():
                 assert p.locator('#example').count()==0
                 future=(date.today()+timedelta(days=14)).isoformat()
                 p.fill('#city','Edmonton'); p.select_option('#place',label='To be arranged')
-                p.fill('#date',future); p.fill('#time','17:30'); p.select_option('#dateLength',label='2 Hours')
+                p.fill('#date',future); p.fill('#time','17:30')  # service 3 pins a 2-hour length; the hidden selector needs no choice
                 if mode == 'flexible':
                     p.select_option('#service','16'); p.check('#questionOnly')
                 p.fill('#notes','Please advise <availability>')
@@ -105,7 +105,7 @@ def run():
                 assert fields['service'].startswith('Travel inquiry' if flexible else 'The Ideal Rendezvous')
                 assert fields['flexible_inquiry'] == ('Yes' if flexible else 'No')
                 assert fields['desired_city'] == ('' if flexible else 'Edmonton')
-                assert fields['date_length'] == ('' if flexible else '2 Hours')
+                assert fields['date_length'] == ('' if flexible else '2 hours')  # derived from the service duration
                 assert fields['location_type'] == fields['location_preference'] == ('' if flexible else 'To be arranged')
                 assert fields['preferred_date'] == ('' if flexible else future)
                 assert fields['preferred_time'] == ('' if flexible else '17:30')
